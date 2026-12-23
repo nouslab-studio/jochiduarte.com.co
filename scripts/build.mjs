@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const SOURCE = join(ROOT, 'src');
-const ASSET_FOLDERS = ['cv', 'fonts', 'img', 'js', 'styles'];
+const ASSET_FOLDERS = ['cv', 'fonts', 'img', 'js', 'styles', 'video'];
 const SITE_ADDRESS = 'https://jochiduarte.com.co/';
 const LANGUAGES = [
   { code: 'en', folder: '' },
