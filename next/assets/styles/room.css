@@ -18,6 +18,8 @@
   font-size: clamp(14px, 1.7cqw, 24px);
   font-weight: 700;
   line-height: 1.12;
+  text-align: center;
+  text-decoration: none;
 }
 
 .sign-cv {

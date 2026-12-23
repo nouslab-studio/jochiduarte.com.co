@@ -12,6 +12,7 @@ export class Entrance {
   #command = document.getElementById('command');
   #caret = document.getElementById('caret');
   #enter = document.getElementById('enter');
+  #takeCv = document.getElementById('take-cv');
   #hint = document.getElementById('hint');
   #typing = 0;
   #idle = 0;
@@ -28,7 +29,6 @@ export class Entrance {
   show() {
     this.say('');
     this.#writeLine();
-    this.#waitForVisitor();
   }
 
   hide() {
@@ -36,21 +36,24 @@ export class Entrance {
     clearTimeout(this.#idle);
   }
 
+  /** Says it, and speaks again if the visitor then stays quiet. */
   say(text) {
     clearTimeout(this.#idle);
     this.#hint.textContent = text;
+    this.#idle = setTimeout(() => (this.#hint.textContent = this.#texts.idle), IDLE_MS);
   }
 
   onKey(event) {
     const { key, target } = event;
     const isEditing = target === this.#command;
-    if (key === 'Enter' && target !== this.#enter) {
+    // On a button or a link, Enter is theirs.
+    if (key === 'Enter' && (isEditing || target === document.body)) {
       event.preventDefault();
-      if (!event.repeat) this.#run();
+      this.#run();
       return;
     }
     if (isEditing && (key === 'ArrowLeft' || key === 'ArrowRight')) return;
-    moveWithArrows(event, [this.#command, this.#enter]);
+    moveWithArrows(event, [this.#command, this.#enter, this.#takeCv]);
   }
 
   #run() {
@@ -62,19 +65,12 @@ export class Entrance {
     }
     this.say(this.#texts[answer]);
     if (answer === 'unknown') this.#writeLine();
-    this.#waitForVisitor();
   }
 
   #onInput() {
     this.#stopTyping();
     this.#placeCaret();
     this.say('');
-    this.#waitForVisitor();
-  }
-
-  #waitForVisitor() {
-    clearTimeout(this.#idle);
-    this.#idle = setTimeout(() => this.say(this.#texts.idle), IDLE_MS);
   }
 
   #writeLine() {

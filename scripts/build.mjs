@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const SOURCE = join(ROOT, 'src');
 const OUTPUT = join(ROOT, 'next');
-const ASSET_FOLDERS = ['fonts', 'img', 'js', 'styles'];
+const ASSET_FOLDERS = ['cv', 'fonts', 'img', 'js', 'styles'];
 const LANGUAGES = [{ code: 'es', folder: '' }];
 
 const HTML_ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };

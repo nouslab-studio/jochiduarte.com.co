@@ -77,6 +77,12 @@
   }
 }
 
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
 .hint {
   min-height: 3em;
   max-width: 26ch;

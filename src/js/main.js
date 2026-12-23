@@ -15,6 +15,7 @@ const room = new Room({ texts: texts.room, stage });
 let isDoorOpening = false;
 
 const isInRoom = () => location.hash === ROOM_ADDRESS;
+const currentPlace = () => (isInRoom() ? room : entrance);
 
 /** Goes in once the picture of the lit room is there to show. */
 async function openDoor() {
@@ -40,7 +41,11 @@ function render() {
 
 addEventListener('hashchange', render);
 addEventListener('keydown', (event) => {
-  const place = isInRoom() ? room : entrance;
-  place.onKey(event);
+  // Holding Enter counts once: the CV is not downloaded over and over.
+  if (event.key === 'Enter' && event.repeat) event.preventDefault();
+  else currentPlace().onKey(event);
 });
+for (const link of document.querySelectorAll('a[download]')) {
+  link.addEventListener('click', () => currentPlace().say(texts.cv.downloaded));
+}
 render();
