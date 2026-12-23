@@ -37,7 +37,7 @@ function fakePage() {
 }
 
 /** The whole page, with the scripts that join its places. */
-async function openPage(t) {
+async function openPage(t, start = '') {
   t.mock.timers.enable({ apis: ['setTimeout', 'setInterval'] });
   const elements = fakePage();
   const visitor = new EventTarget();
@@ -45,10 +45,11 @@ async function openPage(t) {
   elements.texts.textContent = JSON.stringify(texts);
   Object.assign(globalThis, {
     addEventListener: visitor.addEventListener.bind(visitor),
-    location: { hash: '' },
+    location: { hash: start },
     matchMedia: () => ({ matches: false }),
   });
-  await import('../src/js/main.js');
+  // Each address loads the scripts again, as a browser does.
+  await import(`../src/js/main.js?from=${encodeURIComponent(start)}`);
   const goTo = (address) => {
     globalThis.location.hash = address;
     visitor.dispatchEvent(new Event('hashchange'));
@@ -67,7 +68,7 @@ function openEntrance(t, { isCalm = false } = {}) {
   const page = fakePage();
   const onEnter = t.mock.fn();
   const entrance = new Entrance({ texts: ENTRANCE_TEXTS, calm: { matches: isCalm }, onEnter });
-  entrance.show();
+  entrance.show({ isReturn: false });
   const press = (key, target, more) => entrance.onKey({ key, target, preventDefault: () => {}, ...more });
   const send = (text) => {
     page.command.value = text;
@@ -83,7 +84,7 @@ function openRoom(t, isGuest, { isCalm = false } = {}) {
   const stage = new FakeElement();
   globalThis.location = { hash: '#room' };
   const room = new Room({ texts: ROOM_TEXTS, stage, calm: { matches: isCalm } });
-  room.show(isGuest);
+  room.show({ isGuest });
   /** Touches a sign and says if the browser is left to follow the link. */
   const touch = (sign, more) => sign.dispatchEvent(Object.assign(new Event('click', { cancelable: true }), more));
   return { ...page, room, stage, touch };
@@ -124,7 +125,15 @@ test('whoever comes back finds the door at hand, and whoever arrives is left alo
   const { enter, entrance } = openEntrance(t);
   assert.equal(FakeElement.focused, null);
   entrance.hide();
-  entrance.show();
+  entrance.show({ isReturn: true });
+  assert.equal(FakeElement.focused, enter);
+});
+
+test('the door is at hand too for whoever arrived at another place', async (t) => {
+  const { enter, goTo, signs, stage } = await openPage(t, '#room');
+  assert.equal(FakeElement.focused, signs[0]);
+  goTo('');
+  assert.equal(stage.classes.has('is-lit'), false);
   assert.equal(FakeElement.focused, enter);
 });
 
@@ -158,7 +167,7 @@ test('whoever waits is asked, unless they have left', (t) => {
   assert.equal(hint.textContent, '');
   t.mock.timers.tick(1);
   assert.equal(hint.textContent, 'idle');
-  entrance.show();
+  entrance.show({ isReturn: true });
   entrance.hide();
   t.mock.timers.tick(IDLE_MS);
   assert.equal(hint.textContent, '');

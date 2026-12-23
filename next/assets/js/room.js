@@ -1,4 +1,4 @@
-import { moveWithArrows } from './arrow-keys.js?v=5a9dbd71';
+import { moveWithArrows } from './arrow-keys.js?v=b83ca11c';
 
 const GREETING_MS = 2800;
 const WALK_MS = 650;
@@ -26,7 +26,7 @@ export class Room {
   }
 
   /** Whoever came through the door is greeted first; whoever arrives by the address finds the signs at once. */
-  show(isGuest) {
+  show({ isGuest }) {
     if (!isGuest) {
       this.#offerSigns();
       return;

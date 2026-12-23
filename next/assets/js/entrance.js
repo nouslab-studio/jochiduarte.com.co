@@ -1,5 +1,5 @@
-import { moveWithArrows } from './arrow-keys.js?v=5a9dbd71';
-import { readCommand } from './command.js?v=5a9dbd71';
+import { moveWithArrows } from './arrow-keys.js?v=b83ca11c';
+import { readCommand } from './command.js?v=b83ca11c';
 
 const IDLE_MS = 12000;
 const LETTER_MS = 95;
@@ -16,7 +16,6 @@ export class Entrance {
   #hint = document.getElementById('hint');
   #typing = 0;
   #idle = 0;
-  #hasLeft = false;
 
   constructor({ texts, calm, onEnter }) {
     this.#texts = texts;
@@ -28,14 +27,13 @@ export class Entrance {
   }
 
   /** Whoever comes back finds the door at hand, wherever they came from: Enter opens it again. */
-  show() {
+  show({ isReturn }) {
     this.say('');
     this.#writeLine();
-    if (this.#hasLeft) this.#enter.focus({ preventScroll: true });
+    if (isReturn) this.#enter.focus({ preventScroll: true });
   }
 
   hide() {
-    this.#hasLeft = true;
     this.#stopTyping();
     clearTimeout(this.#idle);
   }

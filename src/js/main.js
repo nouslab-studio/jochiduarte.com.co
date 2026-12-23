@@ -40,9 +40,10 @@ function render() {
   view.alt = isLit ? texts.room.room : texts.entrance.room;
   // Changing the language does not send the visitor back to the door.
   otherLanguage.hash = location.hash;
+  const isReturn = shownPlace !== null;
   shownPlace?.hide();
   shownPlace = place;
-  place.show(isDoorOpening);
+  place.show({ isGuest: isDoorOpening, isReturn });
   isDoorOpening = false;
 }
 
