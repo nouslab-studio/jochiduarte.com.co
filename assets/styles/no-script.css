@@ -8,13 +8,32 @@
   display: none;
 }
 
-.signs {
+.signs,
+.rose {
   visibility: visible;
 }
 
 /* No one can say later that the message did not go, so the other way to write is there from the start. */
 .other-way {
   display: block;
+}
+
+/* ROSE cannot answer, so she says who she is from the start. */
+.rose-says :is(.greets, .introduces-herself) {
+  display: block;
+}
+
+.rose-says .greets {
+  margin-bottom: 8px;
+}
+
+.rose .asks-who {
+  display: none;
+}
+
+.rose .asks-site {
+  --turn: 5;
+  display: grid;
 }
 
 /* Upright phones show the side of the room where the three signs are. */

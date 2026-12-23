@@ -60,6 +60,18 @@
     "open": "It’s open. Come across.",
     "cross": "Go to NousLab"
   },
+  "rose": {
+    "icon": "Ask ROSE for something",
+    "face": "ROSE: a being carved in teal wood, with a mask-like face, amber eyes, feathers and pale antlers. She looks out from an arch.",
+    "greets": "I’m ROSE. What do you need?",
+    "asksCv": "Get his CV",
+    "handsOver": "Done, it’s yours. If you’re interested, write to him.",
+    "asksMessage": "Write to him",
+    "asksLab": "Take me to NousLab",
+    "asksWho": "Who are you?",
+    "introducesHerself": "An AI assistant, and I’m already here. Meet me on my site.",
+    "asksSite": "See your site"
+  },
   "wrongDoor": {
     "title": "The wrong door",
     "view": "A closed door, with violet light underneath.",

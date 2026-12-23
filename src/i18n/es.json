@@ -60,6 +60,18 @@
     "open": "Ya abrió. Cruza.",
     "cross": "Ir a NousLab"
   },
+  "rose": {
+    "icon": "Pídele algo a ROSE",
+    "face": "ROSE: un ser tallado en madera azul petróleo, con cara de máscara, ojos ámbar, plumas y astas claras. Se asoma en un arco.",
+    "greets": "Soy ROSE. ¿Qué buscas?",
+    "asksCv": "Quiero su CV",
+    "handsOver": "Listo, ya lo tienes. Si te interesa, escríbele.",
+    "asksMessage": "Quiero escribirle",
+    "asksLab": "Llévame a NousLab",
+    "asksWho": "¿Quién eres?",
+    "introducesHerself": "Una asistente de IA, y ya estoy aquí. Conóceme en mi web.",
+    "asksSite": "Ver tu web"
+  },
   "wrongDoor": {
     "title": "La puerta equivocada",
     "view": "Una puerta cerrada, con luz violeta por debajo.",

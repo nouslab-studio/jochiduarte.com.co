@@ -12,6 +12,7 @@ const english = JSON.parse(await read('i18n/en.json'));
 const spanish = JSON.parse(await read('i18n/es.json'));
 const PAGES = ['index.html', 'es/index.html'];
 const ADDRESS = 'https://jochiduarte.com.co/';
+const OTHER_SITES = [config.lab.address, config.rose.address];
 const scripts = await Promise.all(
   (await readdir(new URL('../src/js/', import.meta.url))).map((name) => read(`js/${name}`)),
 );
@@ -46,14 +47,14 @@ function readJpegSize(image) {
 
 /**
  * The files a page, a style or a script asks for. The alternates and the canonical only tell search engines which page is
- * which, and a link to the same page, to an email or to the lab asks for nothing.
+ * which, and a link to the same page, to an email, to the lab or to ROSE's page asks for nothing.
  */
 function listRequests(path, content) {
   const pattern = /(?:src|href)="([^"]+)"|url\('([^']+)'\)|from '([^']+)'|url=([^"]+)"/g;
   const withoutNames = content.replace(/<link rel="(alternate|canonical)"[^>]*>/g, '');
   return [...withoutNames.matchAll(pattern)]
     .map((match) => match.slice(1).find(Boolean))
-    .filter((address) => !/^(#|mailto:)/.test(address) && address !== config.lab.address)
+    .filter((address) => !/^(#|mailto:)/.test(address) && !OTHER_SITES.includes(address))
     .map((address) => resolveAddress(path, address));
 }
 
@@ -191,7 +192,7 @@ test('the CV is a link to a PDF in all its places, so it needs no scripts', () =
   for (const path of PAGES) {
     const page = readPage(path);
     const downloads = [...page.matchAll(/<a\s[^>]*\bdownload>/g)].map(([link]) => link.match(/href="([^"]+)"/)[1]);
-    assert.equal(downloads.length, 3);
+    assert.equal(downloads.length, 4);
     for (const address of downloads) {
       assert.equal(site.get(resolveAddress(path, address)).subarray(0, 5).toString(), '%PDF-', address);
     }
@@ -239,11 +240,38 @@ test('the page leads to the lab only when it is open, and otherwise says that it
   ]) {
     const closed = closedSite.get(path).toString();
     const open = openSite.get(path).toString();
-    assert.equal(closed.includes(address), false, path);
+    assert.equal(closed.includes(`href="${address}"`), false, path);
     assert.ok(closed.includes(`>${texts.lab.board}</text>`) && closed.includes(texts.lab.closed), path);
     assert.ok(open.includes(`<a class="action cut" href="${address}">${texts.lab.cross}</a>`), path);
     assert.equal(open.includes(`>${texts.lab.board}</text>`), false, path);
   }
+});
+
+test('ROSE is in both pages, and all she leads to is a link, so she works without scripts', () => {
+  for (const [path, { rose }] of [
+    ['index.html', english],
+    ['es/index.html', spanish],
+  ]) {
+    const [element] = readPage(path).match(/<details id="rose" class="rose">.*?<\/details>/s);
+    assert.ok(element.includes(`aria-label="${rose.icon}"`) && element.includes(`alt="${rose.face}"`), path);
+    for (const says of [rose.greets, rose.handsOver, rose.introducesHerself]) {
+      assert.ok(element.includes(`>${says}</p>`), says);
+    }
+    const links = [...element.matchAll(/<a [^>]*href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map(([, ...link]) => link);
+    assert.deepEqual(links.slice(1), [
+      ['#message', rose.asksMessage],
+      ['#lab', rose.asksLab],
+      [config.rose.address, rose.asksSite],
+    ]);
+    assert.equal(links[0][1], rose.asksCv);
+  }
+});
+
+test('what ROSE brings is light: her picture and her three gestures', () => {
+  const gestures = ['listens', 'celebrates', 'speaks'].map((name) => site.get(`assets/video/${name}.mp4`));
+  for (const gesture of gestures) assert.equal(gesture.subarray(4, 8).toString(), 'ftyp');
+  const weight = [...gestures, site.get('assets/img/rose.webp')].reduce((sum, { length }) => sum + length, 0);
+  assert.ok(weight < 200_000, `${weight} bytes`);
 });
 
 test('the wrong door is in both pages, with its words and its way to the room', () => {

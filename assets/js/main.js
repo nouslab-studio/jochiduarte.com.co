@@ -1,8 +1,8 @@
-import { Entrance } from './entrance.js?v=e5bab616';
-import { Message } from './message.js?v=e5bab616';
-import { waitForPicture } from './picture.js?v=e5bab616';
-import { Place } from './place.js?v=e5bab616';
-import { ROOM_ADDRESS, Room } from './room.js?v=e5bab616';
+import { Entrance } from './entrance.js?v=f9d1c43a';
+import { Message } from './message.js?v=f9d1c43a';
+import { waitForPicture } from './picture.js?v=f9d1c43a';
+import { Place } from './place.js?v=f9d1c43a';
+import { ROOM_ADDRESS, Room } from './room.js?v=f9d1c43a';
 
 const texts = JSON.parse(document.getElementById('texts').textContent);
 const stage = document.getElementById('stage');

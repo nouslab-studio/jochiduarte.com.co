@@ -1,0 +1,398 @@
+/* ROSE, with the letters, the colours and the arch of her brand. They live only in her icon and in what opens from it.
+   No violet comes in here, which is his. */
+@font-face {
+  font-family: 'Faculty Glyphic';
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/faculty-glyphic.woff2') format('woff2');
+}
+
+.rose {
+  /* Colours by their role. It is always night in this room, so hers are the ones of the night. */
+  --ground: #0b2430;
+  --text: #efe3cb;
+  --quiet: #a9c0c8;
+  --action: #ffa726;
+  --touched: #0f4a5e;
+  --arch: #0f4a5e;
+  --behind-face: #0a1015;
+  --raised: 0 4px 16px #0006;
+  --said: 0 8px 24px #0006;
+  --floating: 0 8px 24px #0009;
+  /* One time for what changes, and one for what arrives. */
+  --quick: 0.2s;
+  --settle: 0.26s;
+  --icon: 64px;
+  position: absolute;
+  z-index: 3;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  color: var(--text);
+  font: 400 1.125rem/1.35 'Faculty Glyphic', Georgia, serif;
+  visibility: hidden;
+}
+
+/* He greets first, and then she arrives. */
+.is-lit:not(.is-greeting, [data-walk]) .rose {
+  visibility: visible;
+}
+
+.stage:has(.place:target) .rose {
+  visibility: hidden;
+}
+
+/* Her ground fills the gap up to the ring, which is seen over anything in the room. */
+.rose :focus-visible {
+  outline-color: var(--text);
+  box-shadow: 0 0 0 3px var(--ground);
+}
+
+.rose-icon {
+  display: grid;
+  place-items: center;
+  width: var(--icon);
+  height: var(--icon);
+  margin-left: auto;
+  border: 2px solid var(--text);
+  border-radius: 50%;
+  background: var(--touched);
+  box-shadow: var(--floating);
+  list-style: none;
+  cursor: pointer;
+  overflow: hidden;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--quick);
+}
+
+.rose-icon::-webkit-details-marker {
+  display: none;
+}
+
+.rose-icon > * {
+  grid-area: 1 / 1;
+  transition:
+    transform var(--quick),
+    opacity var(--quick);
+}
+
+.rose-icon img {
+  width: 100%;
+  height: 100%;
+}
+
+.rose-icon svg {
+  width: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  opacity: 0;
+}
+
+/* Open, her sign gives way to the cross that closes her, smaller. */
+.rose[open] {
+  --icon: 48px;
+}
+
+.rose[open] .rose-icon {
+  background: var(--ground);
+}
+
+.rose[open] .rose-icon img {
+  opacity: 0;
+  transform: scale(0.6);
+}
+
+.rose[open] .rose-icon svg {
+  opacity: 1;
+}
+
+/* What opens: her face, what she says and what she can be asked, over her icon. */
+.rose-talk {
+  position: absolute;
+  right: -20px;
+  bottom: 100%;
+  display: grid;
+  justify-items: end;
+  gap: 8px;
+  width: min(100cqw, 340px);
+  /* It ends under the header. On the smallest screens, or with large letters, it scrolls. */
+  max-height: calc(100cqh - var(--icon) - 80px);
+  padding: 20px 20px 12px;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: 12px;
+  scrollbar-color: var(--quiet) #0000;
+  scrollbar-width: thin;
+  pointer-events: none;
+}
+
+/* The room can be touched around her, but not between what she can be asked. */
+:is(.rose-portrait, .rose-says, .rose-options) {
+  pointer-events: auto;
+}
+
+/* Her arch would leave half of the sign of the window in sight. She leads there too. */
+.sign-lab span {
+  transition: opacity 0.2s;
+}
+
+.stage:has(.rose[open]) .sign-lab span {
+  opacity: 0;
+}
+
+/* Her arch, with the lowest part of it behind what she says. */
+.rose-portrait {
+  width: 148px;
+  margin-bottom: -8px;
+  padding: 6px 6px 0;
+  border-radius: 999px 999px 0 0;
+  background: var(--arch);
+}
+
+.rose-face {
+  position: relative;
+  aspect-ratio: 1 / 0.98;
+  border-radius: 999px 999px 0 0;
+  background: var(--behind-face);
+  overflow: hidden;
+}
+
+.rose-face > * {
+  position: absolute;
+  bottom: 0;
+  left: 7%;
+  width: 86%;
+  height: auto;
+  aspect-ratio: 1;
+  /* The picture has its own dark ground: its edges fade into the shadow of the arch. */
+  -webkit-mask: linear-gradient(90deg, #0000, #000 8%, #000 92%, #0000);
+  mask: linear-gradient(90deg, #0000, #000 8%, #000 92%, #0000);
+}
+
+.rose-face video {
+  opacity: 0;
+  transition: opacity var(--quick);
+}
+
+.rose-face video.is-playing {
+  opacity: 1;
+}
+
+.rose-says {
+  position: relative;
+  max-width: 100%;
+  margin-bottom: 8px;
+  padding: 12px 16px;
+  border-radius: 22px;
+  background: var(--text);
+  box-shadow: var(--said);
+  color: var(--ground);
+  text-align: center;
+}
+
+.rose-says p {
+  display: none;
+  text-wrap: pretty;
+}
+
+.rose[data-says='greets'] .greets,
+.rose[data-says='hands-over'] .hands-over,
+.rose[data-says='introduces-herself'] .introduces-herself {
+  display: block;
+  animation: appear var(--settle) ease-out;
+}
+
+.rose-options {
+  display: flex;
+  flex-direction: column;
+  align-items: end;
+  gap: 8px;
+  max-width: 100%;
+}
+
+.rose-option {
+  display: grid;
+  place-items: center;
+  max-width: 100%;
+  min-height: 48px;
+  padding: 8px 22px;
+  border: 1.5px solid var(--quiet);
+  border-radius: 24px;
+  background: var(--ground);
+  box-shadow: var(--raised);
+  color: inherit;
+  font: inherit;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--quick);
+}
+
+/* The way to her site takes the place of the question, once she has said who she is. */
+.asks-site,
+.rose[data-says='introduces-herself'] .asks-who {
+  display: none;
+}
+
+.rose[data-says='introduces-herself'] .asks-site {
+  display: grid;
+}
+
+/* What she offers first: the CV; to whoever has it, to write to him; and to whoever asks who she is, her site. */
+.rose:not([data-says='hands-over'], [data-says='introduces-herself']) .asks-cv,
+.rose[data-says='hands-over'] .asks-message,
+.rose[data-says='introduces-herself'] .asks-site {
+  border-color: var(--action);
+  background: var(--action);
+  color: var(--ground);
+}
+
+@media (hover: hover) {
+  .rose-icon:hover {
+    transform: scale(1.06);
+  }
+
+  .rose-option:hover {
+    border-color: var(--text);
+    background: var(--touched);
+  }
+
+  .rose:not([data-says='hands-over'], [data-says='introduces-herself']) .asks-cv:hover,
+  .rose[data-says='hands-over'] .asks-message:hover,
+  .rose[data-says='introduces-herself'] .asks-site:hover {
+    background: var(--text);
+  }
+}
+
+:is(.rose-icon, .rose-option):active {
+  transform: scale(0.95);
+}
+
+/* She arrives with a small jump, and what opens rises towards its place, one thing after the other. */
+.is-lit:not(.is-greeting, [data-walk]) .rose-icon {
+  animation: arrive-jumping var(--settle) ease-out;
+}
+
+.rose[open] :is(.rose-portrait, .rose-says, .rose-option) {
+  animation: rise var(--settle) ease-out calc(var(--turn, 0) * 45ms) backwards;
+}
+
+.rose-says {
+  --turn: 1;
+}
+
+.rose-option {
+  --turn: 2;
+}
+
+.rose-option:nth-child(2) {
+  --turn: 3;
+}
+
+.rose-option:nth-child(3) {
+  --turn: 4;
+}
+
+.rose-option:nth-child(4) {
+  --turn: 5;
+}
+
+.asks-site {
+  --turn: 0;
+}
+
+@keyframes arrive-jumping {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+
+  70% {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.94);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+/* On narrow phones, what he answers makes room for her icon. */
+@container (max-width: 374px) {
+  .answer-below {
+    margin-inline: 0 auto;
+  }
+}
+
+/* Low windows: her face is smaller, but never under 100 px. */
+@container (max-height: 720px) {
+  .rose-talk {
+    padding-top: 12px;
+  }
+
+  .rose-portrait {
+    width: 128px;
+  }
+}
+
+/* Lower still: what she can be asked goes in two rows. */
+@container (max-height: 620px) {
+  .rose {
+    font-size: 1.0625rem;
+  }
+
+  .rose-talk {
+    width: min(100cqw, 380px);
+  }
+
+  .rose-options {
+    flex-flow: row wrap;
+    justify-content: end;
+  }
+
+  .rose-option {
+    padding-inline: 12px;
+  }
+}
+
+/* Short, wide screens, such as a phone on its side: her face goes beside what she says. */
+@container (min-aspect-ratio: 1/1) and (max-height: 560px) {
+  .rose-talk {
+    right: calc(100% - 8px);
+    bottom: -12px;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: end;
+    justify-items: start;
+    column-gap: 12px;
+    width: min(100cqw - var(--icon) - 48px, 640px);
+    max-height: calc(100cqh - 72px);
+    padding-top: 8px;
+  }
+
+  .rose-portrait {
+    grid-row: 1 / 3;
+    margin: 0;
+    padding-bottom: 6px;
+    border-radius: 999px 999px 12px 12px;
+  }
+
+  .rose-face {
+    border-radius: 999px 999px 8px 8px;
+  }
+
+  .rose-options {
+    justify-content: start;
+  }
+}

@@ -9,5 +9,8 @@
   "lab": {
     "address": "https://nouslab.studio/",
     "isOpen": true
+  },
+  "rose": {
+    "address": "https://nouslab.studio/rose"
   }
 }

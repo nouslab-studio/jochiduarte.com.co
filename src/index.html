@@ -37,6 +37,7 @@
     <link rel="stylesheet" href="{{page.assets}}/styles/place.css" />
     <link rel="stylesheet" href="{{page.assets}}/styles/message.css" />
     <link rel="stylesheet" href="{{page.assets}}/styles/lab.css" />
+    <link rel="stylesheet" href="{{page.assets}}/styles/rose.css" />
     <noscript><link rel="stylesheet" href="{{page.assets}}/styles/no-script.css" /></noscript>
     <script type="application/json" id="texts">
       {{texts}}
@@ -74,6 +75,36 @@
       </div>
       <div class="shade"></div>
       <p class="bubble answer answer-below cut" role="status"><i class="tail"></i><span data-answer></span></p>
+
+      <!-- ROSE. What she can be asked are links, so she works without scripts. -->
+      <details id="rose" class="rose">
+        <summary class="rose-icon" aria-label="{{rose.icon}}">
+          <img src="{{page.assets}}/img/rose.svg" width="64" height="64" alt="" />
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>
+        </summary>
+        <div class="rose-talk">
+          <div class="rose-portrait">
+            <div class="rose-face">
+              <img src="{{page.assets}}/img/rose.webp" width="384" height="384" alt="{{rose.face}}" loading="lazy" />
+              <video muted playsinline disablepictureinpicture aria-hidden="true"></video>
+              <video muted playsinline disablepictureinpicture aria-hidden="true"></video>
+            </div>
+          </div>
+          <div class="rose-says">
+            <p class="greets">{{rose.greets}}</p>
+            <p class="hands-over">{{rose.handsOver}}</p>
+            <p class="introduces-herself">{{rose.introducesHerself}}</p>
+          </div>
+          <div class="rose-options">
+            <a class="rose-option asks-cv" href="{{page.assets}}/cv/jose-luis-duarte-cv.pdf" download>{{rose.asksCv}}</a>
+            <a class="rose-option asks-message" href="#message">{{rose.asksMessage}}</a>
+            <a class="rose-option" href="#lab">{{rose.asksLab}}</a>
+            <button class="rose-option asks-who" type="button">{{rose.asksWho}}</button>
+            <a class="rose-option asks-site" href="{{page.rose.address}}">{{rose.asksSite}}</a>
+          </div>
+        </div>
+      </details>
+      <p id="rose-heard" class="visually-hidden" role="status"></p>
 
       <header class="header">
         <h1><a href="#">{{name}}</a></h1>
