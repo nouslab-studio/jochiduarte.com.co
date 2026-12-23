@@ -11,25 +11,27 @@
     <link rel="stylesheet" href="assets/styles/scene.css" />
     <link rel="stylesheet" href="assets/styles/entrance.css" />
     <link rel="stylesheet" href="assets/styles/room.css" />
+    <noscript><link rel="stylesheet" href="assets/styles/no-script.css" /></noscript>
     <script type="application/json" id="texts">
-      {"language":"es","name":"Jochi Duarte","entrance":{"line":"sudo open cv","command":"Comando","enter":"Entrar","room":"Mi cuarto de noche, casi a oscuras. Soy una silueta contra la luz de mis pantallas.","turningOn":"Ya prendo la luz.","idle":"¿Entras o te quedas mirando el cursor?","denied":"Permiso denegado. Aquí las cosas se piden con sudo.","unknown":"No conozco ese comando."},"room":{"room":"Mi cuarto con la luz encendida. Estoy en mi silla y te guiño un ojo.","greeting":"Llegaste. Pasa.","cv":"Descarga mi CV","message":"Escríbeme","lab":"NousLab","notYet":"En obra."}}
+      {"language":"es","name":"Jochi Duarte","cv":{"link":"CV","linkInFull":"CV, descargar en PDF","download":"Descargar mi CV","downloaded":"Listo. Ya es tuyo."},"entrance":{"line":"sudo open cv","command":"Comando","enter":"Entrar","room":"Mi cuarto de noche, casi a oscuras. Soy una silueta contra la luz de mis pantallas.","turningOn":"Ya prendo la luz.","idle":"¿Entras o te quedas mirando el cursor?","denied":"Permiso denegado. Aquí las cosas se piden con sudo.","unknown":"No conozco ese comando."},"room":{"room":"Mi cuarto con la luz encendida. Estoy en mi silla y te guiño un ojo.","greeting":"Llegaste. Pasa.","cv":"Descarga mi CV","message":"Escríbeme","lab":"NousLab","notYet":"En obra."}}
     </script>
     <script type="module" src="assets/js/main.js"></script>
   </head>
   <body>
     <main id="stage" class="stage">
       <div class="scene">
-        <img id="view" src="assets/img/room-off.webp" width="1520" height="2010" alt="Mi cuarto de noche, casi a oscuras. Soy una silueta contra la luz de mis pantallas." />
+        <!-- The scripts keep this description up to date. Without them the light is always on. -->
+        <img id="view" src="assets/img/room-off.webp" width="1520" height="2010" alt="Mi cuarto con la luz encendida. Estoy en mi silla y te guiño un ojo." />
         <img id="light" class="light" src="assets/img/room-on.webp" width="1520" height="2010" alt="" />
         <p class="bubble greeting cut" role="status"><i class="tail"></i><span id="greeting"></span></p>
         <p class="bubble answer answer-in-room cut" role="status"><i class="tail"></i><span data-answer></span></p>
         <div class="signs">
-          <button class="sign sign-cv" type="button">
+          <a class="sign sign-cv" href="assets/cv/jose-luis-duarte-cv.pdf" download>
             <svg viewBox="0 0 390 559" preserveAspectRatio="none" aria-hidden="true">
               <polygon points="26,0 390,175 361,559 0,555" />
             </svg>
             <span>Descarga mi CV</span>
-          </button>
+          </a>
           <button class="sign sign-message" type="button">
             <svg viewBox="0 0 263 269" preserveAspectRatio="none" aria-hidden="true">
               <polygon points="0,14 263,0 263,217 2,269" />
@@ -49,6 +51,9 @@
 
       <header class="header">
         <h1>Jochi Duarte</h1>
+        <a class="shortcut" href="assets/cv/jose-luis-duarte-cv.pdf" aria-label="CV, descargar en PDF" download>
+          CV
+        </a>
       </header>
 
       <div class="entrance">
@@ -69,7 +74,12 @@
             <i id="caret" class="caret"></i>
           </div>
         </div>
-        <button id="enter" class="action cut" type="button">Entrar</button>
+        <div class="actions">
+          <button id="enter" class="action cut" type="button">Entrar</button>
+          <a id="take-cv" class="action action-second cut" href="assets/cv/jose-luis-duarte-cv.pdf" download>
+            Descargar mi CV
+          </a>
+        </div>
         <p id="hint" class="hint" role="status"></p>
       </div>
     </main>

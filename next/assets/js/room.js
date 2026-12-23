@@ -15,12 +15,14 @@ export class Room {
   constructor({ texts, stage }) {
     this.#texts = texts;
     this.#stage = stage;
-    for (const sign of this.#signs) sign.addEventListener('click', () => this.#answer(texts.notYet));
+    for (const sign of document.querySelectorAll('button.sign')) {
+      sign.addEventListener('click', () => this.say(texts.notYet));
+    }
   }
 
   /** Whoever came through the door is greeted first; whoever arrives by the address finds the signs at once. */
   show(isGuest) {
-    this.#answer('');
+    this.say('');
     if (!isGuest) {
       this.#offerSigns();
       return;
@@ -32,6 +34,10 @@ export class Room {
   hide() {
     clearTimeout(this.#leaving);
     this.#greet(false);
+  }
+
+  say(text) {
+    for (const answer of this.#answers) answer.textContent = text;
   }
 
   onKey(event) {
@@ -46,9 +52,5 @@ export class Room {
   #greet(isGreeting) {
     this.#stage.classList.toggle('is-greeting', isGreeting);
     this.#greeting.textContent = isGreeting ? this.#texts.greeting : '';
-  }
-
-  #answer(text) {
-    for (const answer of this.#answers) answer.textContent = text;
   }
 }

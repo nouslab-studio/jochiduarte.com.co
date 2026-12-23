@@ -40,6 +40,14 @@ test('everything the site asks for is in the site, and nothing comes from elsewh
   }
 });
 
+test('the CV is a link to a PDF in all its places, so it needs no scripts', () => {
+  const page = site.get('index.html').toString();
+  const downloads = [...page.matchAll(/<a\s[^>]*\bdownload>/g)].map(([link]) => link.match(/href="([^"]+)"/)[1]);
+  assert.equal(downloads.length, 3);
+  for (const path of downloads) assert.equal(site.get(path).subarray(0, 5).toString(), '%PDF-', path);
+  assert.match(page, /<noscript><link rel="stylesheet" href="assets\/styles\/no-script\.css" \/><\/noscript>/);
+});
+
 test('no text is written in the page itself', () => {
   const visible = template.replace(/<[^>]*>/g, '').replace(/\{\{[\w.]+\}\}/g, '');
   assert.equal(visible.trim(), '');

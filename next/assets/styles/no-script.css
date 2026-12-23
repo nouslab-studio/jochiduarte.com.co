@@ -1,0 +1,14 @@
+/* Without JavaScript the door cannot open: the light is already on, with the signs that are links. */
+.light {
+  opacity: 1;
+}
+
+.shade,
+.entrance,
+button.sign {
+  display: none;
+}
+
+.signs {
+  visibility: visible;
+}

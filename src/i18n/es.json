@@ -1,6 +1,12 @@
 {
   "language": "es",
   "name": "Jochi Duarte",
+  "cv": {
+    "link": "CV",
+    "linkInFull": "CV, descargar en PDF",
+    "download": "Descargar mi CV",
+    "downloaded": "Listo. Ya es tuyo."
+  },
   "entrance": {
     "line": "sudo open cv",
     "command": "Comando",

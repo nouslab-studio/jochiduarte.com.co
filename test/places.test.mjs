@@ -8,6 +8,8 @@ const WHOLE_LINE_MS = 1200;
 const IDLE_MS = 12000;
 const GREETING_MS = 2800;
 const ENTRANCE_TEXTS = { line: LINE, idle: 'idle', denied: 'denied', unknown: 'unknown' };
+const PLACE_IDS = ['command', 'caret', 'enter', 'take-cv', 'hint', 'greeting'];
+const PAGE_IDS = ['texts', 'stage', 'view', 'light'];
 const ROOM_TEXTS = { greeting: 'greeting', notYet: 'not yet' };
 
 /** The little that the places need from an element of the page. */
@@ -27,11 +29,23 @@ class FakeElement extends EventTarget {
 }
 
 function fakePage() {
-  const byId = new Map(['command', 'caret', 'enter', 'hint', 'greeting'].map((id) => [id, new FakeElement()]));
-  const all = { '.sign': [1, 2, 3].map(() => new FakeElement()), '[data-answer]': [1, 2].map(() => new FakeElement()) };
+  const byId = new Map([...PLACE_IDS, ...PAGE_IDS].map((id) => [id, new FakeElement()]));
+  const [cv, message, lab, inRoom, below] = Array.from({ length: 5 }, () => new FakeElement());
+  const all = {
+    '.sign': [cv, message, lab],
+    'button.sign': [message, lab],
+    'a[download]': [cv, byId.get('take-cv')],
+    '[data-answer]': [inRoom, below],
+  };
+  const body = new FakeElement();
   FakeElement.focused = null;
-  globalThis.document = { getElementById: (id) => byId.get(id), querySelectorAll: (selector) => all[selector] };
-  return { ...Object.fromEntries(byId), signs: all['.sign'], answers: all['[data-answer]'] };
+  globalThis.document = {
+    body,
+    getElementById: (id) => byId.get(id),
+    querySelectorAll: (selector) => all[selector],
+  };
+  const takeCv = byId.get('take-cv');
+  return { ...Object.fromEntries(byId), body, takeCv, signs: all['.sign'], answers: all['[data-answer]'] };
 }
 
 function openEntrance(t, { isCalm = false } = {}) {
@@ -78,6 +92,26 @@ test('Enter and the button open the door, once', (t) => {
   assert.equal(entries(), 1);
   enter.dispatchEvent(new Event('click'));
   assert.equal(entries(), 2);
+});
+
+test('Enter opens the door from the page itself, but not from the CV link, which downloads', (t) => {
+  const { body, entries, press, takeCv } = openEntrance(t);
+  const preventDefault = t.mock.fn();
+  press('Enter', takeCv, { preventDefault });
+  assert.equal(entries(), 0);
+  assert.equal(preventDefault.mock.callCount(), 0);
+  press('Enter', body);
+  assert.equal(entries(), 1);
+});
+
+test('the arrows go through the line, the door and the CV', (t) => {
+  const { command, enter, press, takeCv } = openEntrance(t);
+  press('ArrowDown', command);
+  assert.equal(FakeElement.focused, enter);
+  press('ArrowDown', enter);
+  assert.equal(FakeElement.focused, takeCv);
+  press('ArrowDown', takeCv);
+  assert.equal(FakeElement.focused, command);
 });
 
 test('a wrong command gets its answer and the door stays shut', (t) => {
@@ -131,13 +165,41 @@ test('leaving during the greeting cancels it', (t) => {
   assert.equal(FakeElement.focused, null);
 });
 
-test('every sign answers, and the answer is gone on the next visit', (t) => {
+test('the signs that lead nowhere yet say so, and the answer is gone on the next visit', (t) => {
   const { answers, room, signs } = openRoom(t, false);
   const said = () => answers.map(({ textContent }) => textContent);
-  for (const sign of signs) {
+  const [cv, ...unfinished] = signs;
+  for (const sign of unfinished) {
     room.show(false);
     assert.deepEqual(said(), ['', '']);
     sign.dispatchEvent(new Event('click'));
     assert.deepEqual(said(), ['not yet', 'not yet']);
   }
+  room.show(false);
+  cv.dispatchEvent(new Event('click'));
+  assert.deepEqual(said(), ['', '']);
+});
+
+test('whoever takes the CV is answered in the place where they are', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout', 'setInterval'] });
+  const { answers, hint, takeCv, texts } = fakePage();
+  const page = new EventTarget();
+  texts.textContent = JSON.stringify({ cv: { downloaded: 'yours' }, entrance: ENTRANCE_TEXTS, room: ROOM_TEXTS });
+  Object.assign(globalThis, {
+    addEventListener: page.addEventListener.bind(page),
+    location: { hash: '' },
+    matchMedia: () => ({ matches: false }),
+  });
+  await import('../src/js/main.js');
+  takeCv.dispatchEvent(new Event('click'));
+  assert.equal(hint.textContent, 'yours');
+  t.mock.timers.tick(IDLE_MS);
+  assert.equal(hint.textContent, 'idle');
+  globalThis.location.hash = '#room';
+  page.dispatchEvent(new Event('hashchange'));
+  takeCv.dispatchEvent(new Event('click'));
+  assert.deepEqual(
+    answers.map(({ textContent }) => textContent),
+    ['yours', 'yours'],
+  );
 });
