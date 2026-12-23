@@ -1,4 +1,4 @@
-import { ROOM_ADDRESS } from './room.js';
+import { ROOM_ADDRESS } from './room.js?v=962700f1';
 
 /** A place that fills the screen, such as the message. The styles show it when the address names it. */
 export class Place {

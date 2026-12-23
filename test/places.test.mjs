@@ -18,9 +18,8 @@ function fakePage() {
   const byId = new Map([...PLACE_IDS, ...PAGE_IDS].map((id) => [id, new FakeElement()]));
   const [cv, message, lab] = ['', '#message', '#lab'].map((hash) => new FakeElement({ hash }));
   const [inRoom, below] = [new FakeElement(), new FakeElement()];
-  for (const [id, element] of Object.entries({ ...fakeMessage(), lab: fakePlace(), privacy: fakePlace() })) {
-    byId.set(id, element);
-  }
+  for (const [id, element] of Object.entries(fakeMessage())) byId.set(id, element);
+  for (const id of ['sent', 'lab', 'privacy']) byId.set(id, fakePlace());
   const all = {
     '.sign': [cv, message, lab],
     'a[download]': [cv, byId.get('take-cv')],
@@ -248,7 +247,7 @@ test('whoever takes the CV is answered where they are, and holding Enter takes i
     ['yours', 'yours'],
   );
   // The places that fill the screen leave that to the device, but they are lit and keep their place in the language.
-  for (const place of ['message', 'lab', 'privacy']) {
+  for (const place of ['message', 'sent', 'lab', 'privacy']) {
     goTo(`#${place}`);
     assert.equal(FakeElement.focused, places[place].heading, place);
     assert.equal(stage.classes.has('is-lit'), true);

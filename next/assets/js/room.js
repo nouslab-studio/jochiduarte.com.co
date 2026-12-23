@@ -1,4 +1,4 @@
-import { moveWithArrows } from './arrow-keys.js';
+import { moveWithArrows } from './arrow-keys.js?v=962700f1';
 
 const GREETING_MS = 2800;
 const WALK_MS = 650;

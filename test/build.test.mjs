@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { buildSite, fillTemplate, findOutdated, readConfig } from '../scripts/build.mjs';
+import { buildSite, fillTemplate, findOutdated, nameVersion, readConfig } from '../scripts/build.mjs';
 
 test('the texts take their places, safe for HTML', () => {
   assert.equal(
@@ -32,6 +32,17 @@ test('the texts for the scripts cannot close their element', () => {
   const filled = fillTemplate('{{texts}}', { sign: '</script>' });
   assert.equal(filled.includes('</script>'), false);
   assert.deepEqual(JSON.parse(filled), { sign: '</script>' });
+});
+
+test('the version changes with any script or style, and with nothing else', () => {
+  const nameWith = (changes) =>
+    nameVersion(new Map(Object.entries({ 'a.js': 'a', 'b.css': 'b', 'c.webp': 'c', ...changes })));
+  const version = nameWith({});
+  assert.match(version, /^[0-9a-f]{8}$/);
+  assert.equal(nameWith({ 'c.webp': 'new' }), version);
+  for (const changes of [{ 'a.js': 'new' }, { 'b.css': 'new' }, { 'd.js': '' }]) {
+    assert.notEqual(nameWith(changes), version);
+  }
 });
 
 test('next/ is what src/ produces', async () => {

@@ -15,6 +15,7 @@ const entrance = new Entrance({ texts: texts.entrance, calm, onEnter: openDoor }
 const places = {
   [ROOM_ADDRESS]: new Room({ texts: texts.room, stage, calm }),
   '#message': new Message({ element: document.getElementById('message'), texts: texts.message }),
+  '#sent': new Place(document.getElementById('sent')),
   '#lab': new Place(document.getElementById('lab')),
   '#privacy': new Place(document.getElementById('privacy')),
 };

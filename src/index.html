@@ -121,8 +121,8 @@
               <input type="hidden" name="access_key" value="{{page.form.key}}" />
               <input type="hidden" name="from_name" value="{{page.form.sender}}" />
               <input type="hidden" name="subject" value="{{message.subject}}" />
-              <!-- The scripts wait for the answer here. Without them the service brings the visitor back. -->
-              <noscript><input type="hidden" name="redirect" value="{{page.address}}#sent" /></noscript>
+              <!-- The scripts take this out and answer here. Without them the service brings the visitor back. -->
+              <input id="message-return" type="hidden" name="redirect" value="{{page.address}}#sent" />
               <input id="message-trap" class="trap" type="checkbox" name="botcheck" />
               <div class="pair">
                 <div class="field">
@@ -147,14 +147,14 @@
           </div>
         </div>
       </section>
-      <noscript>
-        <section id="sent" class="place">
-          <div class="column talk">
-            <img src="{{page.assets}}/img/sudo.webp" width="320" height="320" alt="{{name}}" />
-            <p class="cut"><i class="tail"></i>{{message.sent}}</p>
-          </div>
-        </section>
-      </noscript>
+      <!-- Where the service brings back whoever sent the message without the scripts. -->
+      <section id="sent" class="place">
+        <h2 class="visually-hidden" tabindex="-1">{{room.message}}</h2>
+        <div class="column talk">
+          <img src="{{page.assets}}/img/sudo.webp" width="320" height="320" alt="{{name}}" />
+          <p class="cut"><i class="tail"></i>{{message.sent}}</p>
+        </div>
+      </section>
 
       <section id="lab" class="place lab">
         <h2 class="visually-hidden" tabindex="-1">{{lab.title}}</h2>
