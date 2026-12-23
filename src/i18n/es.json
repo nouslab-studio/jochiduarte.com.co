@@ -1,6 +1,10 @@
 {
   "language": "es",
   "name": "Jochi Duarte",
+  "otherLanguage": {
+    "link": "ES / EN",
+    "linkInFull": "ES / EN, cambiar a inglés"
+  },
   "cv": {
     "link": "CV",
     "linkInFull": "CV, descargar en PDF",
