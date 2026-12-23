@@ -1,8 +1,8 @@
-import { Entrance } from './entrance.js?v=95f727cb';
-import { Message } from './message.js?v=95f727cb';
-import { waitForPicture } from './picture.js?v=95f727cb';
-import { Place } from './place.js?v=95f727cb';
-import { ROOM_ADDRESS, Room } from './room.js?v=95f727cb';
+import { Entrance } from './entrance.js?v=b83ca11c';
+import { Message } from './message.js?v=b83ca11c';
+import { waitForPicture } from './picture.js?v=b83ca11c';
+import { Place } from './place.js?v=b83ca11c';
+import { ROOM_ADDRESS, Room } from './room.js?v=b83ca11c';
 
 const texts = JSON.parse(document.getElementById('texts').textContent);
 const stage = document.getElementById('stage');
@@ -40,9 +40,10 @@ function render() {
   view.alt = isLit ? texts.room.room : texts.entrance.room;
   // Changing the language does not send the visitor back to the door.
   otherLanguage.hash = location.hash;
+  const isReturn = shownPlace !== null;
   shownPlace?.hide();
   shownPlace = place;
-  place.show(isDoorOpening);
+  place.show({ isGuest: isDoorOpening, isReturn });
   isDoorOpening = false;
 }
 

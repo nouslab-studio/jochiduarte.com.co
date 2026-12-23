@@ -1,5 +1,5 @@
-import { moveWithArrows } from './arrow-keys.js?v=95f727cb';
-import { readCommand } from './command.js?v=95f727cb';
+import { moveWithArrows } from './arrow-keys.js?v=b83ca11c';
+import { readCommand } from './command.js?v=b83ca11c';
 
 const IDLE_MS = 12000;
 const LETTER_MS = 95;
@@ -26,9 +26,11 @@ export class Entrance {
     this.#command.addEventListener('input', () => this.#onInput());
   }
 
-  show() {
+  /** Whoever comes back finds the door at hand, wherever they came from: Enter opens it again. */
+  show({ isReturn }) {
     this.say('');
     this.#writeLine();
+    if (isReturn) this.#enter.focus({ preventScroll: true });
   }
 
   hide() {

@@ -105,6 +105,14 @@ button {
 }
 
 /* The header lies over things that can be touched: only its links take the finger. */
+.header h1 a {
+  display: grid;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+  pointer-events: auto;
+}
+
 .shortcut {
   display: grid;
   place-items: center;
@@ -116,7 +124,7 @@ button {
   pointer-events: auto;
 }
 
-.shortcut:hover {
+.header a:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
 }

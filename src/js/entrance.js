@@ -26,9 +26,11 @@ export class Entrance {
     this.#command.addEventListener('input', () => this.#onInput());
   }
 
-  show() {
+  /** Whoever comes back finds the door at hand, wherever they came from: Enter opens it again. */
+  show({ isReturn }) {
     this.say('');
     this.#writeLine();
+    if (isReturn) this.#enter.focus({ preventScroll: true });
   }
 
   hide() {

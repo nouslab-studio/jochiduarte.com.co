@@ -26,7 +26,7 @@ export class Room {
   }
 
   /** Whoever came through the door is greeted first; whoever arrives by the address finds the signs at once. */
-  show(isGuest) {
+  show({ isGuest }) {
     if (!isGuest) {
       this.#offerSigns();
       return;
