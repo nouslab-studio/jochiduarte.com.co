@@ -4,8 +4,8 @@ import test from 'node:test';
 import { runInNewContext } from 'node:vm';
 
 const script = await readFile(new URL('../src/js/language.js', import.meta.url), 'utf8');
-const ENGLISH_PAGE = 'https://example.com/next/';
-const SPANISH_PAGE = 'https://example.com/next/es/';
+const ENGLISH_PAGE = 'https://example.com/';
+const SPANISH_PAGE = 'https://example.com/es/';
 
 function fakeStorage(saved) {
   const items = new Map(saved ? [['language', saved]] : []);

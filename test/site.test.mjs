@@ -11,6 +11,7 @@ const template = await read('index.html');
 const english = JSON.parse(await read('i18n/en.json'));
 const spanish = JSON.parse(await read('i18n/es.json'));
 const PAGES = ['index.html', 'es/index.html'];
+const ADDRESS = 'https://jochiduarte.com.co/';
 const scripts = await Promise.all(
   (await readdir(new URL('../src/js/', import.meta.url))).map((name) => read(`js/${name}`)),
 );
@@ -25,7 +26,7 @@ const findText = (texts, key) => key.split('.').reduce((branch, name) => branch[
 
 const readPage = (path) => site.get(path).toString();
 
-/** The file an address leads to, as a path inside next/. A folder is served by its index.html. */
+/** The file an address leads to, as a path from the root. A folder is served by its index.html. */
 function resolveAddress(path, address) {
   if (address.includes(':')) return address;
   const file = posix.join(posix.dirname(path), address.replace(/\?v=\w+$/, ''));
@@ -33,20 +34,42 @@ function resolveAddress(path, address) {
 }
 
 /**
- * The files a page, a style or a script asks for. The alternates only tell search engines about the languages, and a
- * link to the same page, to an email or to the lab asks for nothing.
+ * The files a page, a style or a script asks for. The alternates and the canonical only tell search engines which page is
+ * which, and a link to the same page, to an email or to the lab asks for nothing.
  */
 function listRequests(path, content) {
   const pattern = /(?:src|href)="([^"]+)"|url\('([^']+)'\)|from '([^']+)'/g;
-  const withoutAlternates = content.replace(/<link rel="alternate"[^>]*>/g, '');
-  return [...withoutAlternates.matchAll(pattern)]
+  const withoutNames = content.replace(/<link rel="(alternate|canonical)"[^>]*>/g, '');
+  return [...withoutNames.matchAll(pattern)]
     .map((match) => match[1] ?? match[2] ?? match[3])
     .filter((address) => !/^(#|mailto:)/.test(address) && address !== config.lab.address)
     .map((address) => resolveAddress(path, address));
 }
 
-test('search engines are asked to stay out', () => {
-  for (const path of PAGES) assert.match(readPage(path), /<meta name="robots" content="noindex" \/>/, path);
+test('search engines may come in, and each page says its own address', () => {
+  assert.equal(site.get('robots.txt').toString().includes('Disallow: /\n'), false);
+  for (const path of PAGES) {
+    assert.equal(readPage(path).includes('noindex'), false, path);
+    assert.ok(readPage(path).includes(`<link rel="canonical" href="${ADDRESS}${path.replace('index.html', '')}" />`));
+  }
+});
+
+test('the sitemap has the two pages, with the same alternates as they do', () => {
+  const sitemap = site.get('sitemap.xml').toString();
+  const addresses = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, address]) => address);
+  assert.deepEqual(addresses, [ADDRESS, `${ADDRESS}es/`]);
+  const listAlternates = (content) => content.match(/rel="alternate" hreflang="[^"]+" href="[^"]+"/g);
+  const alternates = PAGES.flatMap((path) => listAlternates(readPage(path)));
+  assert.equal(alternates.length, 6);
+  assert.deepEqual(listAlternates(sitemap), alternates);
+  assert.ok(site.get('robots.txt').toString().includes(`Sitemap: ${ADDRESS}sitemap.xml`));
+});
+
+test('the icon that browsers look for at the root is the one of the pages', () => {
+  const HEADER_BYTES = 22;
+  const icon = site.get('favicon.ico');
+  assert.deepEqual([...icon.subarray(0, 4)], [0, 0, 1, 0]);
+  assert.ok(icon.subarray(HEADER_BYTES).equals(site.get('assets/img/icon.png')));
 });
 
 test('each page loads the language script before its styles', () => {
@@ -64,9 +87,9 @@ test('each page says its language, and both name the same addresses for each one
   assert.match(englishPage, /<html lang="en">/);
   assert.match(spanishPage, /<html lang="es">/);
   assert.deepEqual(listAlternates(englishPage), [
-    ['en', 'https://jochiduarte.com.co/next/'],
-    ['es', 'https://jochiduarte.com.co/next/es/'],
-    ['x-default', 'https://jochiduarte.com.co/next/'],
+    ['en', ADDRESS],
+    ['es', `${ADDRESS}es/`],
+    ['x-default', ADDRESS],
   ]);
   assert.deepEqual(listAlternates(spanishPage), listAlternates(englishPage));
 });
@@ -163,7 +186,7 @@ test('the message can be sent without scripts, and the visitor comes back to the
     // It is there with scripts too, in case they did not start: no one ends up in a page of the service.
     const withScripts = page.replace(/<noscript>.*?<\/noscript>/gs, '');
     const [, back] = withScripts.match(/<input id="message-return" type="hidden" name="redirect" value="([^"]+)" \/>/);
-    assert.equal(back, `https://jochiduarte.com.co/next/${path.replace('index.html', '')}#sent`);
+    assert.equal(back, `${ADDRESS}${path.replace('index.html', '')}#sent`);
     assert.match(withScripts, /<section id="sent" class="place">/);
   }
 });

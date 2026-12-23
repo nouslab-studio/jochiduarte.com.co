@@ -1,15 +1,15 @@
-// Builds one page per language from src/ into next/. With --check it only says whether next/ is up to date.
+// Builds the site from src/ into the root of the repository, which is what GitHub Pages serves.
+// With --check it only says whether what is built is up to date.
 import { createHash } from 'node:crypto';
-import { realpathSync } from 'node:fs';
+import { existsSync, realpathSync } from 'node:fs';
 import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const SOURCE = join(ROOT, 'src');
-const OUTPUT = join(ROOT, 'next');
 const ASSET_FOLDERS = ['cv', 'fonts', 'img', 'js', 'styles'];
-const SITE_ADDRESS = 'https://jochiduarte.com.co/next/';
+const SITE_ADDRESS = 'https://jochiduarte.com.co/';
 const LANGUAGES = [
   { code: 'en', folder: '' },
   { code: 'es', folder: 'es/' },
@@ -77,6 +77,14 @@ async function readAssets() {
   return assets;
 }
 
+/** The files that browsers and search engines look for at the root, such as robots.txt. They go as they are. */
+async function readRootFiles() {
+  const folder = join(SOURCE, 'root');
+  const files = new Map();
+  for (const name of await readdir(folder)) files.set(name, await readFile(join(folder, name)));
+  return files;
+}
+
 /** A name for the scripts and the styles as they are now: it changes when any of them does. */
 export function nameVersion(assets) {
   const hash = createHash('sha256');
@@ -93,9 +101,9 @@ export function nameVersion(assets) {
  */
 const addVersion = (content, version) => content.replace(/(\/[\w-]+\.(?:js|css))(?=["'])/g, `$1?v=${version}`);
 
-/** Every file of the built site, by its path inside next/. */
+/** Every file of the built site, by its path from the root. */
 export async function buildSite(config) {
-  const site = await readAssets();
+  const site = new Map([...(await readAssets()), ...(await readRootFiles())]);
   const version = nameVersion(site);
   for (const [path, content] of site) {
     if (path.endsWith('.js')) site.set(path, Buffer.from(addVersion(content.toString(), version)));
@@ -109,28 +117,42 @@ export async function buildSite(config) {
   return site;
 }
 
-/** The files of next/, or none if it has not been built yet. */
-async function listBuiltFiles() {
-  try {
-    return await listFiles(OUTPUT);
-  } catch (error) {
-    if (error.code === 'ENOENT') return [];
-    throw error;
+/** The content of the files that are there, by their paths. */
+async function readBuiltFiles(paths) {
+  const files = new Map();
+  for (const path of paths) {
+    try {
+      files.set(path, await readFile(join(ROOT, path)));
+    } catch (error) {
+      if (error.code !== 'ENOENT') throw error;
+    }
   }
+  return files;
 }
 
-/** The paths where next/ differs from what src/ produces: missing, changed or left over. */
+/** What is in the folders of the site: they belong to the build, so a file that it does not produce is left over. */
+async function listOwnFolders(site) {
+  const inFolders = [...site.keys()].filter((path) => path.includes('/'));
+  const folders = new Set(inFolders.map((path) => path.split('/')[0]));
+  const paths = [];
+  for (const folder of folders) {
+    if (!existsSync(join(ROOT, folder))) continue;
+    for (const file of await listFiles(join(ROOT, folder))) paths.push(relative(ROOT, file));
+  }
+  return paths;
+}
+
+/** The paths where what is built differs from what src/ produces: missing, changed or left over. */
 export async function findOutdated(site) {
-  const built = new Map();
-  for (const file of await listBuiltFiles()) built.set(relative(OUTPUT, file), await readFile(file));
-  const paths = new Set([...site.keys(), ...built.keys()]);
+  const paths = new Set([...site.keys(), ...(await listOwnFolders(site))]);
+  const built = await readBuiltFiles(paths);
   const isCurrent = (path) => site.has(path) && built.has(path) && site.get(path).equals(built.get(path));
   return [...paths].filter((path) => !isCurrent(path)).sort();
 }
 
 async function writeSite(site) {
   for (const path of await findOutdated(site)) {
-    const file = join(OUTPUT, path);
+    const file = join(ROOT, path);
     if (!site.has(path)) {
       await rm(file);
       continue;
@@ -144,15 +166,15 @@ async function main() {
   const site = await buildSite(await readConfig());
   if (!process.argv.includes('--check')) {
     await writeSite(site);
-    console.log(`next/ has ${site.size} files`);
+    console.log(`The site has ${site.size} files`);
     return;
   }
   const outdated = await findOutdated(site);
   if (outdated.length === 0) {
-    console.log('next/ is up to date');
+    console.log('The site is up to date');
     return;
   }
-  console.error(`next/ is not up to date. Run node scripts/build.mjs\n${outdated.join('\n')}`);
+  console.error(`The site is not up to date. Run node scripts/build.mjs\n${outdated.join('\n')}`);
   process.exitCode = 1;
 }
 

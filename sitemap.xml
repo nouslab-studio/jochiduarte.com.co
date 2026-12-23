@@ -1,105 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://jochiduarte.com.co/sudo/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://jochiduarte.com.co/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jochiduarte.com.co/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jochiduarte.com.co/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jochiduarte.com.co/"/>
   </url>
   <url>
     <loc>https://jochiduarte.com.co/es/</loc>
-    <lastmod>2026-12-04</lastmod>
-    <xhtml:link rel="alternate" hreflang="es" href="https://jochiduarte.com.co/es/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://jochiduarte.com.co/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jochiduarte.com.co/"/>
-  </url>
-  <url>
-    <loc>https://jochiduarte.com.co/desarrollo-apps-flutter-bogota/</loc>
-    <lastmod>2026-12-04</lastmod>
-    <xhtml:link rel="alternate" hreflang="es" href="https://jochiduarte.com.co/desarrollo-apps-flutter-bogota/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jochiduarte.com.co/en/flutter-developer-colombia/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jochiduarte.com.co/desarrollo-apps-flutter-bogota/"/>
-  </url>
-  <url>
-    <loc>https://jochiduarte.com.co/desarrollo-web-nextjs-supabase/</loc>
-    <lastmod>2026-12-04</lastmod>
-    <xhtml:link rel="alternate" hreflang="es" href="https://jochiduarte.com.co/desarrollo-web-nextjs-supabase/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jochiduarte.com.co/en/nextjs-supabase-developer/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jochiduarte.com.co/desarrollo-web-nextjs-supabase/"/>
-  </url>
-  <url>
-    <loc>https://jochiduarte.com.co/soporte-apps-y-webs/</loc>
-    <lastmod>2026-12-04</lastmod>
-    <xhtml:link rel="alternate" hreflang="es" href="https://jochiduarte.com.co/soporte-apps-y-webs/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jochiduarte.com.co/en/app-maintenance/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jochiduarte.com.co/soporte-apps-y-webs/"/>
-  </url>
-  <url>
-    <loc>https://jochiduarte.com.co/acerca-de-mi/</loc>
-    <lastmod>2026-12-04</lastmod>
-    <xhtml:link rel="alternate" hreflang="es" href="https://jochiduarte.com.co/acerca-de-mi/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jochiduarte.com.co/en/about/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jochiduarte.com.co/acerca-de-mi/"/>
-  </url>
-  <url>
-    <loc>https://jochiduarte.com.co/contacto/</loc>
-    <lastmod>2026-12-04</lastmod>
-    <xhtml:link rel="alternate" hreflang="es" href="https://jochiduarte.com.co/contacto/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jochiduarte.com.co/en/contact/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jochiduarte.com.co/contacto/"/>
-  </url>
-  <url>
-    <loc>https://jochiduarte.com.co/privacidad/</loc>
-    <lastmod>2026-12-04</lastmod>
-    <xhtml:link rel="alternate" hreflang="es" href="https://jochiduarte.com.co/privacidad/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jochiduarte.com.co/en/privacy/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jochiduarte.com.co/privacidad/"/>
-  </url>
-  <url>
-    <loc>https://jochiduarte.com.co/</loc>
-    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://jochiduarte.com.co/es/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jochiduarte.com.co/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://jochiduarte.com.co/"/>
-  </url>
-  <url>
-    <loc>https://jochiduarte.com.co/en/flutter-developer-colombia/</loc>
-    <lastmod>2026-12-04</lastmod>
-    <xhtml:link rel="alternate" hreflang="es" href="https://jochiduarte.com.co/desarrollo-apps-flutter-bogota/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jochiduarte.com.co/en/flutter-developer-colombia/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jochiduarte.com.co/desarrollo-apps-flutter-bogota/"/>
-  </url>
-  <url>
-    <loc>https://jochiduarte.com.co/en/nextjs-supabase-developer/</loc>
-    <lastmod>2026-12-04</lastmod>
-    <xhtml:link rel="alternate" hreflang="es" href="https://jochiduarte.com.co/desarrollo-web-nextjs-supabase/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jochiduarte.com.co/en/nextjs-supabase-developer/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jochiduarte.com.co/desarrollo-web-nextjs-supabase/"/>
-  </url>
-  <url>
-    <loc>https://jochiduarte.com.co/en/app-maintenance/</loc>
-    <lastmod>2026-12-04</lastmod>
-    <xhtml:link rel="alternate" hreflang="es" href="https://jochiduarte.com.co/soporte-apps-y-webs/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jochiduarte.com.co/en/app-maintenance/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jochiduarte.com.co/soporte-apps-y-webs/"/>
-  </url>
-  <url>
-    <loc>https://jochiduarte.com.co/en/about/</loc>
-    <lastmod>2026-12-04</lastmod>
-    <xhtml:link rel="alternate" hreflang="es" href="https://jochiduarte.com.co/acerca-de-mi/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jochiduarte.com.co/en/about/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jochiduarte.com.co/acerca-de-mi/"/>
-  </url>
-  <url>
-    <loc>https://jochiduarte.com.co/en/contact/</loc>
-    <lastmod>2026-12-04</lastmod>
-    <xhtml:link rel="alternate" hreflang="es" href="https://jochiduarte.com.co/contacto/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jochiduarte.com.co/en/contact/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jochiduarte.com.co/contacto/"/>
-  </url>
-  <url>
-    <loc>https://jochiduarte.com.co/en/privacy/</loc>
-    <lastmod>2026-12-04</lastmod>
-    <xhtml:link rel="alternate" hreflang="es" href="https://jochiduarte.com.co/privacidad/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jochiduarte.com.co/en/privacy/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jochiduarte.com.co/privacidad/"/>
   </url>
 </urlset>
