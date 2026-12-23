@@ -146,6 +146,15 @@ test('while the lab is closed the page does not lead to it, and says so', async 
   }
 });
 
+test('the phone is in the privacy policy and nowhere else', () => {
+  for (const path of PAGES) {
+    const page = readPage(path);
+    const [policy] = page.match(/<section id="privacy".*?<\/section>/s);
+    assert.equal(policy.split(config.phone).length, 2, path);
+    assert.equal(page.split(config.phone).length, 2, path);
+  }
+});
+
 test('no text is written in the page itself', () => {
   const visible = template.replace(/<[^>]*>/g, '').replace(/\{\{[\w.]+\}\}/g, '');
   assert.equal(visible.trim(), '');
