@@ -48,6 +48,31 @@ function fakePage() {
   return { ...Object.fromEntries(byId), body, takeCv, signs: all['.sign'], answers: all['[data-answer]'] };
 }
 
+/** The whole page, with the scripts that join its places. */
+async function openPage(t) {
+  t.mock.timers.enable({ apis: ['setTimeout', 'setInterval'] });
+  const elements = fakePage();
+  const visitor = new EventTarget();
+  const texts = { cv: { downloaded: 'yours' }, entrance: ENTRANCE_TEXTS, room: ROOM_TEXTS };
+  elements.texts.textContent = JSON.stringify(texts);
+  Object.assign(globalThis, {
+    addEventListener: visitor.addEventListener.bind(visitor),
+    location: { hash: '' },
+    matchMedia: () => ({ matches: false }),
+  });
+  await import('../src/js/main.js');
+  const goToRoom = () => {
+    globalThis.location.hash = '#room';
+    visitor.dispatchEvent(new Event('hashchange'));
+  };
+  const isEnterStopped = (repeat) => {
+    const event = Object.assign(new Event('keydown', { cancelable: true }), { key: 'Enter', repeat });
+    visitor.dispatchEvent(event);
+    return event.defaultPrevented;
+  };
+  return { ...elements, goToRoom, isEnterStopped };
+}
+
 function openEntrance(t, { isCalm = false } = {}) {
   t.mock.timers.enable({ apis: ['setTimeout', 'setInterval'] });
   const page = fakePage();
@@ -87,7 +112,6 @@ test('Enter and the button open the door, once', (t) => {
   const { command, enter, entries, press } = openEntrance(t);
   press('Enter', command);
   assert.equal(entries(), 1);
-  press('Enter', command, { repeat: true });
   press('Enter', enter);
   assert.equal(entries(), 1);
   enter.dispatchEvent(new Event('click'));
@@ -180,23 +204,15 @@ test('the signs that lead nowhere yet say so, and the answer is gone on the next
   assert.deepEqual(said(), ['', '']);
 });
 
-test('whoever takes the CV is answered in the place where they are', async (t) => {
-  t.mock.timers.enable({ apis: ['setTimeout', 'setInterval'] });
-  const { answers, hint, takeCv, texts } = fakePage();
-  const page = new EventTarget();
-  texts.textContent = JSON.stringify({ cv: { downloaded: 'yours' }, entrance: ENTRANCE_TEXTS, room: ROOM_TEXTS });
-  Object.assign(globalThis, {
-    addEventListener: page.addEventListener.bind(page),
-    location: { hash: '' },
-    matchMedia: () => ({ matches: false }),
-  });
-  await import('../src/js/main.js');
+test('whoever takes the CV is answered where they are, and holding Enter takes it once', async (t) => {
+  const { answers, goToRoom, hint, isEnterStopped, takeCv } = await openPage(t);
   takeCv.dispatchEvent(new Event('click'));
   assert.equal(hint.textContent, 'yours');
   t.mock.timers.tick(IDLE_MS);
   assert.equal(hint.textContent, 'idle');
-  globalThis.location.hash = '#room';
-  page.dispatchEvent(new Event('hashchange'));
+  assert.deepEqual([isEnterStopped(false), isEnterStopped(true)], [false, true]);
+  goToRoom();
+  assert.deepEqual([isEnterStopped(false), isEnterStopped(true)], [false, true]);
   takeCv.dispatchEvent(new Event('click'));
   assert.deepEqual(
     answers.map(({ textContent }) => textContent),

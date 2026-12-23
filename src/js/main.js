@@ -40,7 +40,11 @@ function render() {
 }
 
 addEventListener('hashchange', render);
-addEventListener('keydown', (event) => currentPlace().onKey(event));
+addEventListener('keydown', (event) => {
+  // Holding Enter counts once: the CV is not downloaded over and over.
+  if (event.key === 'Enter' && event.repeat) event.preventDefault();
+  else currentPlace().onKey(event);
+});
 for (const link of document.querySelectorAll('a[download]')) {
   link.addEventListener('click', () => currentPlace().say(texts.cv.downloaded));
 }

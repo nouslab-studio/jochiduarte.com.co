@@ -49,7 +49,7 @@ export class Entrance {
     // On a button or a link, Enter is theirs.
     if (key === 'Enter' && (isEditing || target === document.body)) {
       event.preventDefault();
-      if (!event.repeat) this.#run();
+      this.#run();
       return;
     }
     if (isEditing && (key === 'ArrowLeft' || key === 'ArrowRight')) return;
