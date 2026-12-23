@@ -1,0 +1,98 @@
+// Builds one page per language from src/ into next/. With --check it only says whether next/ is up to date.
+import { realpathSync } from 'node:fs';
+import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { dirname, join, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
+const SOURCE = join(ROOT, 'src');
+const OUTPUT = join(ROOT, 'next');
+const ASSET_FOLDERS = ['fonts', 'img', 'js', 'styles'];
+const LANGUAGES = [{ code: 'es', folder: '' }];
+
+const HTML_ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
+const escapeHtml = (text) => text.replace(/[&<>"]/g, (character) => HTML_ESCAPES[character]);
+
+/** The texts as JSON that cannot close the script element that holds it. */
+const embedJson = (texts) => JSON.stringify(texts).replaceAll('<', '\\u003c');
+
+/** Puts the texts in the template: {{entrance.enter}} is one text and {{texts}} is all of them, for the scripts. */
+export function fillTemplate(template, texts) {
+  return template.replace(/\{\{([\w.]+)\}\}/g, (_, key) => {
+    if (key === 'texts') return embedJson(texts);
+    const text = key.split('.').reduce((branch, name) => branch?.[name], texts);
+    if (typeof text !== 'string') throw new Error(`Missing text: ${key}`);
+    return escapeHtml(text);
+  });
+}
+
+async function listFiles(folder) {
+  const entries = await readdir(folder, { recursive: true, withFileTypes: true });
+  return entries.filter((entry) => entry.isFile()).map((entry) => join(entry.parentPath, entry.name));
+}
+
+/** Every file of the built site, by its path inside next/. */
+export async function buildSite() {
+  const site = new Map();
+  const template = await readFile(join(SOURCE, 'index.html'), 'utf8');
+  for (const { code, folder } of LANGUAGES) {
+    const texts = JSON.parse(await readFile(join(SOURCE, 'i18n', `${code}.json`), 'utf8'));
+    site.set(join(folder, 'index.html'), Buffer.from(fillTemplate(template, texts)));
+  }
+  for (const folder of ASSET_FOLDERS) {
+    for (const file of await listFiles(join(SOURCE, folder))) {
+      site.set(join('assets', relative(SOURCE, file)), await readFile(file));
+    }
+  }
+  return site;
+}
+
+/** The files of next/, or none if it has not been built yet. */
+async function listBuiltFiles() {
+  try {
+    return await listFiles(OUTPUT);
+  } catch (error) {
+    if (error.code === 'ENOENT') return [];
+    throw error;
+  }
+}
+
+/** The paths where next/ differs from what src/ produces: missing, changed or left over. */
+export async function findOutdated(site) {
+  const built = new Map();
+  for (const file of await listBuiltFiles()) built.set(relative(OUTPUT, file), await readFile(file));
+  const paths = new Set([...site.keys(), ...built.keys()]);
+  const isCurrent = (path) => site.has(path) && built.has(path) && site.get(path).equals(built.get(path));
+  return [...paths].filter((path) => !isCurrent(path)).sort();
+}
+
+async function writeSite(site) {
+  for (const path of await findOutdated(site)) {
+    const file = join(OUTPUT, path);
+    if (!site.has(path)) {
+      await rm(file);
+      continue;
+    }
+    await mkdir(dirname(file), { recursive: true });
+    await writeFile(file, site.get(path));
+  }
+}
+
+async function main() {
+  const site = await buildSite();
+  if (!process.argv.includes('--check')) {
+    await writeSite(site);
+    console.log(`next/ has ${site.size} files`);
+    return;
+  }
+  const outdated = await findOutdated(site);
+  if (outdated.length === 0) {
+    console.log('next/ is up to date');
+    return;
+  }
+  console.error(`next/ is not up to date. Run node scripts/build.mjs\n${outdated.join('\n')}`);
+  process.exitCode = 1;
+}
+
+const isRunDirectly = realpathSync(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isRunDirectly) await main();

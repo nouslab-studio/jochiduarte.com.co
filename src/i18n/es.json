@@ -1,0 +1,22 @@
+{
+  "language": "es",
+  "name": "Jochi Duarte",
+  "entrance": {
+    "line": "sudo open cv",
+    "command": "Comando",
+    "enter": "Entrar",
+    "room": "Mi cuarto de noche, casi a oscuras. Soy una silueta contra la luz de mis pantallas.",
+    "turningOn": "Ya prendo la luz.",
+    "idle": "¿Entras o te quedas mirando el cursor?",
+    "denied": "Permiso denegado. Aquí las cosas se piden con sudo.",
+    "unknown": "No conozco ese comando."
+  },
+  "room": {
+    "room": "Mi cuarto con la luz encendida. Estoy en mi silla y te guiño un ojo.",
+    "greeting": "Llegaste. Pasa.",
+    "cv": "Descarga mi CV",
+    "message": "Escríbeme",
+    "lab": "NousLab",
+    "notYet": "En obra."
+  }
+}

@@ -1,0 +1,33 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { buildSite, fillTemplate, findOutdated } from '../scripts/build.mjs';
+
+test('the texts take their places, safe for HTML', () => {
+  assert.equal(
+    fillTemplate('<p>{{room.sign}}</p>', { room: { sign: 'A & "B" <i>' } }),
+    '<p>A &amp; &quot;B&quot; &lt;i&gt;</p>',
+  );
+});
+
+test('a text that is missing stops the build', () => {
+  assert.throws(() => fillTemplate('{{room.sign}}', { room: {} }), /Missing text: room\.sign/);
+  assert.throws(() => fillTemplate('{{room}}', { room: {} }), /Missing text: room/);
+});
+
+test('the texts for the scripts cannot close their element', () => {
+  const filled = fillTemplate('{{texts}}', { sign: '</script>' });
+  assert.equal(filled.includes('</script>'), false);
+  assert.deepEqual(JSON.parse(filled), { sign: '</script>' });
+});
+
+test('next/ is what src/ produces', async () => {
+  assert.deepEqual(await findOutdated(await buildSite()), []);
+});
+
+test('a missing, changed or left over file is outdated', async () => {
+  const site = await buildSite();
+  site.set('index.html', Buffer.from('changed'));
+  site.set('new.txt', Buffer.from(''));
+  site.delete('assets/js/main.js');
+  assert.deepEqual(await findOutdated(site), ['assets/js/main.js', 'index.html', 'new.txt']);
+});

@@ -1,0 +1,128 @@
+.entrance {
+  position: absolute;
+  z-index: 3;
+  top: 19cqh;
+  left: var(--side);
+  width: min(52cqw, 720px);
+  transition: opacity 0.4s;
+}
+
+.is-lit .entrance {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35em;
+  margin-bottom: 26px;
+  font:
+    700 clamp(29px, 5.2cqw, 66px) / 1.1 'JetBrains Mono',
+    ui-monospace,
+    Menlo,
+    monospace;
+}
+
+.prompt::before {
+  content: '>';
+  color: var(--glow);
+}
+
+.typed {
+  position: relative;
+  flex: 1;
+}
+
+.typed input {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  caret-color: transparent;
+  outline: 0;
+}
+
+.typed input:focus {
+  caret-color: var(--glow);
+}
+
+.typed:focus-within::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -8px;
+  height: 3px;
+  background: var(--violet);
+}
+
+.caret {
+  position: absolute;
+  bottom: 0.08em;
+  left: calc(var(--letters, 12) * 1ch);
+  width: 0.58em;
+  height: 0.1em;
+  background: var(--glow);
+  animation: blink 1.1s steps(1) infinite;
+  pointer-events: none;
+}
+
+.typed:focus-within .caret {
+  display: none;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.hint {
+  min-height: 3em;
+  max-width: 26ch;
+  margin-top: 18px;
+  font-size: 20px;
+  line-height: 1.3;
+  text-shadow: 0 1px 10px #000;
+}
+
+@container (max-aspect-ratio: 1/1) {
+  .entrance {
+    top: auto;
+    right: var(--side);
+    bottom: max(clamp(20px, 5cqh, 60px), env(safe-area-inset-bottom));
+    width: auto;
+  }
+
+  .line {
+    margin-bottom: 20px;
+    font-size: clamp(29px, 8.6cqw, 64px);
+  }
+
+  .hint {
+    position: absolute;
+    bottom: 100%;
+    min-height: 0;
+    max-width: 22ch;
+    margin: 0 0 14px;
+  }
+}
+
+/* Short, wide screens, such as a phone on its side. */
+@container (min-aspect-ratio: 1/1) and (max-height: 560px) {
+  .entrance {
+    top: 66px;
+    width: 62cqw;
+  }
+
+  .line {
+    margin-bottom: 14px;
+  }
+
+  .hint {
+    min-height: 0;
+    max-width: none;
+    margin-top: 8px;
+    font-size: 17px;
+  }
+}
