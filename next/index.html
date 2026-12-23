@@ -21,9 +21,11 @@
     <link rel="stylesheet" href="assets/styles/scene.css" />
     <link rel="stylesheet" href="assets/styles/entrance.css" />
     <link rel="stylesheet" href="assets/styles/room.css" />
+    <link rel="stylesheet" href="assets/styles/place.css" />
+    <link rel="stylesheet" href="assets/styles/message.css" />
     <noscript><link rel="stylesheet" href="assets/styles/no-script.css" /></noscript>
     <script type="application/json" id="texts">
-      {"language":"en","name":"Jochi Duarte","otherLanguage":{"link":"ES / EN","linkInFull":"ES / EN, switch to Spanish"},"cv":{"link":"CV","linkInFull":"CV, download the PDF","download":"Download my CV","downloaded":"Done. It’s all yours."},"entrance":{"line":"sudo open cv","command":"Command","enter":"Enter","room":"My room at night, almost dark. I’m a silhouette against the light of my screens.","turningOn":"Let me get the light.","idle":"Coming in, or just watching the cursor?","denied":"Permission denied. Around here, you ask with sudo.","unknown":"I don’t know that command."},"room":{"room":"My room with the light on. I’m in my chair, winking at you.","greeting":"You made it. Come on in.","cv":"Download my CV","message":"Say hi","lab":"NousLab","notYet":"Still building it."}}
+      {"language":"en","name":"Jochi Duarte","otherLanguage":{"link":"ES / EN","linkInFull":"ES / EN, switch to Spanish"},"cv":{"link":"CV","linkInFull":"CV, download the PDF","download":"Download my CV","downloaded":"Done. It’s all yours."},"entrance":{"line":"sudo open cv","command":"Command","enter":"Enter","room":"My room at night, almost dark. I’m a silhouette against the light of my screens.","turningOn":"Let me get the light.","idle":"Coming in, or just watching the cursor?","denied":"Permission denied. Around here, you ask with sudo.","unknown":"I don’t know that command."},"room":{"room":"My room with the light on. I’m in my chair, winking at you.","greeting":"You made it. Come on in.","cv":"Download my CV","message":"Say hi","lab":"NousLab","link":"To the room"},"message":{"subject":"New message from jochiduarte.com.co","says":"Say hi.","name":"Your name","nameMissing":"Your name is missing.","email":"Your email","emailMissing":"I need an email to write back to you.","text":"Your message","textMissing":"Your message is missing.","use":"I only use this to write back to you.","send":"Send","missing":"Something’s missing.","sending":"Sending…","sent":"Sent.","failed":"It didn’t go through. Try again."},"lab":{"title":"The window: NousLab","closed":"That’s my lab. It’s not open yet."}}
     </script>
     <script type="module" src="assets/js/main.js"></script>
   </head>
@@ -42,18 +44,18 @@
             </svg>
             <span>Download my CV</span>
           </a>
-          <button class="sign sign-message" type="button">
+          <a class="sign sign-message" href="#message">
             <svg viewBox="0 0 263 269" preserveAspectRatio="none" aria-hidden="true">
               <polygon points="0,14 263,0 263,217 2,269" />
             </svg>
             <span>Say hi</span>
-          </button>
-          <button class="sign sign-lab" type="button">
+          </a>
+          <a class="sign sign-lab" href="#lab">
             <svg viewBox="0 0 175 1063" preserveAspectRatio="none" aria-hidden="true">
               <polygon points="7,33 175,0 175,1063 0,1040" />
             </svg>
             <span>NousLab</span>
-          </button>
+          </a>
         </div>
       </div>
       <div class="shade"></div>
@@ -61,6 +63,7 @@
 
       <header class="header">
         <h1>Jochi Duarte</h1>
+        <a class="shortcut to-room" href="#room">To the room</a>
         <a class="shortcut" href="assets/cv/jose-luis-duarte-cv.pdf" aria-label="CV, download the PDF" download>
           CV
         </a>
@@ -101,6 +104,61 @@
         </div>
         <p id="hint" class="hint" role="status"></p>
       </div>
+
+      <section id="message" class="place">
+        <div class="column">
+          <div class="talk">
+            <img src="assets/img/sudo.webp" width="320" height="320" alt="Jochi Duarte" />
+            <p class="cut" role="status"><i class="tail"></i><span id="message-says">Say hi.</span></p>
+          </div>
+          <div class="monitor">
+            <h2 class="visually-hidden" tabindex="-1">Say hi</h2>
+            <form id="message-form" action="https://api.web3forms.com/submit" method="post">
+              <input type="hidden" name="access_key" value="8028fffa-7f32-41c9-802b-9ad3374e3faa" />
+              <input type="hidden" name="from_name" value="jochiduarte.com.co" />
+              <input type="hidden" name="subject" value="New message from jochiduarte.com.co" />
+              <!-- The scripts wait for the answer here. Without them the service brings the visitor back. -->
+              <noscript><input type="hidden" name="redirect" value="https://jochiduarte.com.co/next/#sent" /></noscript>
+              <input id="message-trap" class="trap" type="checkbox" name="botcheck" />
+              <div class="pair">
+                <div class="field">
+                  <label for="message-name">Your name</label>
+                  <input id="message-name" name="name" autocomplete="name" required />
+                  <small id="message-name-missing">Your name is missing.</small>
+                </div>
+                <div class="field">
+                  <label for="message-email">Your email</label>
+                  <input id="message-email" name="email" type="email" autocomplete="email" required />
+                  <small id="message-email-missing">I need an email to write back to you.</small>
+                </div>
+              </div>
+              <div class="field">
+                <label for="message-text">Your message</label>
+                <textarea id="message-text" name="message" required></textarea>
+                <small id="message-text-missing">Your message is missing.</small>
+              </div>
+              <p class="fine">I only use this to write back to you.</p>
+              <button class="action cut" type="submit">Send</button>
+            </form>
+          </div>
+        </div>
+      </section>
+      <noscript>
+        <section id="sent" class="place">
+          <div class="column talk">
+            <img src="assets/img/sudo.webp" width="320" height="320" alt="Jochi Duarte" />
+            <p class="cut"><i class="tail"></i>Sent.</p>
+          </div>
+        </section>
+      </noscript>
+
+      <section id="lab" class="place">
+        <h2 class="visually-hidden" tabindex="-1">The window: NousLab</h2>
+        <div class="column talk">
+          <img src="assets/img/sudo.webp" width="320" height="320" alt="Jochi Duarte" />
+          <p class="cut"><i class="tail"></i>That’s my lab. It’s not open yet.</p>
+        </div>
+      </section>
     </main>
   </body>
 </html>

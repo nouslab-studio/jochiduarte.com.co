@@ -21,6 +21,8 @@
     <link rel="stylesheet" href="{{page.assets}}/styles/scene.css" />
     <link rel="stylesheet" href="{{page.assets}}/styles/entrance.css" />
     <link rel="stylesheet" href="{{page.assets}}/styles/room.css" />
+    <link rel="stylesheet" href="{{page.assets}}/styles/place.css" />
+    <link rel="stylesheet" href="{{page.assets}}/styles/message.css" />
     <noscript><link rel="stylesheet" href="{{page.assets}}/styles/no-script.css" /></noscript>
     <script type="application/json" id="texts">
       {{texts}}
@@ -42,18 +44,18 @@
             </svg>
             <span>{{room.cv}}</span>
           </a>
-          <button class="sign sign-message" type="button">
+          <a class="sign sign-message" href="#message">
             <svg viewBox="0 0 263 269" preserveAspectRatio="none" aria-hidden="true">
               <polygon points="0,14 263,0 263,217 2,269" />
             </svg>
             <span>{{room.message}}</span>
-          </button>
-          <button class="sign sign-lab" type="button">
+          </a>
+          <a class="sign sign-lab" href="#lab">
             <svg viewBox="0 0 175 1063" preserveAspectRatio="none" aria-hidden="true">
               <polygon points="7,33 175,0 175,1063 0,1040" />
             </svg>
             <span>{{room.lab}}</span>
-          </button>
+          </a>
         </div>
       </div>
       <div class="shade"></div>
@@ -61,6 +63,7 @@
 
       <header class="header">
         <h1>{{name}}</h1>
+        <a class="shortcut to-room" href="#room">{{room.link}}</a>
         <a class="shortcut" href="{{page.assets}}/cv/jose-luis-duarte-cv.pdf" aria-label="{{cv.linkInFull}}" download>
           {{cv.link}}
         </a>
@@ -101,6 +104,61 @@
         </div>
         <p id="hint" class="hint" role="status"></p>
       </div>
+
+      <section id="message" class="place">
+        <div class="column">
+          <div class="talk">
+            <img src="{{page.assets}}/img/sudo.webp" width="320" height="320" alt="{{name}}" />
+            <p class="cut" role="status"><i class="tail"></i><span id="message-says">{{message.says}}</span></p>
+          </div>
+          <div class="monitor">
+            <h2 class="visually-hidden" tabindex="-1">{{room.message}}</h2>
+            <form id="message-form" action="{{page.form.address}}" method="post">
+              <input type="hidden" name="access_key" value="{{page.form.key}}" />
+              <input type="hidden" name="from_name" value="{{page.form.sender}}" />
+              <input type="hidden" name="subject" value="{{message.subject}}" />
+              <!-- The scripts wait for the answer here. Without them the service brings the visitor back. -->
+              <noscript><input type="hidden" name="redirect" value="{{page.address}}#sent" /></noscript>
+              <input id="message-trap" class="trap" type="checkbox" name="botcheck" />
+              <div class="pair">
+                <div class="field">
+                  <label for="message-name">{{message.name}}</label>
+                  <input id="message-name" name="name" autocomplete="name" required />
+                  <small id="message-name-missing">{{message.nameMissing}}</small>
+                </div>
+                <div class="field">
+                  <label for="message-email">{{message.email}}</label>
+                  <input id="message-email" name="email" type="email" autocomplete="email" required />
+                  <small id="message-email-missing">{{message.emailMissing}}</small>
+                </div>
+              </div>
+              <div class="field">
+                <label for="message-text">{{message.text}}</label>
+                <textarea id="message-text" name="message" required></textarea>
+                <small id="message-text-missing">{{message.textMissing}}</small>
+              </div>
+              <p class="fine">{{message.use}}</p>
+              <button class="action cut" type="submit">{{message.send}}</button>
+            </form>
+          </div>
+        </div>
+      </section>
+      <noscript>
+        <section id="sent" class="place">
+          <div class="column talk">
+            <img src="{{page.assets}}/img/sudo.webp" width="320" height="320" alt="{{name}}" />
+            <p class="cut"><i class="tail"></i>{{message.sent}}</p>
+          </div>
+        </section>
+      </noscript>
+
+      <section id="lab" class="place">
+        <h2 class="visually-hidden" tabindex="-1">{{lab.title}}</h2>
+        <div class="column talk">
+          <img src="{{page.assets}}/img/sudo.webp" width="320" height="320" alt="{{name}}" />
+          <p class="cut"><i class="tail"></i>{{lab.closed}}</p>
+        </div>
+      </section>
     </main>
   </body>
 </html>

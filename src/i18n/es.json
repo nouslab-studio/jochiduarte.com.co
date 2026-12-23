@@ -27,6 +27,26 @@
     "cv": "Descarga mi CV",
     "message": "Escríbeme",
     "lab": "NousLab",
-    "notYet": "En obra."
+    "link": "Ir al cuarto"
+  },
+  "message": {
+    "subject": "Mensaje nuevo desde jochiduarte.com.co",
+    "says": "Escríbeme.",
+    "name": "Tu nombre",
+    "nameMissing": "Falta tu nombre.",
+    "email": "Tu correo",
+    "emailMissing": "Falta un correo para responderte.",
+    "text": "Tu mensaje",
+    "textMissing": "Falta el mensaje.",
+    "use": "Uso estos datos solo para responderte.",
+    "send": "Enviar",
+    "missing": "Te falta un dato.",
+    "sending": "Enviando…",
+    "sent": "Enviado.",
+    "failed": "No salió. Prueba otra vez."
+  },
+  "lab": {
+    "title": "La ventana: NousLab",
+    "closed": "Ese es mi laboratorio. Todavía no abre."
   }
 }

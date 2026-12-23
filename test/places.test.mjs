@@ -2,38 +2,27 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { Entrance } from '../src/js/entrance.js';
 import { Room } from '../src/js/room.js';
+import { FakeElement, fakeMessage, fakePlace } from './fake-page.mjs';
 
 const LINE = 'sudo open cv';
 const WHOLE_LINE_MS = 1200;
 const IDLE_MS = 12000;
 const GREETING_MS = 2800;
+const WALK_MS = 650;
 const ENTRANCE_TEXTS = { line: LINE, idle: 'idle', denied: 'denied', unknown: 'unknown' };
 const PLACE_IDS = ['command', 'caret', 'enter', 'take-cv', 'hint', 'greeting'];
 const PAGE_IDS = ['texts', 'stage', 'view', 'light', 'other-language'];
-const ROOM_TEXTS = { greeting: 'greeting', notYet: 'not yet' };
-
-/** The little that the places need from an element of the page. */
-class FakeElement extends EventTarget {
-  value = '';
-  textContent = '';
-  style = { setProperty: () => {} };
-  classes = new Set();
-  classList = {
-    contains: (name) => this.classes.has(name),
-    toggle: (name, isOn) => (isOn ? this.classes.add(name) : this.classes.delete(name)),
-  };
-
-  focus() {
-    FakeElement.focused = this;
-  }
-}
+const ROOM_TEXTS = { greeting: 'greeting', room: 'lit room' };
 
 function fakePage() {
   const byId = new Map([...PLACE_IDS, ...PAGE_IDS].map((id) => [id, new FakeElement()]));
-  const [cv, message, lab, inRoom, below] = Array.from({ length: 5 }, () => new FakeElement());
+  const [cv, message, lab] = ['', '#message', '#lab'].map((hash) => new FakeElement({ hash }));
+  const [inRoom, below] = [new FakeElement(), new FakeElement()];
+  for (const [id, element] of Object.entries({ ...fakeMessage(), lab: fakePlace() })) {
+    byId.set(id, element);
+  }
   const all = {
     '.sign': [cv, message, lab],
-    'button.sign': [message, lab],
     'a[download]': [cv, byId.get('take-cv')],
     '[data-answer]': [inRoom, below],
   };
@@ -53,7 +42,7 @@ async function openPage(t) {
   t.mock.timers.enable({ apis: ['setTimeout', 'setInterval'] });
   const elements = fakePage();
   const visitor = new EventTarget();
-  const texts = { cv: { downloaded: 'yours' }, entrance: ENTRANCE_TEXTS, room: ROOM_TEXTS };
+  const texts = { cv: { downloaded: 'yours' }, entrance: ENTRANCE_TEXTS, message: { says: 'says' }, room: ROOM_TEXTS };
   elements.texts.textContent = JSON.stringify(texts);
   Object.assign(globalThis, {
     addEventListener: visitor.addEventListener.bind(visitor),
@@ -61,8 +50,8 @@ async function openPage(t) {
     matchMedia: () => ({ matches: false }),
   });
   await import('../src/js/main.js');
-  const goToRoom = () => {
-    globalThis.location.hash = '#room';
+  const goTo = (address) => {
+    globalThis.location.hash = address;
     visitor.dispatchEvent(new Event('hashchange'));
   };
   /** Presses Enter and says if the browser is left to do its part, such as following a link. */
@@ -71,7 +60,7 @@ async function openPage(t) {
     Object.defineProperty(event, 'target', { value: target });
     return visitor.dispatchEvent(event);
   };
-  return { ...elements, goToRoom, pressEnter };
+  return { ...elements, goTo, pressEnter };
 }
 
 function openEntrance(t, { isCalm = false } = {}) {
@@ -89,13 +78,16 @@ function openEntrance(t, { isCalm = false } = {}) {
   return { ...page, entrance, entries: () => onEnter.mock.callCount(), press, send };
 }
 
-function openRoom(t, isGuest) {
+function openRoom(t, isGuest, { isCalm = false } = {}) {
   t.mock.timers.enable({ apis: ['setTimeout'] });
   const page = fakePage();
   const stage = new FakeElement();
-  const room = new Room({ texts: ROOM_TEXTS, stage });
+  globalThis.location = { hash: '#room' };
+  const room = new Room({ texts: ROOM_TEXTS, stage, calm: { matches: isCalm } });
   room.show(isGuest);
-  return { ...page, room, stage };
+  /** Touches a sign and says if the browser is left to follow the link. */
+  const touch = (sign, more) => sign.dispatchEvent(Object.assign(new Event('click', { cancelable: true }), more));
+  return { ...page, room, stage, touch };
 }
 
 test('the line writes itself, or is there at once with reduced motion', (t) => {
@@ -190,23 +182,52 @@ test('leaving during the greeting cancels it', (t) => {
   assert.equal(FakeElement.focused, null);
 });
 
-test('the signs that lead nowhere yet say so, and the answer is gone on the next visit', (t) => {
-  const { answers, room, signs } = openRoom(t, false);
-  const said = () => answers.map(({ textContent }) => textContent);
-  const [cv, ...unfinished] = signs;
-  for (const sign of unfinished) {
-    room.show(false);
-    assert.deepEqual(said(), ['', '']);
-    sign.dispatchEvent(new Event('click'));
-    assert.deepEqual(said(), ['not yet', 'not yet']);
+test('the monitor and the window are walked up to before they open', (t) => {
+  for (const place of ['message', 'lab']) {
+    const { room, signs, stage, touch } = openRoom(t, false);
+    const sign = signs.find(({ hash }) => hash === `#${place}`);
+    assert.equal(touch(sign), false);
+    assert.equal(stage.dataset.walk, place);
+    t.mock.timers.tick(WALK_MS - 1);
+    assert.equal(globalThis.location.hash, '#room');
+    t.mock.timers.tick(1);
+    assert.equal(globalThis.location.hash, `#${place}`);
+    room.hide();
+    assert.equal('walk' in stage.dataset, false);
+    t.mock.timers.reset();
   }
-  room.show(false);
-  cv.dispatchEvent(new Event('click'));
+});
+
+test('leaving during the walk cancels it', (t) => {
+  const { room, signs, touch } = openRoom(t, false);
+  touch(signs[1]);
+  room.hide();
+  t.mock.timers.tick(WALK_MS);
+  assert.equal(globalThis.location.hash, '#room');
+});
+
+test('with reduced motion, or in another tab, the link opens without a walk, and so does the CV', (t) => {
+  const { signs, stage, touch } = openRoom(t, false);
+  assert.equal(touch(signs[0]), true);
+  for (const key of ['metaKey', 'ctrlKey', 'shiftKey']) assert.equal(touch(signs[1], { [key]: true }), true, key);
+  assert.equal('walk' in stage.dataset, false);
+  t.mock.timers.reset();
+  const calm = openRoom(t, false, { isCalm: true });
+  assert.equal(calm.touch(calm.signs[1]), true);
+  assert.equal('walk' in calm.stage.dataset, false);
+});
+
+test('what was answered in the room is gone on the next visit', (t) => {
+  const { answers, room } = openRoom(t, false);
+  const said = () => answers.map(({ textContent }) => textContent);
+  room.say('yours');
+  assert.deepEqual(said(), ['yours', 'yours']);
+  room.hide();
   assert.deepEqual(said(), ['', '']);
 });
 
 test('whoever takes the CV is answered where they are, and holding Enter takes it once', async (t) => {
-  const { answers, command, goToRoom, hint, pressEnter, takeCv } = await openPage(t);
+  const { answers, command, goTo, hint, pressEnter, stage, takeCv, view, ...places } = await openPage(t);
   const otherLanguage = globalThis.document.getElementById('other-language');
   assert.equal(otherLanguage.hash, '');
   takeCv.dispatchEvent(new Event('click'));
@@ -218,7 +239,7 @@ test('whoever takes the CV is answered where they are, and holding Enter takes i
   pressEnter(command);
   pressEnter(command, true);
   assert.equal(hint.textContent, 'unknown');
-  goToRoom();
+  goTo('#room');
   assert.equal(otherLanguage.hash, '#room');
   assert.deepEqual([pressEnter(takeCv), pressEnter(takeCv, true)], [true, false]);
   takeCv.dispatchEvent(new Event('click'));
@@ -226,4 +247,18 @@ test('whoever takes the CV is answered where they are, and holding Enter takes i
     answers.map(({ textContent }) => textContent),
     ['yours', 'yours'],
   );
+  // The places that fill the screen leave that to the device, but they are lit and keep their place in the language.
+  for (const place of ['message', 'lab']) {
+    goTo(`#${place}`);
+    assert.equal(FakeElement.focused, places[place].heading, place);
+    assert.equal(stage.classes.has('is-lit'), true);
+    assert.equal(view.alt, 'lit room');
+    assert.equal(otherLanguage.hash, `#${place}`);
+    takeCv.dispatchEvent(new Event('click'));
+    assert.equal(hint.textContent, 'unknown');
+  }
+  const writing = new FakeElement({ tagName: 'TEXTAREA' });
+  assert.deepEqual([pressEnter(writing), pressEnter(writing, true)], [true, true]);
+  goTo('');
+  assert.equal(stage.classes.has('is-lit'), false);
 });

@@ -1,8 +1,8 @@
 import { Entrance } from './entrance.js';
+import { Message } from './message.js';
 import { waitForPicture } from './picture.js';
-import { Room } from './room.js';
-
-const ROOM_ADDRESS = '#room';
+import { Place } from './place.js';
+import { ROOM_ADDRESS, Room } from './room.js';
 
 const texts = JSON.parse(document.getElementById('texts').textContent);
 const stage = document.getElementById('stage');
@@ -12,11 +12,15 @@ const otherLanguage = document.getElementById('other-language');
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
 const entrance = new Entrance({ texts: texts.entrance, calm, onEnter: openDoor });
-const room = new Room({ texts: texts.room, stage });
+const places = {
+  [ROOM_ADDRESS]: new Room({ texts: texts.room, stage, calm }),
+  '#message': new Message({ element: document.getElementById('message'), texts: texts.message }),
+  '#lab': new Place(document.getElementById('lab')),
+};
+let shownPlace = null;
 let isDoorOpening = false;
 
-const isInRoom = () => location.hash === ROOM_ADDRESS;
-const currentPlace = () => (isInRoom() ? room : entrance);
+const currentPlace = () => places[location.hash] ?? entrance;
 
 /** Goes in once the picture of the lit room is there to show. */
 async function openDoor() {
@@ -28,24 +32,23 @@ async function openDoor() {
 }
 
 function render() {
-  stage.classList.toggle('is-lit', isInRoom());
-  view.alt = isInRoom() ? texts.room.room : texts.entrance.room;
+  const place = currentPlace();
+  const isLit = place !== entrance;
+  stage.classList.toggle('is-lit', isLit);
+  view.alt = isLit ? texts.room.room : texts.entrance.room;
   // Changing the language does not send the visitor back to the door.
   otherLanguage.hash = location.hash;
-  if (isInRoom()) {
-    entrance.hide();
-    room.show(isDoorOpening);
-  } else {
-    room.hide();
-    entrance.show();
-  }
+  shownPlace?.hide();
+  shownPlace = place;
+  place.show(isDoorOpening);
   isDoorOpening = false;
 }
 
 addEventListener('hashchange', render);
 addEventListener('keydown', (event) => {
-  // Holding Enter counts once: the CV is not downloaded over and over.
-  if (event.key === 'Enter' && event.repeat) event.preventDefault();
+  const isWriting = event.target.tagName === 'TEXTAREA';
+  // Holding Enter counts once, except to leave blank lines: the CV is not downloaded over and over.
+  if (event.key === 'Enter' && event.repeat && !isWriting) event.preventDefault();
   else currentPlace().onKey(event);
 });
 for (const link of document.querySelectorAll('a[download]')) {

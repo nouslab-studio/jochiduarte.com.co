@@ -27,6 +27,26 @@
     "cv": "Download my CV",
     "message": "Say hi",
     "lab": "NousLab",
-    "notYet": "Still building it."
+    "link": "To the room"
+  },
+  "message": {
+    "subject": "New message from jochiduarte.com.co",
+    "says": "Say hi.",
+    "name": "Your name",
+    "nameMissing": "Your name is missing.",
+    "email": "Your email",
+    "emailMissing": "I need an email to write back to you.",
+    "text": "Your message",
+    "textMissing": "Your message is missing.",
+    "use": "I only use this to write back to you.",
+    "send": "Send",
+    "missing": "Something’s missing.",
+    "sending": "Sending…",
+    "sent": "Sent.",
+    "failed": "It didn’t go through. Try again."
+  },
+  "lab": {
+    "title": "The window: NousLab",
+    "closed": "That’s my lab. It’s not open yet."
   }
 }

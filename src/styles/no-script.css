@@ -1,14 +1,20 @@
-/* Without JavaScript the door cannot open: the light is already on, with the signs that are links. */
+/* Without JavaScript the door cannot open: the light is already on, with the signs, which are links. */
 .light {
   opacity: 1;
 }
 
 .shade,
-.entrance,
-button.sign {
+.entrance {
   display: none;
 }
 
 .signs {
   visibility: visible;
+}
+
+/* Upright phones show the side of the room where the three signs are. */
+@container (max-aspect-ratio: 4/5) {
+  .scene {
+    --x: 1;
+  }
 }

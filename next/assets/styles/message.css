@@ -1,0 +1,94 @@
+/* The message, on the monitor in the centre */
+.monitor {
+  padding: clamp(18px, 3cqw, 34px);
+  border: 14px solid #050409;
+  border-bottom-width: 26px;
+  background: #17102a;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 0 18px;
+}
+
+.field {
+  margin-bottom: 16px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.field input,
+.field textarea {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 13px;
+  border: 2px solid #6b5a94;
+  border-radius: 0;
+  background: var(--night);
+  color: inherit;
+  font: inherit;
+}
+
+.field textarea {
+  min-height: 112px;
+  resize: vertical;
+}
+
+.field small {
+  display: none;
+  margin-top: 4px;
+  color: #ffb3c0;
+  font-size: 15px;
+}
+
+.field [aria-invalid='true'] {
+  border-color: #ff8fa3;
+}
+
+.field [aria-invalid='true'] + small {
+  display: block;
+}
+
+/* Only robots see it, and by ticking it they give themselves away. */
+.trap {
+  display: none;
+}
+
+.fine {
+  margin-bottom: 18px;
+  color: #cfc6e4;
+  font-size: 15px;
+}
+
+/* Low windows: the whole message fits without scrolling on a laptop. */
+@container (max-height: 700px) {
+  #message .talk {
+    margin-bottom: 14px;
+  }
+
+  #message .talk img {
+    width: 72px;
+    height: 72px;
+  }
+
+  .monitor {
+    padding-block: 16px 14px;
+  }
+
+  .field {
+    margin-bottom: 10px;
+  }
+
+  .field textarea {
+    min-height: 84px;
+  }
+
+  .fine {
+    margin-bottom: 8px;
+  }
+}

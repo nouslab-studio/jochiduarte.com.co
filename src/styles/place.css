@@ -1,0 +1,131 @@
+/* The places that fill the screen: the message and the window. The address opens them. */
+.place {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  display: none;
+  overflow: auto;
+  scroll-padding-top: 96px;
+  padding: 88px var(--side) 40px;
+  background: var(--night);
+  animation: arrive 0.35s ease-out;
+}
+
+.place:target {
+  display: block;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+  }
+}
+
+/* What is behind cannot be reached, and stays in sight until the place has arrived. */
+.stage:has(.place:target) :is(.scene, .signs) {
+  visibility: hidden;
+}
+
+.stage:has(.place:target) .scene {
+  transition:
+    transform 0.7s ease-in,
+    visibility 0s 0.35s;
+}
+
+.to-room {
+  display: none;
+}
+
+.stage:has(.place:target) .to-room {
+  display: grid;
+}
+
+/* What scrolls passes under the header. */
+.stage:has(.place:target) .header::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--night);
+}
+
+.place h2 {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.place h2:focus {
+  outline: 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.column {
+  max-width: 860px;
+  margin: auto;
+}
+
+/* Me, saying something */
+.talk {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-bottom: 30px;
+}
+
+.talk img {
+  flex: none;
+  width: 92px;
+  height: 92px;
+  clip-path: polygon(
+    12px 0,
+    calc(100% - 12px) 0,
+    100% 12px,
+    100% calc(100% - 12px),
+    calc(100% - 12px) 100%,
+    12px 100%,
+    0 calc(100% - 12px),
+    0 12px
+  );
+}
+
+.talk p {
+  padding: 15px 22px;
+  font-size: clamp(18px, 2.4cqw, 24px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.talk .tail {
+  top: calc(50% - 10px);
+  left: -15px;
+  width: 30px;
+  height: 20px;
+  clip-path: polygon(0 60%, 100% 0, 100% 100%);
+}
+
+@container (max-width: 430px) {
+  .talk {
+    gap: 18px;
+  }
+
+  .talk img {
+    width: 68px;
+    height: 68px;
+  }
+}
+
+@container (max-height: 700px) {
+  .place {
+    padding-top: 72px;
+    padding-bottom: 20px;
+  }
+}

@@ -20,16 +20,20 @@ const escapeHtml = (text) => text.replace(/[&<>"]/g, (character) => HTML_ESCAPES
 /** The texts as JSON that cannot close the script element that holds it. */
 const embedJson = (texts) => JSON.stringify(texts).replaceAll('<', '\\u003c');
 
-/** Where a language's page is, and where it finds the assets and the page in the other language. */
-function describePage({ code, folder }) {
+/** The configuration, where the page is, and where it finds the assets and the page in the other language. */
+function describePage({ code, folder }, config) {
   const root = folder === '' ? '' : '../';
   const other = LANGUAGES.find((language) => language.code !== code);
   return {
+    ...config,
     site: SITE_ADDRESS,
+    address: SITE_ADDRESS + folder,
     assets: `${root}assets`,
     other: { code: other.code, address: root + other.folder },
   };
 }
+
+const findValue = (values, key) => key.split('.').reduce((branch, name) => branch?.[name], values);
 
 /**
  * Puts the texts in the template: {{entrance.enter}} is one text and {{texts}} is all of them, for the scripts.
@@ -39,7 +43,7 @@ export function fillTemplate(template, texts, page = {}) {
   const values = { ...texts, page };
   return template.replace(/\{\{([\w.]+)\}\}/g, (_, key) => {
     if (key === 'texts') return embedJson(texts);
-    const text = key.split('.').reduce((branch, name) => branch?.[name], values);
+    const text = findValue(values, key);
     if (typeof text !== 'string') throw new Error(`Missing text: ${key}`);
     return escapeHtml(text);
   });
@@ -50,13 +54,15 @@ async function listFiles(folder) {
   return entries.filter((entry) => entry.isFile()).map((entry) => join(entry.parentPath, entry.name));
 }
 
+export const readConfig = async () => JSON.parse(await readFile(join(SOURCE, 'config.json'), 'utf8'));
+
 /** Every file of the built site, by its path inside next/. */
-export async function buildSite() {
+export async function buildSite(config) {
   const site = new Map();
   const template = await readFile(join(SOURCE, 'index.html'), 'utf8');
   for (const language of LANGUAGES) {
     const texts = JSON.parse(await readFile(join(SOURCE, 'i18n', `${language.code}.json`), 'utf8'));
-    const page = fillTemplate(template, texts, describePage(language));
+    const page = fillTemplate(template, texts, describePage(language, config));
     site.set(join(language.folder, 'index.html'), Buffer.from(page));
   }
   for (const folder of ASSET_FOLDERS) {
@@ -99,7 +105,7 @@ async function writeSite(site) {
 }
 
 async function main() {
-  const site = await buildSite();
+  const site = await buildSite(await readConfig());
   if (!process.argv.includes('--check')) {
     await writeSite(site);
     console.log(`next/ has ${site.size} files`);

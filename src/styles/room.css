@@ -6,7 +6,7 @@
   visibility: hidden;
 }
 
-.is-lit:not(.is-greeting) .signs {
+.is-lit:not(.is-greeting, [data-walk]) .signs {
   visibility: visible;
 }
 
@@ -34,6 +34,8 @@
   left: 36.38%;
   width: 17.3%;
   height: 13.38%;
+  /* On the tallest phones the picture hides part of it: the words go in the part that is seen. */
+  padding-left: max(0px, (var(--width) - 100cqw) * var(--x, 0.5) - 36.38%);
 }
 
 .sign-lab {
@@ -103,7 +105,7 @@
 }
 
 .stage:not(.is-lit) .answer,
-.is-greeting .answer {
+:is(.is-greeting, [data-walk]) .answer {
   visibility: hidden;
 }
 
