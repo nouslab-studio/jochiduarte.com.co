@@ -87,8 +87,9 @@ export function nameVersion(assets) {
 }
 
 /**
- * Asks for the scripts and the styles by their version. Browsers keep files for a while, and a new page with the old
- * scripts of someone who had already come in would not work.
+ * Asks for the scripts and the styles by their version. Browsers keep files for ten minutes, and a new page would not
+ * work with the old scripts of someone who had already come in. The other way around can still happen: a kept page gets
+ * the new scripts, because the server ignores the version. So the scripts have to work with the page before theirs.
  */
 const addVersion = (content, version) => content.replace(/(\/[\w-]+\.(?:js|css))(?=["'])/g, `$1?v=${version}`);
 

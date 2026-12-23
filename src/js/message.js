@@ -48,7 +48,8 @@ export class Message extends Place {
       this.#submit();
     });
     // From here on the answer is given in this page, so the service has nowhere to bring the visitor back to.
-    document.getElementById('message-return').remove();
+    // The page a browser kept from the release before may not have it.
+    document.getElementById('message-return')?.remove();
   }
 
   /** While a message is on its way the answer is still to come, and waits here for whoever left. */

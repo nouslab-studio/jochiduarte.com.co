@@ -89,7 +89,7 @@ test('everything the site asks for is in the site, and nothing comes from elsewh
   }
 });
 
-test('every script and style is asked for by the same version, so a browser never mixes old and new ones', () => {
+test('every script and style is asked for by the same version, so a new page never gets the old ones', () => {
   const versions = new Set();
   let requests = 0;
   for (const [path, content] of site) {
@@ -138,9 +138,10 @@ test('the message can be sent without scripts, and the visitor comes back to the
       assert.match(page, new RegExp(`<(input|textarea) [^>]*name="${name}"[^>]* required( /)?>`), name);
     }
     // It is there with scripts too, in case they did not start: no one ends up in a page of the service.
-    const [, back] = page.match(/<input id="message-return" type="hidden" name="redirect" value="([^"]+)" \/>/);
+    const withScripts = page.replace(/<noscript>.*?<\/noscript>/gs, '');
+    const [, back] = withScripts.match(/<input id="message-return" type="hidden" name="redirect" value="([^"]+)" \/>/);
     assert.equal(back, `https://jochiduarte.com.co/next/${path.replace('index.html', '')}#sent`);
-    assert.match(page.replace(/<noscript>.*?<\/noscript>/gs, ''), /<section id="sent" class="place">/);
+    assert.match(withScripts, /<section id="sent" class="place">/);
   }
 });
 

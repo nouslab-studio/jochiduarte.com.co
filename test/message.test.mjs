@@ -9,8 +9,7 @@ const GOOD = { name: 'Ana', email: 'ana@example.com', text: 'Hi\nthere' };
 const answerWith = (status, body) => async () => new Response(body, { status });
 
 /** Opens the message with a service that is not the real one, and keeps what is sent to it. */
-function openMessage(service = answerWith(200, '{"success":true}')) {
-  const elements = fakeMessage();
+function openMessage(service = answerWith(200, '{"success":true}'), elements = fakeMessage()) {
   const requests = [];
   Object.assign(globalThis, {
     document: { getElementById: (id) => elements[id] },
@@ -98,6 +97,14 @@ test('a message that got there says so and leaves the fields empty', async () =>
   });
   // A network that never answers is given up on.
   assert.ok(signal instanceof AbortSignal);
+});
+
+test('the page of the release before, without the way back, works too', async () => {
+  const elements = { ...fakeMessage(), 'message-return': null };
+  const { fields, form, says } = openMessage(undefined, elements);
+  write(fields, GOOD);
+  await send(form);
+  assert.equal(says(), 'sent');
 });
 
 test('only one message goes at a time, and it is not changed on the way', async () => {
