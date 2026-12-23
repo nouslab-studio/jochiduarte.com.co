@@ -23,13 +23,13 @@ const blockedStorage = () => {
   return { getItem: refuse, setItem: refuse };
 };
 
-/** Runs the script on one of the pages and says where it sends the visitor and what it saves. */
+/** Runs the script on one of the pages and says where it sends the visitor, what it saves and if the page is seen. */
 function openPage({ page = 'en', device = 'en', saved, hash = '', referrer = '', storage = fakeStorage(saved) } = {}) {
   const moves = [];
   const listeners = {};
   const address = page === 'en' ? ENGLISH_PAGE : SPANISH_PAGE;
   const document = {
-    documentElement: { lang: page },
+    documentElement: { lang: page, style: {} },
     referrer,
     addEventListener: (type, listener) => (listeners[type] = listener),
   };
@@ -37,7 +37,8 @@ function openPage({ page = 'en', device = 'en', saved, hash = '', referrer = '',
   runInNewContext(script, { document, location, navigator: { language: device }, localStorage: storage, URL });
   const click = (link) => listeners.click({ target: { closest: (selector) => link?.[selector] ?? null } });
   const clickOtherLanguage = (hreflang) => click({ '#other-language': { hreflang } });
-  return { moves, click, clickOtherLanguage, storage };
+  const isHidden = document.documentElement.style.visibility === 'hidden';
+  return { moves, isHidden, click, clickOtherLanguage, storage };
 }
 
 test('the saved choice wins over the language of the device', () => {
@@ -48,6 +49,12 @@ test('the saved choice wins over the language of the device', () => {
 test('without a choice, a Spanish device opens in Spanish, with or without region', () => {
   assert.deepEqual(openPage({ device: 'es' }).moves, [SPANISH_PAGE]);
   assert.deepEqual(openPage({ device: 'es-CO' }).moves, [SPANISH_PAGE]);
+});
+
+test('the English page is not seen on the way to the Spanish one, and is seen by whoever stays', () => {
+  assert.equal(openPage({ device: 'es' }).isHidden, true);
+  assert.equal(openPage({ device: 'en' }).isHidden, false);
+  assert.equal(openPage({ page: 'es', device: 'es' }).isHidden, false);
 });
 
 test('a device in any other language stays in English', () => {

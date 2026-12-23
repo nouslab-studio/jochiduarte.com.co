@@ -1,4 +1,4 @@
-// A plain script, not a module: it runs before the page is drawn, so the English page is not shown first.
+// A plain script, not a module: it has to run before the page is drawn.
 {
   const SPANISH_ADDRESS = 'es/';
   const CHOICE_KEY = 'language';
@@ -28,7 +28,10 @@
     const spanishPage = new URL(SPANISH_ADDRESS, location.href).href;
     // Whoever comes from it asked for English, even if that could not be saved.
     if (document.referrer === spanishPage) return;
-    if ((readChoice() ?? readDeviceLanguage()) === 'es') location.replace(spanishPage + location.hash);
+    if ((readChoice() ?? readDeviceLanguage()) !== 'es') return;
+    // The browser keeps drawing this page until the other one answers.
+    document.documentElement.style.visibility = 'hidden';
+    location.replace(spanishPage + location.hash);
   };
 
   document.addEventListener('click', (event) => {

@@ -44,7 +44,7 @@ test('search engines are asked to stay out', () => {
   for (const path of PAGES) assert.match(readPage(path), /<meta name="robots" content="noindex" \/>/, path);
 });
 
-test('each page chooses the language before anything is drawn', () => {
+test('each page loads the language script before its styles', () => {
   for (const path of PAGES) {
     const page = readPage(path);
     const chooser = page.search(/<script src="[^"]*assets\/js\/language\.js"><\/script>/);
