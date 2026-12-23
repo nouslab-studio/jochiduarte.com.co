@@ -12,6 +12,11 @@
   visibility: visible;
 }
 
+/* No one can say later that the message did not go, so the other way to write is there from the start. */
+.other-way {
+  display: block;
+}
+
 /* Upright phones show the side of the room where the three signs are. */
 @container (max-aspect-ratio: 4/5) {
   .scene {

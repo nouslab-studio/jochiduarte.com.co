@@ -25,7 +25,7 @@
     <link rel="stylesheet" href="assets/styles/message.css" />
     <noscript><link rel="stylesheet" href="assets/styles/no-script.css" /></noscript>
     <script type="application/json" id="texts">
-      {"language":"en","name":"Jochi Duarte","otherLanguage":{"link":"ES / EN","linkInFull":"ES / EN, switch to Spanish"},"cv":{"link":"CV","linkInFull":"CV, download the PDF","download":"Download my CV","downloaded":"Done. It’s all yours."},"entrance":{"line":"sudo open cv","command":"Command","enter":"Enter","room":"My room at night, almost dark. I’m a silhouette against the light of my screens.","turningOn":"Let me get the light.","idle":"Coming in, or just watching the cursor?","denied":"Permission denied. Around here, you ask with sudo.","unknown":"I don’t know that command."},"room":{"room":"My room with the light on. I’m in my chair, winking at you.","greeting":"You made it. Come on in.","cv":"Download my CV","message":"Say hi","lab":"NousLab","link":"To the room"},"message":{"subject":"New message from jochiduarte.com.co","says":"Say hi.","name":"Your name","nameMissing":"Your name is missing.","email":"Your email","emailMissing":"I need an email to write back to you.","text":"Your message","textMissing":"Your message is missing.","use":"I only use this to write back to you.","send":"Send","missing":"Something’s missing.","sending":"Sending…","sent":"Sent.","failed":"It didn’t go through. Try again."},"lab":{"title":"The window: NousLab","closed":"That’s my lab. It’s not open yet."}}
+      {"language":"en","name":"Jochi Duarte","otherLanguage":{"link":"ES / EN","linkInFull":"ES / EN, switch to Spanish"},"cv":{"link":"CV","linkInFull":"CV, download the PDF","download":"Download my CV","downloaded":"Done. It’s all yours."},"entrance":{"line":"sudo open cv","command":"Command","enter":"Enter","room":"My room at night, almost dark. I’m a silhouette against the light of my screens.","turningOn":"Let me get the light.","idle":"Coming in, or just watching the cursor?","denied":"Permission denied. Around here, you ask with sudo.","unknown":"I don’t know that command."},"room":{"room":"My room with the light on. I’m in my chair, winking at you.","greeting":"You made it. Come on in.","cv":"Download my CV","message":"Say hi","lab":"NousLab","link":"To the room"},"message":{"subject":"New message from jochiduarte.com.co","says":"Say hi.","name":"Your name","nameMissing":"Your name is missing.","email":"Your email","emailMissing":"I need an email to write back to you.","text":"Your message","textMissing":"Your message is missing.","use":"I only use this to write back to you.","send":"Send","missing":"Something’s missing.","sending":"Sending…","sent":"Sent.","failed":"It didn’t go through. Try again.","otherWay":"Another way to reach me:"},"lab":{"title":"The window: NousLab","closed":"That’s my lab. It’s not open yet."}}
     </script>
     <script type="module" src="assets/js/main.js"></script>
   </head>
@@ -111,6 +111,9 @@
             <img src="assets/img/sudo.webp" width="320" height="320" alt="Jochi Duarte" />
             <p class="cut" role="status"><i class="tail"></i><span id="message-says">Say hi.</span></p>
           </div>
+          <p id="other-way" class="other-way" hidden>
+            Another way to reach me: <a href="mailto:info@jochiduarte.com.co">info@jochiduarte.com.co</a>
+          </p>
           <div class="monitor">
             <h2 class="visually-hidden" tabindex="-1">Say hi</h2>
             <form id="message-form" action="https://api.web3forms.com/submit" method="post">

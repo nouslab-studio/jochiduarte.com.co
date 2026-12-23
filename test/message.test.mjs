@@ -33,6 +33,7 @@ function openMessage(service = answerWith(200, '{"success":true}')) {
     fields: { name, email, text },
     form: elements['message-form'],
     heading: elements.message.heading,
+    otherWay: elements['other-way'],
     requests,
     says: () => elements['message-says'].textContent,
     trap: elements['message-trap'],
@@ -81,10 +82,11 @@ test('an email that is badly written is asked for again, and the rest is not mar
 });
 
 test('a message that got there says so and leaves the fields empty', async () => {
-  const { fields, form, requests, says } = openMessage();
+  const { fields, form, otherWay, requests, says } = openMessage();
   write(fields, GOOD);
   await send(form);
   assert.equal(says(), 'sent');
+  assert.equal(otherWay.hidden, true);
   assert.deepEqual([fields.name.value, fields.email.value, fields.text.value], ['', '', '']);
   const [{ address, method, body, signal }] = requests;
   assert.deepEqual([address, method], ['https://example.com/submit', 'POST']);
@@ -108,6 +110,45 @@ test('only one message goes at a time, and it is not changed on the way', async 
   assert.equal(requests.length, 1);
   assert.equal(says(), 'sent');
   assert.equal(fields.text.readOnly, false);
+});
+
+test('a message that did not go stays written, with another way to write', async () => {
+  const failures = {
+    'no network': () => Promise.reject(new TypeError('Failed to fetch')),
+    'too slow': () => Promise.reject(new DOMException('Too slow', 'TimeoutError')),
+    'refused by the service': answerWith(400, '{"success":false}'),
+    'too many messages': answerWith(429, '{"success":false}'),
+    'an error that claims success': answerWith(500, '{"success":true}'),
+    'accepted without saying so': answerWith(200, '{}'),
+    'not an answer of the service': answerWith(200, '<!doctype html>'),
+  };
+  for (const [failure, service] of Object.entries(failures)) {
+    const { fields, form, otherWay, says } = openMessage(service);
+    write(fields, GOOD);
+    await send(form);
+    assert.equal(says(), 'failed', failure);
+    assert.equal(otherWay.hidden, false, failure);
+    assert.deepEqual([fields.name.value, fields.email.value, fields.text.value], Object.values(GOOD), failure);
+  }
+});
+
+test('whoever ticks the trap sends nothing, and is not told that it went', async () => {
+  const { fields, form, requests, says, trap } = openMessage();
+  write(fields, GOOD);
+  trap.checked = true;
+  await send(form);
+  assert.equal(requests.length, 0);
+  assert.equal(says(), 'failed');
+});
+
+test('leaving clears the answer but not what was written', async () => {
+  const { fields, form, otherWay, place, says } = openMessage(answerWith(500, '{}'));
+  write(fields, GOOD);
+  await send(form);
+  place.hide();
+  assert.equal(says(), 'says');
+  assert.equal(otherWay.hidden, true);
+  assert.equal(fields.text.value, GOOD.text);
 });
 
 test('whoever leaves while it is being sent finds the answer on the way back', async () => {

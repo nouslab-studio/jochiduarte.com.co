@@ -35,6 +35,7 @@ export class Message extends Place {
   #trap = document.getElementById('message-trap');
   #fields = ['name', 'email', 'text'].map((name) => document.getElementById(`message-${name}`));
   #says = document.getElementById('message-says');
+  #otherWay = document.getElementById('other-way');
   #isSending = false;
 
   constructor({ element, texts }) {
@@ -74,6 +75,7 @@ export class Message extends Place {
 
   #answer(isSent) {
     this.#says.textContent = isSent ? this.#texts.sent : this.#texts.failed;
+    this.#otherWay.hidden = isSent;
     if (!isSent) return;
     for (const field of this.#fields) field.value = '';
   }
@@ -85,6 +87,7 @@ export class Message extends Place {
 
   #clearAnswer() {
     this.#says.textContent = this.#texts.says;
+    this.#otherWay.hidden = true;
     for (const field of this.#fields) markField(field, false);
   }
 }

@@ -53,5 +53,6 @@ export function fakeMessage() {
     'message-form': form,
     'message-trap': new FakeElement({ checked: false }),
     'message-says': new FakeElement(),
+    'other-way': new FakeElement({ hidden: true }),
   };
 }

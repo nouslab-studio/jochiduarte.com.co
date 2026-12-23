@@ -43,7 +43,8 @@
     "missing": "Te falta un dato.",
     "sending": "Enviando…",
     "sent": "Enviado.",
-    "failed": "No salió. Prueba otra vez."
+    "failed": "No salió. Prueba otra vez.",
+    "otherWay": "Otra forma de escribirme:"
   },
   "lab": {
     "title": "La ventana: NousLab",

@@ -25,7 +25,7 @@
     <link rel="stylesheet" href="../assets/styles/message.css" />
     <noscript><link rel="stylesheet" href="../assets/styles/no-script.css" /></noscript>
     <script type="application/json" id="texts">
-      {"language":"es","name":"Jochi Duarte","otherLanguage":{"link":"ES / EN","linkInFull":"ES / EN, cambiar a inglés"},"cv":{"link":"CV","linkInFull":"CV, descargar en PDF","download":"Descargar mi CV","downloaded":"Listo. Ya es tuyo."},"entrance":{"line":"sudo open cv","command":"Comando","enter":"Entrar","room":"Mi cuarto de noche, casi a oscuras. Soy una silueta contra la luz de mis pantallas.","turningOn":"Ya prendo la luz.","idle":"¿Entras o te quedas mirando el cursor?","denied":"Permiso denegado. Aquí las cosas se piden con sudo.","unknown":"No conozco ese comando."},"room":{"room":"Mi cuarto con la luz encendida. Estoy en mi silla y te guiño un ojo.","greeting":"Llegaste. Pasa.","cv":"Descarga mi CV","message":"Escríbeme","lab":"NousLab","link":"Ir al cuarto"},"message":{"subject":"Mensaje nuevo desde jochiduarte.com.co","says":"Escríbeme.","name":"Tu nombre","nameMissing":"Falta tu nombre.","email":"Tu correo","emailMissing":"Falta un correo para responderte.","text":"Tu mensaje","textMissing":"Falta el mensaje.","use":"Uso estos datos solo para responderte.","send":"Enviar","missing":"Te falta un dato.","sending":"Enviando…","sent":"Enviado.","failed":"No salió. Prueba otra vez."},"lab":{"title":"La ventana: NousLab","closed":"Ese es mi laboratorio. Todavía no abre."}}
+      {"language":"es","name":"Jochi Duarte","otherLanguage":{"link":"ES / EN","linkInFull":"ES / EN, cambiar a inglés"},"cv":{"link":"CV","linkInFull":"CV, descargar en PDF","download":"Descargar mi CV","downloaded":"Listo. Ya es tuyo."},"entrance":{"line":"sudo open cv","command":"Comando","enter":"Entrar","room":"Mi cuarto de noche, casi a oscuras. Soy una silueta contra la luz de mis pantallas.","turningOn":"Ya prendo la luz.","idle":"¿Entras o te quedas mirando el cursor?","denied":"Permiso denegado. Aquí las cosas se piden con sudo.","unknown":"No conozco ese comando."},"room":{"room":"Mi cuarto con la luz encendida. Estoy en mi silla y te guiño un ojo.","greeting":"Llegaste. Pasa.","cv":"Descarga mi CV","message":"Escríbeme","lab":"NousLab","link":"Ir al cuarto"},"message":{"subject":"Mensaje nuevo desde jochiduarte.com.co","says":"Escríbeme.","name":"Tu nombre","nameMissing":"Falta tu nombre.","email":"Tu correo","emailMissing":"Falta un correo para responderte.","text":"Tu mensaje","textMissing":"Falta el mensaje.","use":"Uso estos datos solo para responderte.","send":"Enviar","missing":"Te falta un dato.","sending":"Enviando…","sent":"Enviado.","failed":"No salió. Prueba otra vez.","otherWay":"Otra forma de escribirme:"},"lab":{"title":"La ventana: NousLab","closed":"Ese es mi laboratorio. Todavía no abre."}}
     </script>
     <script type="module" src="../assets/js/main.js"></script>
   </head>
@@ -111,6 +111,9 @@
             <img src="../assets/img/sudo.webp" width="320" height="320" alt="Jochi Duarte" />
             <p class="cut" role="status"><i class="tail"></i><span id="message-says">Escríbeme.</span></p>
           </div>
+          <p id="other-way" class="other-way" hidden>
+            Otra forma de escribirme: <a href="mailto:info@jochiduarte.com.co">info@jochiduarte.com.co</a>
+          </p>
           <div class="monitor">
             <h2 class="visually-hidden" tabindex="-1">Escríbeme</h2>
             <form id="message-form" action="https://api.web3forms.com/submit" method="post">

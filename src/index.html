@@ -111,6 +111,9 @@
             <img src="{{page.assets}}/img/sudo.webp" width="320" height="320" alt="{{name}}" />
             <p class="cut" role="status"><i class="tail"></i><span id="message-says">{{message.says}}</span></p>
           </div>
+          <p id="other-way" class="other-way" hidden>
+            {{message.otherWay}} <a href="mailto:{{page.email}}">{{page.email}}</a>
+          </p>
           <div class="monitor">
             <h2 class="visually-hidden" tabindex="-1">{{room.message}}</h2>
             <form id="message-form" action="{{page.form.address}}" method="post">

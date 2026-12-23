@@ -65,6 +65,16 @@
   font-size: 15px;
 }
 
+/* The link leaves room for the finger. */
+.other-way a {
+  display: inline-block;
+  padding: 11px 0;
+}
+
+.other-way {
+  margin-bottom: 20px;
+}
+
 /* Low windows: the whole message fits without scrolling on a laptop. */
 @container (max-height: 700px) {
   #message .talk {
