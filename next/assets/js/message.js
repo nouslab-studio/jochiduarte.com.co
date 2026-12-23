@@ -1,4 +1,4 @@
-import { Place } from './place.js';
+import { Place } from './place.js?v=95f727cb';
 
 const LONGEST_SEND_MS = 15000;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -47,6 +47,9 @@ export class Message extends Place {
       event.preventDefault();
       this.#submit();
     });
+    // From here on the answer is given in this page, so the service has nowhere to bring the visitor back to.
+    // The page a browser kept from the release before may not have it.
+    document.getElementById('message-return')?.remove();
   }
 
   /** While a message is on its way the answer is still to come, and waits here for whoever left. */

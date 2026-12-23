@@ -1,4 +1,5 @@
 // Builds one page per language from src/ into next/. With --check it only says whether next/ is up to date.
+import { createHash } from 'node:crypto';
 import { realpathSync } from 'node:fs';
 import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { dirname, join, relative } from 'node:path';
@@ -66,19 +67,44 @@ async function listFiles(folder) {
 
 export const readConfig = async () => JSON.parse(await readFile(join(SOURCE, 'config.json'), 'utf8'));
 
+async function readAssets() {
+  const assets = new Map();
+  for (const folder of ASSET_FOLDERS) {
+    for (const file of await listFiles(join(SOURCE, folder))) {
+      assets.set(join('assets', relative(SOURCE, file)), await readFile(file));
+    }
+  }
+  return assets;
+}
+
+/** A name for the scripts and the styles as they are now: it changes when any of them does. */
+export function nameVersion(assets) {
+  const hash = createHash('sha256');
+  for (const path of [...assets.keys()].filter((name) => /\.(js|css)$/.test(name)).sort()) {
+    hash.update(path).update(assets.get(path));
+  }
+  return hash.digest('hex').slice(0, 8);
+}
+
+/**
+ * Asks for the scripts and the styles by their version. Browsers keep files for ten minutes, and a new page would not
+ * work with the old scripts of someone who had already come in. The other way around can still happen: a kept page gets
+ * the new scripts, because the server ignores the version. So the scripts have to work with the page before theirs.
+ */
+const addVersion = (content, version) => content.replace(/(\/[\w-]+\.(?:js|css))(?=["'])/g, `$1?v=${version}`);
+
 /** Every file of the built site, by its path inside next/. */
 export async function buildSite(config) {
-  const site = new Map();
+  const site = await readAssets();
+  const version = nameVersion(site);
+  for (const [path, content] of site) {
+    if (path.endsWith('.js')) site.set(path, Buffer.from(addVersion(content.toString(), version)));
+  }
   const template = await readFile(join(SOURCE, 'index.html'), 'utf8');
   for (const language of LANGUAGES) {
     const texts = JSON.parse(await readFile(join(SOURCE, 'i18n', `${language.code}.json`), 'utf8'));
     const page = fillTemplate(template, texts, describePage(language, config));
-    site.set(join(language.folder, 'index.html'), Buffer.from(page));
-  }
-  for (const folder of ASSET_FOLDERS) {
-    for (const file of await listFiles(join(SOURCE, folder))) {
-      site.set(join('assets', relative(SOURCE, file)), await readFile(file));
-    }
+    site.set(join(language.folder, 'index.html'), Buffer.from(addVersion(page, version)));
   }
   return site;
 }

@@ -46,11 +46,16 @@ export function fakeMessage() {
   ]);
   const fields = Object.values(elements);
   const form = new FakeElement({ action: 'https://example.com/submit', noValidate: false });
-  form.list = () => [['access_key', 'key'], ...fields.map(({ name, value }) => [name, value])];
+  const hidden = new Map([
+    ['access_key', 'key'],
+    ['redirect', 'https://example.com/#sent'],
+  ]);
+  form.list = () => [...hidden, ...fields.map(({ name, value }) => [name, value])];
   return {
     ...elements,
     message: fakePlace(),
     'message-form': form,
+    'message-return': new FakeElement({ remove: () => hidden.delete('redirect') }),
     'message-trap': new FakeElement({ checked: false }),
     'message-says': new FakeElement(),
     'other-way': new FakeElement({ hidden: true }),

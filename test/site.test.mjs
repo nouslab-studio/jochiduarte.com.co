@@ -28,7 +28,7 @@ const readPage = (path) => site.get(path).toString();
 /** The file an address leads to, as a path inside next/. A folder is served by its index.html. */
 function resolveAddress(path, address) {
   if (address.includes(':')) return address;
-  const file = posix.join(posix.dirname(path), address);
+  const file = posix.join(posix.dirname(path), address.replace(/\?v=\w+$/, ''));
   return address.endsWith('/') ? posix.join(file, 'index.html') : file;
 }
 
@@ -52,7 +52,7 @@ test('search engines are asked to stay out', () => {
 test('each page loads the language script before its styles', () => {
   for (const path of PAGES) {
     const page = readPage(path);
-    const chooser = page.search(/<script src="[^"]*assets\/js\/language\.js"><\/script>/);
+    const chooser = page.search(/<script src="[^"]*assets\/js\/language\.js\?v=\w+"><\/script>/);
     assert.ok(chooser !== -1 && chooser < page.indexOf('rel="stylesheet"'), path);
   }
 });
@@ -89,6 +89,21 @@ test('everything the site asks for is in the site, and nothing comes from elsewh
   }
 });
 
+test('every script and style is asked for by the same version, so a new page never gets the old ones', () => {
+  const versions = new Set();
+  let requests = 0;
+  for (const [path, content] of site) {
+    if (!/\.(html|js)$/.test(path)) continue;
+    for (const [, version] of content.toString().matchAll(/\/[\w-]+\.(?:js|css)(\?v=[0-9a-f]{8})?["']/g)) {
+      versions.add(version);
+      requests += 1;
+    }
+  }
+  assert.ok(requests > PAGES.length);
+  assert.equal(versions.size, 1);
+  assert.equal(versions.has(undefined), false);
+});
+
 test('the CV is a link to a PDF in all its places, so it needs no scripts', () => {
   for (const path of PAGES) {
     const page = readPage(path);
@@ -97,7 +112,7 @@ test('the CV is a link to a PDF in all its places, so it needs no scripts', () =
     for (const address of downloads) {
       assert.equal(site.get(resolveAddress(path, address)).subarray(0, 5).toString(), '%PDF-', address);
     }
-    assert.match(page, /<noscript><link rel="stylesheet" href="[^"]*\/no-script\.css" \/><\/noscript>/);
+    assert.match(page, /<noscript><link rel="stylesheet" href="[^"]*\/no-script\.css\?v=\w+" \/><\/noscript>/);
   }
 });
 
@@ -122,10 +137,11 @@ test('the message can be sent without scripts, and the visitor comes back to the
     for (const name of ['name', 'email', 'message']) {
       assert.match(page, new RegExp(`<(input|textarea) [^>]*name="${name}"[^>]* required( /)?>`), name);
     }
-    // The scripts must not send it: the service would answer with a page instead of saying how it went.
-    const [, back] = page.match(/<noscript><input type="hidden" name="redirect" value="([^"]+)" \/><\/noscript>/);
+    // It is there with scripts too, in case they did not start: no one ends up in a page of the service.
+    const withScripts = page.replace(/<noscript>.*?<\/noscript>/gs, '');
+    const [, back] = withScripts.match(/<input id="message-return" type="hidden" name="redirect" value="([^"]+)" \/>/);
     assert.equal(back, `https://jochiduarte.com.co/next/${path.replace('index.html', '')}#sent`);
-    assert.match(page, /<noscript>\s*<section id="sent" class="place">/);
+    assert.match(withScripts, /<section id="sent" class="place">/);
   }
 });
 
