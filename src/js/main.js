@@ -17,6 +17,7 @@ const places = {
   '#message': new Message({ element: document.getElementById('message'), texts: texts.message }),
   '#sent': new Place(document.getElementById('sent')),
   '#lab': new Place(document.getElementById('lab')),
+  '#wrong-door': new Place(document.getElementById('wrong-door')),
   '#privacy': new Place(document.getElementById('privacy')),
 };
 let shownPlace = null;

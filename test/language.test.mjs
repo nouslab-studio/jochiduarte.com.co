@@ -96,3 +96,12 @@ test('without storage, whoever comes from the Spanish page stays in English', ()
   const options = { device: 'es', referrer: SPANISH_PAGE, storage: blockedStorage() };
   assert.deepEqual(openPage(options).moves, []);
 });
+
+test('whoever comes from an old English address stays in English, on a Spanish device or with Spanish saved', () => {
+  for (const referrer of [`${ENGLISH_PAGE}en/`, `${ENGLISH_PAGE}en/work/duaal/`]) {
+    for (const options of [{ device: 'es-CO' }, { device: 'en', saved: 'es' }]) {
+      assert.deepEqual(openPage({ ...options, referrer }).moves, [], referrer);
+    }
+  }
+  assert.deepEqual(openPage({ device: 'es', referrer: `${ENGLISH_PAGE}entrada/` }).moves, [SPANISH_PAGE]);
+});

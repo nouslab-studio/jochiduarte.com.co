@@ -14,6 +14,9 @@ const LANGUAGES = [
   { code: 'en', folder: '' },
   { code: 'es', folder: 'es/' },
 ];
+const CV = 'assets/cv/jose-luis-duarte-cv.pdf';
+// The site was made under next/, and whoever got the CV's address then still has it.
+const EARLIER_CV = `next/${CV}`;
 
 const HTML_ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
 const escapeHtml = (text) => text.replace(/[&<>"]/g, (character) => HTML_ESCAPES[character]);
@@ -101,6 +104,48 @@ export function nameVersion(assets) {
  */
 const addVersion = (content, version) => content.replace(/(\/[\w-]+\.(?:js|css))(?=["'])/g, `$1?v=${version}`);
 
+const readSource = (path) => readFile(join(SOURCE, path), 'utf8');
+
+const readJson = async (path) => JSON.parse(await readSource(path));
+
+/** The folders of one language that had a page before and now only lead to one of this site. */
+const listOldAddresses = ({ places, keepingPlace }, code) => [
+  ...Object.entries(places[code]).flatMap(([place, folders]) =>
+    folders.map((folder) => ({ folder, place, keepsPlace: false })),
+  ),
+  ...keepingPlace[code].map((folder) => ({ folder, place: '', keepsPlace: true })),
+];
+
+/** A page for each old address, because the server cannot redirect. Its way there is relative, to work on any host. */
+async function buildMovedPages(texts) {
+  const template = await readSource('moved.html');
+  const moved = await readJson('moved.json');
+  const pages = new Map();
+  for (const { code, folder: languageFolder } of LANGUAGES) {
+    for (const { folder, place, keepsPlace } of listOldAddresses(moved, code)) {
+      const destination = '../'.repeat(folder.split('/').length) + languageFolder + place;
+      const page = { address: SITE_ADDRESS + languageFolder, destination, keepsPlace };
+      pages.set(join(folder, 'index.html'), Buffer.from(fillTemplate(template, texts[code], page)));
+    }
+  }
+  return pages;
+}
+
+/** The page of each language, the ones of the old addresses and the one for an address that is not there. */
+async function buildPages(config, version) {
+  const template = await readSource('index.html');
+  const texts = {};
+  const pages = new Map();
+  for (const language of LANGUAGES) {
+    texts[language.code] = await readJson(`i18n/${language.code}.json`);
+    const page = fillTemplate(template, texts[language.code], describePage(language, config));
+    pages.set(join(language.folder, 'index.html'), Buffer.from(addVersion(page, version)));
+  }
+  // One page for both languages: GitHub Pages has only one, and its script finds the way in the right one.
+  pages.set('404.html', Buffer.from(fillTemplate(await readSource('404.html'), texts.en)));
+  return new Map([...pages, ...(await buildMovedPages(texts))]);
+}
+
 /** Every file of the built site, by its path from the root. */
 export async function buildSite(config) {
   const site = new Map([...(await readAssets()), ...(await readRootFiles())]);
@@ -108,13 +153,8 @@ export async function buildSite(config) {
   for (const [path, content] of site) {
     if (path.endsWith('.js')) site.set(path, Buffer.from(addVersion(content.toString(), version)));
   }
-  const template = await readFile(join(SOURCE, 'index.html'), 'utf8');
-  for (const language of LANGUAGES) {
-    const texts = JSON.parse(await readFile(join(SOURCE, 'i18n', `${language.code}.json`), 'utf8'));
-    const page = fillTemplate(template, texts, describePage(language, config));
-    site.set(join(language.folder, 'index.html'), Buffer.from(addVersion(page, version)));
-  }
-  return site;
+  site.set(EARLIER_CV, site.get(CV));
+  return new Map([...site, ...(await buildPages(config, version))]);
 }
 
 /** The content of the files that are there, by their paths. */

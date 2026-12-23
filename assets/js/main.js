@@ -1,8 +1,8 @@
-import { Entrance } from './entrance.js?v=b83ca11c';
-import { Message } from './message.js?v=b83ca11c';
-import { waitForPicture } from './picture.js?v=b83ca11c';
-import { Place } from './place.js?v=b83ca11c';
-import { ROOM_ADDRESS, Room } from './room.js?v=b83ca11c';
+import { Entrance } from './entrance.js?v=e5bab616';
+import { Message } from './message.js?v=e5bab616';
+import { waitForPicture } from './picture.js?v=e5bab616';
+import { Place } from './place.js?v=e5bab616';
+import { ROOM_ADDRESS, Room } from './room.js?v=e5bab616';
 
 const texts = JSON.parse(document.getElementById('texts').textContent);
 const stage = document.getElementById('stage');
@@ -17,6 +17,7 @@ const places = {
   '#message': new Message({ element: document.getElementById('message'), texts: texts.message }),
   '#sent': new Place(document.getElementById('sent')),
   '#lab': new Place(document.getElementById('lab')),
+  '#wrong-door': new Place(document.getElementById('wrong-door')),
   '#privacy': new Place(document.getElementById('privacy')),
 };
 let shownPlace = null;

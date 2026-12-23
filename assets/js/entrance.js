@@ -1,5 +1,5 @@
-import { moveWithArrows } from './arrow-keys.js?v=b83ca11c';
-import { readCommand } from './command.js?v=b83ca11c';
+import { moveWithArrows } from './arrow-keys.js?v=e5bab616';
+import { readCommand } from './command.js?v=e5bab616';
 
 const IDLE_MS = 12000;
 const LETTER_MS = 95;

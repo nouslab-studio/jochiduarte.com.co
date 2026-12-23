@@ -7,7 +7,7 @@ import { buildSite, readConfig } from '../scripts/build.mjs';
 const read = (path) => readFile(new URL(`../src/${path}`, import.meta.url), 'utf8');
 const config = await readConfig();
 const site = await buildSite(config);
-const template = await read('index.html');
+const templates = await Promise.all(['index.html', '404.html', 'moved.html'].map(read));
 const english = JSON.parse(await read('i18n/en.json'));
 const spanish = JSON.parse(await read('i18n/es.json'));
 const PAGES = ['index.html', 'es/index.html'];
@@ -29,8 +29,11 @@ const readPage = (path) => site.get(path).toString();
 /** The file an address leads to, as a path from the root. A folder is served by its index.html. */
 function resolveAddress(path, address) {
   if (address.includes(':')) return address;
-  const file = posix.join(posix.dirname(path), address.replace(/\?v=\w+$/, ''));
-  return address.endsWith('/') ? posix.join(file, 'index.html') : file;
+  const bare = address.replace(/#[\w-]*$/, '').replace(/\?v=\w+$/, '');
+  const from = bare.startsWith('/') ? '.' : posix.dirname(path);
+  const file = posix.join(from, bare);
+  if (!bare.endsWith('/')) return file;
+  return posix.join(file, 'index.html');
 }
 
 /**
@@ -38,10 +41,10 @@ function resolveAddress(path, address) {
  * which, and a link to the same page, to an email or to the lab asks for nothing.
  */
 function listRequests(path, content) {
-  const pattern = /(?:src|href)="([^"]+)"|url\('([^']+)'\)|from '([^']+)'/g;
+  const pattern = /(?:src|href)="([^"]+)"|url\('([^']+)'\)|from '([^']+)'|url=([^"]+)"/g;
   const withoutNames = content.replace(/<link rel="(alternate|canonical)"[^>]*>/g, '');
   return [...withoutNames.matchAll(pattern)]
-    .map((match) => match[1] ?? match[2] ?? match[3])
+    .map((match) => match.slice(1).find(Boolean))
     .filter((address) => !/^(#|mailto:)/.test(address) && address !== config.lab.address)
     .map((address) => resolveAddress(path, address));
 }
@@ -209,6 +212,19 @@ test('the page leads to the lab only when it is open, and otherwise says that it
   }
 });
 
+test('the wrong door is in both pages, with its words and its way to the room', () => {
+  for (const [path, { wrongDoor, room }] of [
+    ['index.html', english],
+    ['es/index.html', spanish],
+  ]) {
+    const [door] = readPage(path).match(/<section id="wrong-door" class="place drawn">.*?<\/section>/s);
+    assert.ok(door.includes(`>${wrongDoor.title}</h2>`), path);
+    assert.ok(door.includes(`alt="${wrongDoor.view}"`), path);
+    assert.ok(door.includes(`</i>${wrongDoor.says}</p>`), path);
+    assert.ok(door.includes(`<a class="action cut" href="#room">${room.link}</a>`), path);
+  }
+});
+
 test('the phone is in the privacy policy and nowhere else', () => {
   for (const path of PAGES) {
     const page = readPage(path);
@@ -219,10 +235,14 @@ test('the phone is in the privacy policy and nowhere else', () => {
 });
 
 test('no text is written in the page itself', () => {
-  const visible = template.replace(/<[^>]*>/g, '').replace(/\{\{[\w.]+\}\}/g, '');
-  assert.equal(visible.trim(), '');
-  for (const [, value] of template.matchAll(/(?:alt|aria-label|title|placeholder)="([^"]*)"/g)) {
-    assert.match(value, /^(\{\{[\w.]+\}\})?$/);
+  for (const template of templates) {
+    // What is written in a script or a style of the page is not shown. The texts for the scripts are still checked.
+    const markup = template.replace(/<(script|style)>.*?<\/\1>/gs, '');
+    const visible = markup.replace(/<[^>]*>/g, '').replace(/\{\{[\w.]+\}\}/g, '');
+    assert.equal(visible.trim(), '');
+    for (const [, value] of template.matchAll(/(?:alt|aria-label|title|placeholder)="([^"]*)"/g)) {
+      assert.match(value, /^(\{\{[\w.]+\}\})?$/);
+    }
   }
 });
 
@@ -232,7 +252,8 @@ test('every text is used', () => {
   const answers = ['entrance.denied', 'entrance.unknown'];
   for (const key of listKeys(spanish)) {
     const name = key.split('.').at(-1);
-    const isUsed = template.includes(`{{${key}}}`) || answers.includes(key) || code.includes(`exts.${name}`);
+    const isWritten = templates.some((template) => template.includes(`{{${key}}}`));
+    const isUsed = isWritten || answers.includes(key) || code.includes(`exts.${name}`);
     assert.ok(isUsed || code.includes(`texts.${key}`), `${key} is not used`);
   }
 });

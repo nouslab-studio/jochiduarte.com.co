@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="{{language}}">
+  <head>
+    <meta charset="utf-8" />
+    <title>{{name}}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <!-- Served for any address that is not there, however deep, so where it leads starts at the root. -->
+    <script>
+      location.replace(location.pathname.startsWith('/es/') ? '/es/#wrong-door' : '/#wrong-door');
+    </script>
+    <noscript><meta http-equiv="refresh" content="0; url=/#wrong-door" /></noscript>
+    <style>
+      html {
+        background: #07050d;
+        color: #fff;
+        color-scheme: dark;
+      }
+
+      a {
+        color: inherit;
+      }
+    </style>
+  </head>
+  <body>
+    <p><a href="/#wrong-door">{{wrongDoor.says}}</a></p>
+  </body>
+</html>

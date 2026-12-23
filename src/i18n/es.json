@@ -55,6 +55,11 @@
     "open": "Ya abrió. Cruza.",
     "cross": "Ir a NousLab"
   },
+  "wrongDoor": {
+    "title": "La puerta equivocada",
+    "view": "Una puerta cerrada, con luz violeta por debajo.",
+    "says": "Aquí no es. Ven, te llevo."
+  },
   "privacy": {
     "title": "Política de privacidad",
     "since": "Vigente desde el 23 de diciembre de 2026.",

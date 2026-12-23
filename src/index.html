@@ -157,7 +157,7 @@
         </div>
       </section>
 
-      <section id="lab" class="place lab">
+      <section id="lab" class="place drawn">
         <h2 class="visually-hidden" tabindex="-1">{{lab.title}}</h2>
         <img class="drawing" src="{{page.assets}}/img/city.svg" width="1600" height="900" alt="" />
         <!-- unless page.lab.isOpen -->
@@ -228,6 +228,18 @@
           <a class="action cut" href="{{page.lab.address}}">{{lab.cross}}</a>
         </div>
         <!-- end -->
+      </section>
+
+      <section id="wrong-door" class="place drawn">
+        <h2 class="visually-hidden" tabindex="-1">{{wrongDoor.title}}</h2>
+        <img class="drawing" src="{{page.assets}}/img/door.svg" width="1600" height="900" alt="{{wrongDoor.view}}" />
+        <div class="foot">
+          <div class="talk">
+            <img src="{{page.assets}}/img/sudo.webp" width="320" height="320" alt="{{name}}" />
+            <p class="cut"><i class="tail"></i>{{wrongDoor.says}}</p>
+          </div>
+          <a class="action cut" href="#room">{{room.link}}</a>
+        </div>
       </section>
 
       <section id="privacy" class="place sheet">

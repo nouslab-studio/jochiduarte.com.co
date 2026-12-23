@@ -55,6 +55,11 @@
     "open": "It’s open. Come across.",
     "cross": "Go to NousLab"
   },
+  "wrongDoor": {
+    "title": "The wrong door",
+    "view": "A closed door, with violet light underneath.",
+    "says": "Wrong door. Come on, I’ll take you."
+  },
   "privacy": {
     "title": "Privacy policy",
     "since": "In effect since December 23, 2026.",
