@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="assets/styles/base.css" />
     <link rel="stylesheet" href="assets/styles/scene.css" />
     <link rel="stylesheet" href="assets/styles/entrance.css" />
+    <link rel="stylesheet" href="assets/styles/room.css" />
     <script type="application/json" id="texts">
       {{texts}}
     </script>
@@ -21,8 +22,30 @@
         <img id="view" src="assets/img/room-off.webp" width="1520" height="2010" alt="{{entrance.room}}" />
         <img id="light" class="light" src="assets/img/room-on.webp" width="1520" height="2010" alt="" />
         <p id="greeting" class="bubble greeting cut" role="status"></p>
+        <p class="bubble answer answer-in-room cut" role="status" data-answer></p>
+        <div class="signs">
+          <button class="sign sign-cv" type="button">
+            <svg viewBox="0 0 390 559" preserveAspectRatio="none" aria-hidden="true">
+              <polygon points="26,0 390,175 361,559 0,555" />
+            </svg>
+            <span>{{room.cv}}</span>
+          </button>
+          <button class="sign sign-message" type="button">
+            <svg viewBox="0 0 263 269" preserveAspectRatio="none" aria-hidden="true">
+              <polygon points="0,14 263,0 263,217 2,269" />
+            </svg>
+            <span>{{room.message}}</span>
+          </button>
+          <button class="sign sign-lab" type="button">
+            <svg viewBox="0 0 175 1063" preserveAspectRatio="none" aria-hidden="true">
+              <polygon points="7,33 175,0 175,1063 0,1040" />
+            </svg>
+            <span>{{room.lab}}</span>
+          </button>
+        </div>
       </div>
       <div class="shade"></div>
+      <p class="answer answer-below cut" role="status" data-answer></p>
 
       <header class="header">
         <h1>{{name}}</h1>

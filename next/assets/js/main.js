@@ -40,6 +40,7 @@ function render() {
 
 addEventListener('hashchange', render);
 addEventListener('keydown', (event) => {
-  if (!isInRoom()) entrance.onKey(event);
+  const place = isInRoom() ? room : entrance;
+  place.onKey(event);
 });
 render();

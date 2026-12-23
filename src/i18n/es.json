@@ -13,6 +13,10 @@
   },
   "room": {
     "room": "Mi cuarto con la luz encendida. Estoy en mi silla y te guiño un ojo.",
-    "greeting": "Llegaste. Pasa."
+    "greeting": "Llegaste. Pasa.",
+    "cv": "Descarga mi CV",
+    "message": "Escríbeme",
+    "lab": "NousLab",
+    "notYet": "En obra."
   }
 }

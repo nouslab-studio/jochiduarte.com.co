@@ -1,0 +1,154 @@
+/* The three things that glow in the room. Their shapes follow the picture, so they are placed in percentages of it. */
+.signs {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  visibility: hidden;
+}
+
+.is-lit:not(.is-greeting) .signs {
+  visibility: visible;
+}
+
+.sign {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  font-size: clamp(14px, 1.7cqw, 24px);
+  font-weight: 700;
+  line-height: 1.12;
+}
+
+.sign-cv {
+  top: 17.46%;
+  left: 37.43%;
+  width: 25.66%;
+  height: 27.81%;
+}
+
+.sign-message {
+  top: 49.7%;
+  left: 36.38%;
+  width: 17.3%;
+  height: 13.38%;
+}
+
+.sign-lab {
+  top: 11.04%;
+  left: 88.49%;
+  width: 11.51%;
+  height: 52.89%;
+}
+
+.sign svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.sign polygon {
+  fill: #7c3aed40;
+  stroke: var(--glow);
+  stroke-width: 4;
+  vector-effect: non-scaling-stroke;
+  animation: pulse 2.4s ease-in-out infinite;
+}
+
+.sign:hover polygon,
+.sign:focus-visible polygon {
+  fill: #7c3aed99;
+  stroke: #fff;
+  animation: none;
+}
+
+.sign:focus-visible {
+  outline: 0;
+}
+
+@keyframes pulse {
+  50% {
+    fill-opacity: 0.4;
+    stroke-opacity: 0.35;
+  }
+}
+
+.sign span {
+  position: relative;
+  padding: 0.35em 0.3em;
+  background: var(--night);
+}
+
+.sign-cv span {
+  align-self: end;
+  max-width: 100%;
+  margin-bottom: 26%;
+  padding-inline: 0.5em;
+}
+
+.sign-lab span {
+  position: absolute;
+  top: 46%;
+  right: 0;
+}
+
+/* What I answer when a sign is touched */
+.answer {
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.answer:empty,
+.stage:not(.is-lit) .answer,
+.is-greeting .answer {
+  visibility: hidden;
+}
+
+.answer-in-room {
+  bottom: 57.5%;
+  left: 66%;
+  width: 22.5%;
+  padding: 16px 18px;
+  font-size: clamp(16px, 1.6cqw, 23px);
+}
+
+.answer-below {
+  display: none;
+}
+
+@container (max-aspect-ratio: 1/1) {
+  .sign {
+    font-size: clamp(14px, 3.4cqw, 22px);
+  }
+
+  .answer-in-room {
+    display: none;
+  }
+
+  .answer-below {
+    position: absolute;
+    z-index: 3;
+    right: var(--side);
+    bottom: max(18px, env(safe-area-inset-bottom));
+    left: var(--side);
+    display: block;
+    padding: 15px 22px;
+    font-size: clamp(17px, 2.8cqw, 24px);
+    pointer-events: none;
+  }
+}
+
+/* On an upright phone the room moves sideways, so that the window comes into view. */
+@container (max-aspect-ratio: 4/5) {
+  .is-lit:not(.is-greeting) .scene {
+    --x: 1;
+  }
+}
+
+@container (max-width: 430px) {
+  .sign-lab {
+    font-size: 13px;
+  }
+}
