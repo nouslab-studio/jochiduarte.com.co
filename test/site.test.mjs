@@ -44,6 +44,14 @@ test('search engines are asked to stay out', () => {
   for (const path of PAGES) assert.match(readPage(path), /<meta name="robots" content="noindex" \/>/, path);
 });
 
+test('each page chooses the language before anything is drawn', () => {
+  for (const path of PAGES) {
+    const page = readPage(path);
+    const chooser = page.search(/<script src="[^"]*assets\/js\/language\.js"><\/script>/);
+    assert.ok(chooser !== -1 && chooser < page.indexOf('rel="stylesheet"'), path);
+  }
+});
+
 test('each page says its language, and both name the same addresses for each one', () => {
   const listAlternates = (page) =>
     [...page.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)" \/>/g)].map(([, ...pair]) => pair);
