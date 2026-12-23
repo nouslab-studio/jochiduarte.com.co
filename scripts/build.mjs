@@ -37,7 +37,8 @@ const findValue = (values, key) => key.split('.').reduce((branch, name) => branc
 
 /** Leaves out the parts that do not apply: <!-- when page.lab.isOpen -->...<!-- end -->, or unless instead of when. */
 function choosePartsOf(template, values) {
-  return template.replace(/<!-- (when|unless) ([\w.]+) -->(.*?)<!-- end -->/gs, (_, word, key, part) => {
+  return template.replace(/<!-- (when|unless) ([\w.]+) -->(.*?)<!-- end -->/gs, (...match) => {
+    const [, word, key, part] = match;
     const isOn = findValue(values, key);
     if (typeof isOn !== 'boolean') throw new Error(`Missing mark: ${key}`);
     return isOn === (word === 'when') ? part : '';
