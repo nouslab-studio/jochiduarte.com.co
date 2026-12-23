@@ -97,11 +97,9 @@
 /* What I answer when a sign is touched */
 .answer {
   width: fit-content;
-  font-weight: 700;
   line-height: 1.2;
 }
 
-.answer:empty,
 .stage:not(.is-lit) .answer,
 .is-greeting .answer {
   visibility: hidden;
@@ -113,6 +111,14 @@
   max-width: 22.5%;
   padding: 16px 18px;
   font-size: clamp(16px, 1.6cqw, 23px);
+}
+
+.answer-in-room .tail {
+  bottom: -20px;
+  left: 26px;
+  width: 34px;
+  height: 26px;
+  clip-path: polygon(0 0, 100% 0, 20% 100%);
 }
 
 .answer-below {
@@ -129,15 +135,23 @@
   }
 
   .answer-below {
-    position: absolute;
-    z-index: 3;
+    right: var(--side);
     bottom: max(18px, env(safe-area-inset-bottom));
     left: var(--side);
     display: block;
     max-width: calc(100% - 2 * var(--side));
+    margin-inline: auto;
     padding: 15px 22px;
     font-size: clamp(17px, 2.8cqw, 24px);
     pointer-events: none;
+  }
+
+  .answer-below .tail {
+    top: -17px;
+    right: 24%;
+    width: 26px;
+    height: 22px;
+    clip-path: polygon(0 100%, 100% 100%, 75% 0);
   }
 }
 
@@ -165,5 +179,9 @@
     bottom: auto;
     left: max(3%, env(safe-area-inset-left));
     max-width: 30%;
+  }
+
+  .answer-in-room .tail {
+    display: none;
   }
 }

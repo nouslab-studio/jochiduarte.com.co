@@ -21,8 +21,8 @@
       <div class="scene">
         <img id="view" src="assets/img/room-off.webp" width="1520" height="2010" alt="{{entrance.room}}" />
         <img id="light" class="light" src="assets/img/room-on.webp" width="1520" height="2010" alt="" />
-        <p id="greeting" class="bubble greeting cut" role="status"></p>
-        <p class="bubble answer answer-in-room cut" role="status" data-answer></p>
+        <p class="bubble greeting cut" role="status"><i class="tail"></i><span id="greeting"></span></p>
+        <p class="bubble answer answer-in-room cut" role="status"><i class="tail"></i><span data-answer></span></p>
         <div class="signs">
           <button class="sign sign-cv" type="button">
             <svg viewBox="0 0 390 559" preserveAspectRatio="none" aria-hidden="true">
@@ -45,7 +45,7 @@
         </div>
       </div>
       <div class="shade"></div>
-      <p class="answer answer-below cut" role="status" data-answer></p>
+      <p class="bubble answer answer-below cut" role="status"><i class="tail"></i><span data-answer></span></p>
 
       <header class="header">
         <h1>{{name}}</h1>

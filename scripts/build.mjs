@@ -1,4 +1,5 @@
 // Builds one page per language from src/ into next/. With --check it only says whether next/ is up to date.
+import { realpathSync } from 'node:fs';
 import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -46,10 +47,20 @@ export async function buildSite() {
   return site;
 }
 
+/** The files of next/, or none if it has not been built yet. */
+async function listBuiltFiles() {
+  try {
+    return await listFiles(OUTPUT);
+  } catch (error) {
+    if (error.code === 'ENOENT') return [];
+    throw error;
+  }
+}
+
 /** The paths where next/ differs from what src/ produces: missing, changed or left over. */
 export async function findOutdated(site) {
   const built = new Map();
-  for (const file of await listFiles(OUTPUT).catch(() => [])) built.set(relative(OUTPUT, file), await readFile(file));
+  for (const file of await listBuiltFiles()) built.set(relative(OUTPUT, file), await readFile(file));
   const paths = new Set([...site.keys(), ...built.keys()]);
   const isCurrent = (path) => site.has(path) && built.has(path) && site.get(path).equals(built.get(path));
   return [...paths].filter((path) => !isCurrent(path)).sort();
@@ -83,4 +94,5 @@ async function main() {
   process.exitCode = 1;
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) await main();
+const isRunDirectly = realpathSync(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isRunDirectly) await main();

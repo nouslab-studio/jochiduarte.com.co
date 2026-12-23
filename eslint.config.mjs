@@ -33,7 +33,7 @@ export default [
   },
   {
     files: ['scripts/**/*.mjs', 'test/**/*.mjs', 'eslint.config.mjs'],
-    languageOptions: { globals: readonly(['Buffer', 'URL', 'console', 'process']) },
+    languageOptions: { globals: readonly(['Buffer', 'Event', 'EventTarget', 'URL', 'console', 'process']) },
     // The build speaks to whoever runs it.
     rules: { ...RULES, 'no-console': 'off' },
   },

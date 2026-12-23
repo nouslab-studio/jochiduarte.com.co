@@ -36,6 +36,18 @@
   line-height: 1.12;
 }
 
+/* With nothing to say it is not seen, but it stays there for screen readers to announce what comes. */
+.bubble:has(> span:empty) {
+  clip-path: inset(50%);
+}
+
+/* Points at whoever is talking: me. */
+.tail {
+  position: absolute;
+  z-index: -2;
+  background: var(--violet);
+}
+
 .greeting {
   top: 34%;
   right: 41%;
@@ -45,8 +57,12 @@
   transform: translateY(10px);
 }
 
-.greeting:empty {
-  visibility: hidden;
+.greeting .tail {
+  right: -18px;
+  bottom: 22px;
+  width: 34px;
+  height: 26px;
+  clip-path: polygon(0 0, 100% 100%, 0 80%);
 }
 
 .is-greeting .greeting {
