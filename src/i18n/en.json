@@ -1,6 +1,11 @@
 {
   "language": "en",
   "name": "Jochi Duarte",
+  "share": {
+    "description": "Come into my room: download my CV or say hi.",
+    "locale": "en_US",
+    "picture": "I’m in my room, in front of my screens, winking at you: “You made it. Come on in.”"
+  },
   "otherLanguage": {
     "link": "ES / EN",
     "linkInFull": "ES / EN, switch to Spanish"

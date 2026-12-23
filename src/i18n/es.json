@@ -1,6 +1,11 @@
 {
   "language": "es",
   "name": "Jochi Duarte",
+  "share": {
+    "description": "Entra a mi cuarto: ahí descargas mi CV y me escribes.",
+    "locale": "es_CO",
+    "picture": "Estoy en mi cuarto, frente a mis pantallas, y te guiño un ojo: «Llegaste. Pasa.»"
+  },
   "otherLanguage": {
     "link": "ES / EN",
     "linkInFull": "ES / EN, cambiar a inglés"

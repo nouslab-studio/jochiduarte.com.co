@@ -36,6 +36,14 @@ function resolveAddress(path, address) {
   return posix.join(file, 'index.html');
 }
 
+/** The width and the height that a JPEG says in its frame header, after the segments that come before it. */
+function readJpegSize(image) {
+  const FRAME_MARKERS = [0xc0, 0xc2];
+  let at = 2;
+  while (!FRAME_MARKERS.includes(image[at + 1])) at += 2 + image.readUInt16BE(at + 2);
+  return [image.readUInt16BE(at + 7), image.readUInt16BE(at + 5)];
+}
+
 /**
  * The files a page, a style or a script asks for. The alternates and the canonical only tell search engines which page is
  * which, and a link to the same page, to an email or to the lab asks for nothing.
@@ -150,6 +158,32 @@ test('each page has its own icons, for the tab and for the phone', () => {
       assert.equal(image.subarray(1, 4).toString(), 'PNG', address);
       assert.deepEqual([image.readUInt32BE(16), image.readUInt32BE(20)], [size, size], address);
     }
+  }
+});
+
+test('each page has what chats and networks show when it is shared, in its language', () => {
+  for (const [path, texts] of [
+    ['index.html', english],
+    ['es/index.html', spanish],
+  ]) {
+    const page = readPage(path);
+    const tags = [...page.matchAll(/<meta property="og:([\w:]+)" content="([^"]*)" \/>/g)].map(([, ...pair]) => pair);
+    const image = `assets/img/share-${texts.language}.jpg`;
+    assert.deepEqual(Object.fromEntries(tags), {
+      type: 'website',
+      url: ADDRESS + path.replace('index.html', ''),
+      title: texts.name,
+      description: texts.share.description,
+      locale: texts.share.locale,
+      image: ADDRESS + image,
+      'image:width': '1200',
+      'image:height': '630',
+      'image:alt': texts.share.picture,
+    });
+    assert.ok(page.includes(`<meta name="description" content="${texts.share.description}" />`), path);
+    // Some chats leave out a picture that weighs more.
+    assert.ok(site.get(image).length < 300_000, image);
+    assert.deepEqual(readJpegSize(site.get(image)), [1200, 630], image);
   }
 });
 
