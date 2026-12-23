@@ -91,6 +91,7 @@ button {
   inset: 0 0 auto;
   display: flex;
   align-items: center;
+  gap: 4px;
   padding: 14px var(--side);
   pointer-events: none;
 }
@@ -100,6 +101,7 @@ button {
   font-size: 20px;
   font-weight: 700;
   line-height: 1.08;
+  white-space: nowrap;
 }
 
 /* The header lies over things that can be touched: only its links take the finger. */
@@ -110,6 +112,7 @@ button {
   min-height: 44px;
   padding: 8px 12px;
   text-decoration: none;
+  white-space: nowrap;
   pointer-events: auto;
 }
 
@@ -176,11 +179,16 @@ button {
 }
 
 @container (max-width: 430px) {
+  .header {
+    gap: 0;
+  }
+
   .header h1 {
     font-size: 17px;
   }
 
   .shortcut {
+    padding: 8px 7px;
     font-size: 15px;
   }
 

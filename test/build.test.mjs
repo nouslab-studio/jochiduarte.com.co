@@ -9,6 +9,11 @@ test('the texts take their places, safe for HTML', () => {
   );
 });
 
+test('a page can also ask for what is its own, which the scripts do not get', () => {
+  const filled = fillTemplate('{{page.assets}} {{texts}}', { sign: 'A' }, { assets: '../assets' });
+  assert.equal(filled, '../assets {"sign":"A"}');
+});
+
 test('a text that is missing stops the build', () => {
   assert.throws(() => fillTemplate('{{room.sign}}', { room: {} }), /Missing text: room\.sign/);
   assert.throws(() => fillTemplate('{{room}}', { room: {} }), /Missing text: room/);

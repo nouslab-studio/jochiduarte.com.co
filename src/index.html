@@ -5,28 +5,37 @@
     <title>{{name}}</title>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="robots" content="noindex" />
-    <link rel="preload" href="assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/styles/base.css" />
-    <link rel="stylesheet" href="assets/styles/scene.css" />
-    <link rel="stylesheet" href="assets/styles/entrance.css" />
-    <link rel="stylesheet" href="assets/styles/room.css" />
-    <noscript><link rel="stylesheet" href="assets/styles/no-script.css" /></noscript>
+    <link rel="alternate" hreflang="en" href="{{page.site}}" />
+    <link rel="alternate" hreflang="es" href="{{page.site}}es/" />
+    <link rel="alternate" hreflang="x-default" href="{{page.site}}" />
+    <link rel="preload" href="{{page.assets}}/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      href="{{page.assets}}/fonts/jetbrains-mono-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="{{page.assets}}/styles/base.css" />
+    <link rel="stylesheet" href="{{page.assets}}/styles/scene.css" />
+    <link rel="stylesheet" href="{{page.assets}}/styles/entrance.css" />
+    <link rel="stylesheet" href="{{page.assets}}/styles/room.css" />
+    <noscript><link rel="stylesheet" href="{{page.assets}}/styles/no-script.css" /></noscript>
     <script type="application/json" id="texts">
       {{texts}}
     </script>
-    <script type="module" src="assets/js/main.js"></script>
+    <script type="module" src="{{page.assets}}/js/main.js"></script>
   </head>
   <body>
     <main id="stage" class="stage">
       <div class="scene">
         <!-- The scripts keep this description up to date. Without them the light is always on. -->
-        <img id="view" src="assets/img/room-off.webp" width="1520" height="2010" alt="{{room.room}}" />
-        <img id="light" class="light" src="assets/img/room-on.webp" width="1520" height="2010" alt="" />
+        <img id="view" src="{{page.assets}}/img/room-off.webp" width="1520" height="2010" alt="{{room.room}}" />
+        <img id="light" class="light" src="{{page.assets}}/img/room-on.webp" width="1520" height="2010" alt="" />
         <p class="bubble greeting cut" role="status"><i class="tail"></i><span id="greeting"></span></p>
         <p class="bubble answer answer-in-room cut" role="status"><i class="tail"></i><span data-answer></span></p>
         <div class="signs">
-          <a class="sign sign-cv" href="assets/cv/jose-luis-duarte-cv.pdf" download>
+          <a class="sign sign-cv" href="{{page.assets}}/cv/jose-luis-duarte-cv.pdf" download>
             <svg viewBox="0 0 390 559" preserveAspectRatio="none" aria-hidden="true">
               <polygon points="26,0 390,175 361,559 0,555" />
             </svg>
@@ -51,8 +60,17 @@
 
       <header class="header">
         <h1>{{name}}</h1>
-        <a class="shortcut" href="assets/cv/jose-luis-duarte-cv.pdf" aria-label="{{cv.linkInFull}}" download>
+        <a class="shortcut" href="{{page.assets}}/cv/jose-luis-duarte-cv.pdf" aria-label="{{cv.linkInFull}}" download>
           {{cv.link}}
+        </a>
+        <a
+          id="other-language"
+          class="shortcut"
+          href="{{page.other.address}}"
+          hreflang="{{page.other.code}}"
+          aria-label="{{otherLanguage.linkInFull}}"
+        >
+          {{otherLanguage.link}}
         </a>
       </header>
 
@@ -76,7 +94,7 @@
         </div>
         <div class="actions">
           <button id="enter" class="action cut" type="button">{{entrance.enter}}</button>
-          <a id="take-cv" class="action action-second cut" href="assets/cv/jose-luis-duarte-cv.pdf" download>
+          <a id="take-cv" class="action action-second cut" href="{{page.assets}}/cv/jose-luis-duarte-cv.pdf" download>
             {{cv.download}}
           </a>
         </div>

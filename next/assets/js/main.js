@@ -8,6 +8,7 @@ const texts = JSON.parse(document.getElementById('texts').textContent);
 const stage = document.getElementById('stage');
 const view = document.getElementById('view');
 const light = document.getElementById('light');
+const otherLanguage = document.getElementById('other-language');
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
 const entrance = new Entrance({ texts: texts.entrance, calm, onEnter: openDoor });
@@ -29,6 +30,8 @@ async function openDoor() {
 function render() {
   stage.classList.toggle('is-lit', isInRoom());
   view.alt = isInRoom() ? texts.room.room : texts.entrance.room;
+  // Changing the language does not send the visitor back to the door.
+  otherLanguage.hash = location.hash;
   if (isInRoom()) {
     entrance.hide();
     room.show(isDoorOpening);

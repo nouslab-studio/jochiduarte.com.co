@@ -9,7 +9,7 @@ const IDLE_MS = 12000;
 const GREETING_MS = 2800;
 const ENTRANCE_TEXTS = { line: LINE, idle: 'idle', denied: 'denied', unknown: 'unknown' };
 const PLACE_IDS = ['command', 'caret', 'enter', 'take-cv', 'hint', 'greeting'];
-const PAGE_IDS = ['texts', 'stage', 'view', 'light'];
+const PAGE_IDS = ['texts', 'stage', 'view', 'light', 'other-language'];
 const ROOM_TEXTS = { greeting: 'greeting', notYet: 'not yet' };
 
 /** The little that the places need from an element of the page. */
@@ -207,6 +207,8 @@ test('the signs that lead nowhere yet say so, and the answer is gone on the next
 
 test('whoever takes the CV is answered where they are, and holding Enter takes it once', async (t) => {
   const { answers, command, goToRoom, hint, pressEnter, takeCv } = await openPage(t);
+  const otherLanguage = globalThis.document.getElementById('other-language');
+  assert.equal(otherLanguage.hash, '');
   takeCv.dispatchEvent(new Event('click'));
   assert.equal(hint.textContent, 'yours');
   t.mock.timers.tick(IDLE_MS);
@@ -217,6 +219,7 @@ test('whoever takes the CV is answered where they are, and holding Enter takes i
   pressEnter(command, true);
   assert.equal(hint.textContent, 'unknown');
   goToRoom();
+  assert.equal(otherLanguage.hash, '#room');
   assert.deepEqual([pressEnter(takeCv), pressEnter(takeCv, true)], [true, false]);
   takeCv.dispatchEvent(new Event('click'));
   assert.deepEqual(

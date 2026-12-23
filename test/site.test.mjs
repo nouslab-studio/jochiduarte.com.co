@@ -7,7 +7,9 @@ import { buildSite } from '../scripts/build.mjs';
 const read = (path) => readFile(new URL(`../src/${path}`, import.meta.url), 'utf8');
 const site = await buildSite();
 const template = await read('index.html');
-const texts = JSON.parse(await read('i18n/es.json'));
+const english = JSON.parse(await read('i18n/en.json'));
+const spanish = JSON.parse(await read('i18n/es.json'));
+const PAGES = ['index.html', 'es/index.html'];
 const scripts = await Promise.all(
   (await readdir(new URL('../src/js/', import.meta.url))).map((name) => read(`js/${name}`)),
 );
@@ -18,17 +20,51 @@ const listKeys = (branch, prefix = '') =>
     typeof value === 'string' ? [prefix + name] : listKeys(value, `${prefix + name}.`),
   );
 
-/** The files a page, a style or a script asks for, as paths inside next/. */
+const findText = (texts, key) => key.split('.').reduce((branch, name) => branch[name], texts);
+
+const readPage = (path) => site.get(path).toString();
+
+/** The file an address leads to, as a path inside next/. A folder is served by its index.html. */
+function resolveAddress(path, address) {
+  if (address.includes(':')) return address;
+  const file = posix.join(posix.dirname(path), address);
+  return address.endsWith('/') ? posix.join(file, 'index.html') : file;
+}
+
+/** The files a page, a style or a script asks for. The alternates only tell search engines about the languages. */
 function listRequests(path, content) {
   const pattern = /(?:src|href)="([^"]+)"|url\('([^']+)'\)|from '([^']+)'/g;
-  return [...content.matchAll(pattern)].map((match) => {
-    const address = match[1] ?? match[2] ?? match[3];
-    return address.includes(':') ? address : posix.join(posix.dirname(path), address);
-  });
+  const withoutAlternates = content.replace(/<link rel="alternate"[^>]*>/g, '');
+  return [...withoutAlternates.matchAll(pattern)]
+    .map((match) => match[1] ?? match[2] ?? match[3])
+    .map((address) => resolveAddress(path, address));
 }
 
 test('search engines are asked to stay out', () => {
-  assert.match(site.get('index.html').toString(), /<meta name="robots" content="noindex" \/>/);
+  for (const path of PAGES) assert.match(readPage(path), /<meta name="robots" content="noindex" \/>/, path);
+});
+
+test('each page says its language, and both name the same addresses for each one', () => {
+  const listAlternates = (page) =>
+    [...page.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)" \/>/g)].map(([, ...pair]) => pair);
+  const [englishPage, spanishPage] = PAGES.map(readPage);
+  assert.match(englishPage, /<html lang="en">/);
+  assert.match(spanishPage, /<html lang="es">/);
+  assert.deepEqual(listAlternates(englishPage), [
+    ['en', 'https://jochiduarte.com.co/next/'],
+    ['es', 'https://jochiduarte.com.co/next/es/'],
+    ['x-default', 'https://jochiduarte.com.co/next/'],
+  ]);
+  assert.deepEqual(listAlternates(spanishPage), listAlternates(englishPage));
+});
+
+test('each page has a link to the other language, which needs no scripts', () => {
+  const findOther = (path) => {
+    const [, address, language] = readPage(path).match(/id="other-language"\s[^>]*href="([^"]+)"\s+hreflang="([^"]+)"/);
+    return [resolveAddress(path, address), language];
+  };
+  assert.deepEqual(findOther('index.html'), ['es/index.html', 'es']);
+  assert.deepEqual(findOther('es/index.html'), ['index.html', 'en']);
 });
 
 test('everything the site asks for is in the site, and nothing comes from elsewhere', () => {
@@ -41,11 +77,15 @@ test('everything the site asks for is in the site, and nothing comes from elsewh
 });
 
 test('the CV is a link to a PDF in all its places, so it needs no scripts', () => {
-  const page = site.get('index.html').toString();
-  const downloads = [...page.matchAll(/<a\s[^>]*\bdownload>/g)].map(([link]) => link.match(/href="([^"]+)"/)[1]);
-  assert.equal(downloads.length, 3);
-  for (const path of downloads) assert.equal(site.get(path).subarray(0, 5).toString(), '%PDF-', path);
-  assert.match(page, /<noscript><link rel="stylesheet" href="assets\/styles\/no-script\.css" \/><\/noscript>/);
+  for (const path of PAGES) {
+    const page = readPage(path);
+    const downloads = [...page.matchAll(/<a\s[^>]*\bdownload>/g)].map(([link]) => link.match(/href="([^"]+)"/)[1]);
+    assert.equal(downloads.length, 3);
+    for (const address of downloads) {
+      assert.equal(site.get(resolveAddress(path, address)).subarray(0, 5).toString(), '%PDF-', address);
+    }
+    assert.match(page, /<noscript><link rel="stylesheet" href="[^"]*\/no-script\.css" \/><\/noscript>/);
+  }
 });
 
 test('no text is written in the page itself', () => {
@@ -60,16 +100,22 @@ test('every text is used', () => {
   const code = scripts.join('\n');
   // readCommand answers with the name of these two.
   const answers = ['entrance.denied', 'entrance.unknown'];
-  for (const key of listKeys(texts)) {
+  for (const key of listKeys(spanish)) {
     const name = key.split('.').at(-1);
     const isUsed = template.includes(`{{${key}}}`) || answers.includes(key) || code.includes(`exts.${name}`);
     assert.ok(isUsed || code.includes(`texts.${key}`), `${key} is not used`);
   }
 });
 
-test('no text is empty', () => {
-  for (const key of listKeys(texts)) {
-    const text = key.split('.').reduce((branch, name) => branch[name], texts);
-    assert.notEqual(text.trim(), '', key);
+test('both languages have the same texts, and none is empty', () => {
+  assert.deepEqual(listKeys(english).sort(), listKeys(spanish).sort());
+  for (const texts of [english, spanish]) {
+    for (const key of listKeys(texts)) assert.notEqual(findText(texts, key).trim(), '', key);
   }
+});
+
+test('no text was left in the other language', () => {
+  const sameInBoth = ['name', 'otherLanguage.link', 'cv.link', 'entrance.line', 'room.lab'];
+  const isEqual = (key) => findText(english, key) === findText(spanish, key);
+  assert.deepEqual(listKeys(spanish).filter(isEqual), sameInBoth);
 });

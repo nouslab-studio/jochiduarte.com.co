@@ -1,0 +1,32 @@
+{
+  "language": "en",
+  "name": "Jochi Duarte",
+  "otherLanguage": {
+    "link": "ES / EN",
+    "linkInFull": "ES / EN, switch to Spanish"
+  },
+  "cv": {
+    "link": "CV",
+    "linkInFull": "CV, download the PDF",
+    "download": "Download my CV",
+    "downloaded": "Done. It’s all yours."
+  },
+  "entrance": {
+    "line": "sudo open cv",
+    "command": "Command",
+    "enter": "Enter",
+    "room": "My room at night, almost dark. I’m a silhouette against the light of my screens.",
+    "turningOn": "Let me get the light.",
+    "idle": "Coming in, or just watching the cursor?",
+    "denied": "Permission denied. Around here, you ask with sudo.",
+    "unknown": "I don’t know that command."
+  },
+  "room": {
+    "room": "My room with the light on. I’m in my chair, winking at you.",
+    "greeting": "You made it. Come on in.",
+    "cv": "Download my CV",
+    "message": "Say hi",
+    "lab": "NousLab",
+    "notYet": "Still building it."
+  }
+}

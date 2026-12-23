@@ -8,7 +8,11 @@ const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const SOURCE = join(ROOT, 'src');
 const OUTPUT = join(ROOT, 'next');
 const ASSET_FOLDERS = ['cv', 'fonts', 'img', 'js', 'styles'];
-const LANGUAGES = [{ code: 'es', folder: '' }];
+const SITE_ADDRESS = 'https://jochiduarte.com.co/next/';
+const LANGUAGES = [
+  { code: 'en', folder: '' },
+  { code: 'es', folder: 'es/' },
+];
 
 const HTML_ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
 const escapeHtml = (text) => text.replace(/[&<>"]/g, (character) => HTML_ESCAPES[character]);
@@ -16,11 +20,26 @@ const escapeHtml = (text) => text.replace(/[&<>"]/g, (character) => HTML_ESCAPES
 /** The texts as JSON that cannot close the script element that holds it. */
 const embedJson = (texts) => JSON.stringify(texts).replaceAll('<', '\\u003c');
 
-/** Puts the texts in the template: {{entrance.enter}} is one text and {{texts}} is all of them, for the scripts. */
-export function fillTemplate(template, texts) {
+/** Where a language's page is, and where it finds the assets and the page in the other language. */
+function describePage({ code, folder }) {
+  const root = folder === '' ? '' : '../';
+  const other = LANGUAGES.find((language) => language.code !== code);
+  return {
+    site: SITE_ADDRESS,
+    assets: `${root}assets`,
+    other: { code: other.code, address: root + other.folder },
+  };
+}
+
+/**
+ * Puts the texts in the template: {{entrance.enter}} is one text and {{texts}} is all of them, for the scripts.
+ * What starts with page, such as {{page.assets}}, comes from the page's own description.
+ */
+export function fillTemplate(template, texts, page = {}) {
+  const values = { ...texts, page };
   return template.replace(/\{\{([\w.]+)\}\}/g, (_, key) => {
     if (key === 'texts') return embedJson(texts);
-    const text = key.split('.').reduce((branch, name) => branch?.[name], texts);
+    const text = key.split('.').reduce((branch, name) => branch?.[name], values);
     if (typeof text !== 'string') throw new Error(`Missing text: ${key}`);
     return escapeHtml(text);
   });
@@ -35,9 +54,10 @@ async function listFiles(folder) {
 export async function buildSite() {
   const site = new Map();
   const template = await readFile(join(SOURCE, 'index.html'), 'utf8');
-  for (const { code, folder } of LANGUAGES) {
-    const texts = JSON.parse(await readFile(join(SOURCE, 'i18n', `${code}.json`), 'utf8'));
-    site.set(join(folder, 'index.html'), Buffer.from(fillTemplate(template, texts)));
+  for (const language of LANGUAGES) {
+    const texts = JSON.parse(await readFile(join(SOURCE, 'i18n', `${language.code}.json`), 'utf8'));
+    const page = fillTemplate(template, texts, describePage(language));
+    site.set(join(language.folder, 'index.html'), Buffer.from(page));
   }
   for (const folder of ASSET_FOLDERS) {
     for (const file of await listFiles(join(SOURCE, folder))) {
