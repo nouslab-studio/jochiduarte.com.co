@@ -21,7 +21,7 @@
   }
 }
 
-/* What is behind cannot be reached, and stays in sight until the place has arrived. */
+/* What is behind cannot be reached, and stays in sight, without a jump, until the place has arrived. */
 .stage:has(.place:target) :is(.scene, .signs) {
   visibility: hidden;
 }
@@ -29,6 +29,7 @@
 .stage:has(.place:target) .scene {
   transition:
     transform 0.7s ease-in,
+    transform-origin 0s 0.35s,
     visibility 0s 0.35s;
 }
 
@@ -40,7 +41,11 @@
   display: grid;
 }
 
-/* What scrolls passes under the header. */
+/* What scrolls passes under the header, where it cannot be touched. */
+.stage:has(.place:target:not(.lab)) .header {
+  pointer-events: auto;
+}
+
 .stage:has(.place:target:not(.lab)) .header::before {
   content: '';
   position: absolute;

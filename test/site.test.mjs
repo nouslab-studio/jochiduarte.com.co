@@ -33,15 +33,15 @@ function resolveAddress(path, address) {
 }
 
 /**
- * The files a page, a style or a script asks for. The alternates only tell search engines about the languages, and an
- * address of the same page or an email asks for nothing.
+ * The files a page, a style or a script asks for. The alternates only tell search engines about the languages, and a
+ * link to the same page, to an email or to the lab asks for nothing.
  */
 function listRequests(path, content) {
   const pattern = /(?:src|href)="([^"]+)"|url\('([^']+)'\)|from '([^']+)'/g;
   const withoutAlternates = content.replace(/<link rel="alternate"[^>]*>/g, '');
   return [...withoutAlternates.matchAll(pattern)]
     .map((match) => match[1] ?? match[2] ?? match[3])
-    .filter((address) => !/^(#|mailto:)/.test(address))
+    .filter((address) => !/^(#|mailto:)/.test(address) && address !== config.lab.address)
     .map((address) => resolveAddress(path, address));
 }
 
@@ -129,17 +129,18 @@ test('the message can be sent without scripts, and the visitor comes back to the
   }
 });
 
-test('while the lab is closed the page does not lead to it, and says so', async () => {
+test('the page leads to the lab only when it is open, and otherwise says that it is not', async () => {
   const { address } = config.lab;
-  const openSite = await buildSite({ ...config, lab: { address, isOpen: true } });
+  const [closedSite, openSite] = await Promise.all(
+    [false, true].map((isOpen) => buildSite({ ...config, lab: { address, isOpen } })),
+  );
   for (const [path, texts] of [
     ['index.html', english],
     ['es/index.html', spanish],
   ]) {
-    const closed = readPage(path);
+    const closed = closedSite.get(path).toString();
     const open = openSite.get(path).toString();
-    assert.equal(config.lab.isOpen, false);
-    assert.equal(closed.includes('nouslab.studio'), false, path);
+    assert.equal(closed.includes(address), false, path);
     assert.ok(closed.includes(`>${texts.lab.board}</text>`) && closed.includes(texts.lab.closed), path);
     assert.ok(open.includes(`<a class="action cut" href="${address}">${texts.lab.cross}</a>`), path);
     assert.equal(open.includes(`>${texts.lab.board}</text>`), false, path);
