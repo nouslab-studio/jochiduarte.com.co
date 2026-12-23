@@ -3,7 +3,10 @@ import test from 'node:test';
 import { buildSite, fillTemplate, findOutdated } from '../scripts/build.mjs';
 
 test('the texts take their places, safe for HTML', () => {
-  assert.equal(fillTemplate('<p>{{room.sign}}</p>', { room: { sign: 'A & "B" <i>' } }), '<p>A &amp; &quot;B&quot; &lt;i&gt;</p>');
+  assert.equal(
+    fillTemplate('<p>{{room.sign}}</p>', { room: { sign: 'A & "B" <i>' } }),
+    '<p>A &amp; &quot;B&quot; &lt;i&gt;</p>',
+  );
 });
 
 test('a text that is missing stops the build', () => {

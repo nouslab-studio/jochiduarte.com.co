@@ -88,3 +88,14 @@
     padding: 15px 16px;
   }
 }
+
+/* Short, wide screens, such as a phone on its side: the signs of the CV and of the message stay centred together. */
+@container (min-aspect-ratio: 1/1) and (max-height: 560px) {
+  .scene {
+    top: calc(50cqh + 15px - 0.483 * var(--height));
+  }
+
+  .greeting {
+    top: 41%;
+  }
+}

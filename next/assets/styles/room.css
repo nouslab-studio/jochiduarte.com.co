@@ -91,11 +91,12 @@
 .sign-lab span {
   position: absolute;
   top: 46%;
-  right: 0;
+  right: env(safe-area-inset-right);
 }
 
 /* What I answer when a sign is touched */
 .answer {
+  width: fit-content;
   font-weight: 700;
   line-height: 1.2;
 }
@@ -109,7 +110,7 @@
 .answer-in-room {
   bottom: 57.5%;
   left: 66%;
-  width: 22.5%;
+  max-width: 22.5%;
   padding: 16px 18px;
   font-size: clamp(16px, 1.6cqw, 23px);
 }
@@ -130,10 +131,10 @@
   .answer-below {
     position: absolute;
     z-index: 3;
-    right: var(--side);
     bottom: max(18px, env(safe-area-inset-bottom));
     left: var(--side);
     display: block;
+    max-width: calc(100% - 2 * var(--side));
     padding: 15px 22px;
     font-size: clamp(17px, 2.8cqw, 24px);
     pointer-events: none;
@@ -150,5 +151,19 @@
 @container (max-width: 430px) {
   .sign-lab {
     font-size: 13px;
+  }
+}
+
+/* Short, wide screens, such as a phone on its side: the answer goes to the left, where there is wall. */
+@container (min-aspect-ratio: 1/1) and (max-height: 560px) {
+  .sign-lab span {
+    top: 62%;
+  }
+
+  .answer-in-room {
+    top: calc(48.3% - 12cqh);
+    bottom: auto;
+    left: max(3%, env(safe-area-inset-left));
+    max-width: 30%;
   }
 }
