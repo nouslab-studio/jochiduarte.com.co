@@ -29,8 +29,8 @@
     // Whoever comes from it asked for English, even if that could not be saved.
     if (document.referrer === spanishPage) return;
     if ((readChoice() ?? readDeviceLanguage()) !== 'es') return;
-    // The browser keeps drawing this page until the other one answers.
-    document.documentElement.style.visibility = 'hidden';
+    // The browser keeps drawing this page until the other one answers, and its styles could undo visibility.
+    document.documentElement.style.display = 'none';
     location.replace(spanishPage + location.hash);
   };
 

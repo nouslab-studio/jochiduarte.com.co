@@ -37,7 +37,7 @@ function openPage({ page = 'en', device = 'en', saved, hash = '', referrer = '',
   runInNewContext(script, { document, location, navigator: { language: device }, localStorage: storage, URL });
   const click = (link) => listeners.click({ target: { closest: (selector) => link?.[selector] ?? null } });
   const clickOtherLanguage = (hreflang) => click({ '#other-language': { hreflang } });
-  const isHidden = document.documentElement.style.visibility === 'hidden';
+  const isHidden = document.documentElement.style.display === 'none';
   return { moves, isHidden, click, clickOtherLanguage, storage };
 }
 
