@@ -6,8 +6,8 @@ import { FakeElement, fakeRose } from './fake-page.mjs';
 const WALK_MS = 650;
 const SECOND_TOUCH_MS = 500;
 
-/** The page around her, on a device that may want less motion or less data. Gives the clips it is asked for. */
-function fakePage(t, { signs, answer, rose, heard, savesData }) {
+/** The page around her, on a device that may want less data. Gives the clips it is asked for, once they arrive. */
+function fakePage(t, { signs, answer, rose, heard, savesData, arrival }) {
   const byId = { greeting: new FakeElement(), rose, 'rose-heard': heard };
   const all = { '.sign': signs, '[data-answer]': [answer] };
   const page = Object.assign(new EventTarget(), {
@@ -20,6 +20,7 @@ function fakePage(t, { signs, answer, rose, heard, savesData }) {
   const requests = [];
   t.mock.method(globalThis, 'fetch', async ({ pathname }) => {
     requests.push(pathname.split('/').pop());
+    await arrival;
     return new Response('clip');
   });
   const device = { value: { connection: { saveData: savesData } }, configurable: true };
@@ -37,12 +38,12 @@ function touch(element, at = 0) {
 }
 
 /** The room, with ROSE in it. */
-function openRoom(t, { isCalm = false, savesData = false } = {}) {
+function openRoom(t, { isCalm = false, savesData = false, arrival } = {}) {
   t.mock.timers.enable({ apis: ['setTimeout'] });
   const parts = fakeRose();
   const signs = ['', '#message', '#lab'].map((hash) => new FakeElement({ hash }));
   const answer = new FakeElement();
-  const { page, requests } = fakePage(t, { ...parts, signs, answer, savesData });
+  const { page, requests } = fakePage(t, { ...parts, signs, answer, savesData, arrival });
   const stage = new FakeElement();
   const room = new Room({ texts: { greeting: 'greeting' }, stage, calm: { matches: isCalm } });
   room.show({ isGuest: false });
@@ -163,23 +164,53 @@ test('Escape closes her and leaves the focus in her icon, and so does a touch ou
 });
 
 test('she leads to the message and to the window by the same walk as the signs, and stays in the room', async (t) => {
-  const { lab, rose, room, stage, open } = openRoom(t);
-  await open();
-  assert.equal(touch(lab), false);
-  assert.equal(stage.dataset.walk, 'lab');
-  t.mock.timers.tick(WALK_MS);
-  assert.equal(globalThis.location.hash, '#lab');
-  room.hide();
-  assert.equal(rose.open, false);
+  const { lab, message, rose, room, stage, open } = openRoom(t);
+  for (const link of [message, lab]) {
+    room.show({ isGuest: false });
+    await open();
+    assert.equal(touch(link), false);
+    assert.equal(`#${stage.dataset.walk}`, link.hash);
+    t.mock.timers.tick(WALK_MS);
+    assert.equal(globalThis.location.hash, link.hash);
+    room.hide();
+    assert.equal(rose.open, false);
+  }
 });
 
-test('her letters come with the room, and her gestures only when she is opened, the first one first', async (t) => {
-  const { page, requests, open } = openRoom(t);
+test('her letters come with the room, and her gestures only when she is opened, one at a time', async (t) => {
+  const network = Promise.withResolvers();
+  const { page, requests, open } = openRoom(t, { arrival: network.promise });
   assert.equal(page.fonts.load.mock.callCount(), 1);
   assert.deepEqual(requests, []);
   await open();
   await settle();
+  assert.deepEqual(requests, ['listens.mp4']);
+  network.resolve();
+  await settle();
   assert.deepEqual(requests, ['listens.mp4', 'celebrates.mp4', 'speaks.mp4']);
+});
+
+test('her gesture stops when the page is not seen', async (t) => {
+  const { films, page, open } = openRoom(t);
+  const moves = () => films.some(({ classes }) => classes.has('is-playing'));
+  await open();
+  await settle();
+  assert.equal(moves(), true);
+  page.hidden = true;
+  page.dispatchEvent(new Event('visibilitychange'));
+  assert.equal(moves(), false);
+});
+
+test('where not everything fits, her answer is brought into sight, and her greeting starts at the top', async (t) => {
+  const { rose, talk, who, open } = openRoom(t);
+  await open();
+  assert.equal(talk.scrollTop, 0);
+  touch(who);
+  assert.ok(talk.scrollTop > 0);
+  rose.open = false;
+  await settle();
+  await open();
+  assert.equal(talk.scrollTop, 0);
 });
 
 test('with less motion, or to spend less data, she answers and stays still', async (t) => {

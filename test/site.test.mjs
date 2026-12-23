@@ -240,7 +240,7 @@ test('the page leads to the lab only when it is open, and otherwise says that it
   ]) {
     const closed = closedSite.get(path).toString();
     const open = openSite.get(path).toString();
-    assert.equal(closed.includes(`href="${address}"`), false, path);
+    assert.equal(closed.replaceAll(config.rose.address, '').includes(address), false, path);
     assert.ok(closed.includes(`>${texts.lab.board}</text>`) && closed.includes(texts.lab.closed), path);
     assert.ok(open.includes(`<a class="action cut" href="${address}">${texts.lab.cross}</a>`), path);
     assert.equal(open.includes(`>${texts.lab.board}</text>`), false, path);
@@ -263,7 +263,7 @@ test('ROSE is in both pages, and all she leads to is a link, so she works withou
       ['#lab', rose.asksLab],
       [config.rose.address, rose.asksSite],
     ]);
-    assert.equal(links[0][1], rose.asksCv);
+    assert.equal(links[0][1].trim(), rose.asksCv);
   }
 });
 

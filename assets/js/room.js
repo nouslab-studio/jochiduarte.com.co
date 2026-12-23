@@ -1,5 +1,5 @@
-import { moveWithArrows } from './arrow-keys.js?v=f9d1c43a';
-import { Rose } from './rose.js?v=f9d1c43a';
+import { moveWithArrows } from './arrow-keys.js?v=32d66513';
+import { Rose } from './rose.js?v=32d66513';
 
 const GREETING_MS = 2800;
 const WALK_MS = 650;

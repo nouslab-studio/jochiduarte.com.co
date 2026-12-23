@@ -1,4 +1,4 @@
-import { Place } from './place.js?v=f9d1c43a';
+import { Place } from './place.js?v=32d66513';
 
 const LONGEST_SEND_MS = 15000;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

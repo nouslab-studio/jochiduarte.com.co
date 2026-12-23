@@ -1,5 +1,5 @@
-import { moveWithArrows } from './arrow-keys.js?v=f9d1c43a';
-import { Face } from './face.js?v=f9d1c43a';
+import { moveWithArrows } from './arrow-keys.js?v=32d66513';
+import { Face } from './face.js?v=32d66513';
 
 const GREETS = 'greets';
 const HANDS_OVER = 'hands-over';
