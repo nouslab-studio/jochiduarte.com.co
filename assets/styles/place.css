@@ -1,0 +1,182 @@
+/* The places that fill the screen, such as the message and the wrong door. The address opens them. */
+.place {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  display: none;
+  overflow: auto;
+  scroll-padding-top: 96px;
+  padding: 88px var(--side) 40px;
+  background: var(--paper, var(--night));
+  animation: arrive 0.35s ease-out;
+}
+
+.place:target {
+  display: block;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+  }
+}
+
+/* What is behind cannot be reached, and stays in sight, without a jump, until the place has arrived. */
+.stage:has(.place:target) :is(.scene, .signs) {
+  visibility: hidden;
+}
+
+.stage:has(.place:target) .scene {
+  transition:
+    transform 0.7s ease-in,
+    transform-origin 0s 0.35s,
+    visibility 0s 0.35s;
+}
+
+.to-room {
+  display: none;
+}
+
+.stage:has(.place:target) .to-room {
+  display: grid;
+}
+
+/* What scrolls passes under the header, where it cannot be touched. */
+.stage:has(.place:target:not(.drawn)) .header {
+  pointer-events: auto;
+}
+
+.stage:has(.place:target:not(.drawn)) .header::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--paper, var(--night));
+}
+
+.place h2 {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.place h2:focus {
+  outline: 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.column {
+  max-width: 860px;
+  margin: auto;
+}
+
+/* Me, saying something */
+.talk {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-bottom: 30px;
+}
+
+.talk img {
+  flex: none;
+  width: 92px;
+  height: 92px;
+  clip-path: polygon(
+    12px 0,
+    calc(100% - 12px) 0,
+    100% 12px,
+    100% calc(100% - 12px),
+    calc(100% - 12px) 100%,
+    12px 100%,
+    0 calc(100% - 12px),
+    0 12px
+  );
+}
+
+.talk :is(p, h2) {
+  padding: 15px 22px;
+  font-size: clamp(18px, 2.4cqw, 24px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.talk .tail {
+  top: calc(50% - 10px);
+  left: -15px;
+  width: 30px;
+  height: 20px;
+  clip-path: polygon(0 60%, 100% 0, 100% 100%);
+}
+
+/* The privacy policy, clean and light */
+.stage:has(.sheet:target) {
+  --paper: #fff;
+  --glow: #6426d9;
+}
+
+.sheet,
+.stage:has(.sheet:target) .header {
+  color: var(--ink-on-white);
+  color-scheme: light;
+}
+
+.sheet .column {
+  max-width: 760px;
+}
+
+.sheet h2 {
+  margin-bottom: 18px;
+  font-size: clamp(34px, 6cqw, 52px);
+}
+
+.sheet h3 {
+  margin: 30px 0 8px;
+  font-size: 21px;
+  line-height: 1.2;
+}
+
+.sheet p + p,
+.sheet ul + p {
+  margin-top: 12px;
+}
+
+.sheet ul {
+  margin: 0;
+  padding-left: 22px;
+}
+
+.sheet li + li {
+  margin-top: 8px;
+}
+
+.sheet .action {
+  display: inline-block;
+  margin-top: 34px;
+}
+
+@container (max-width: 430px) {
+  .talk {
+    gap: 18px;
+  }
+
+  .talk img {
+    width: 68px;
+    height: 68px;
+  }
+}
+
+@container (max-height: 700px) {
+  .place {
+    padding-top: 72px;
+    padding-bottom: 20px;
+  }
+}

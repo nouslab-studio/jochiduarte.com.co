@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFile, readdir } from 'node:fs/promises';
 import test from 'node:test';
 import { buildSite, fillTemplate, findOutdated, nameVersion, readConfig } from '../scripts/build.mjs';
 
@@ -45,7 +46,7 @@ test('the version changes with any script or style, and with nothing else', () =
   }
 });
 
-test('next/ is what src/ produces', async () => {
+test('what is built is what src/ produces', async () => {
   assert.deepEqual(await findOutdated(await buildSite(await readConfig())), []);
 });
 
@@ -55,4 +56,17 @@ test('a missing, changed or left over file is outdated', async () => {
   site.set('new.txt', Buffer.from(''));
   site.delete('assets/js/main.js');
   assert.deepEqual(await findOutdated(site), ['assets/js/main.js', 'index.html', 'new.txt']);
+});
+
+test('the root has the site and what builds it, and nothing else', async () => {
+  const site = await buildSite(await readConfig());
+  const built = new Set([...site.keys()].map((path) => path.split('/')[0]));
+  const names = await readdir(new URL('..', import.meta.url));
+  const others = names.filter((name) => !name.startsWith('.') && !built.has(name));
+  const work = ['CNAME', 'README.md', 'eslint.config.mjs', 'package.json', 'scripts', 'src', 'test'];
+  assert.deepEqual(others.sort(), work);
+});
+
+test('the domain is still the same', async () => {
+  assert.equal((await readFile(new URL('../CNAME', import.meta.url), 'utf8')).trim(), 'jochiduarte.com.co');
 });

@@ -7,10 +7,11 @@ import { buildSite, readConfig } from '../scripts/build.mjs';
 const read = (path) => readFile(new URL(`../src/${path}`, import.meta.url), 'utf8');
 const config = await readConfig();
 const site = await buildSite(config);
-const template = await read('index.html');
+const templates = await Promise.all(['index.html', '404.html', 'moved.html'].map(read));
 const english = JSON.parse(await read('i18n/en.json'));
 const spanish = JSON.parse(await read('i18n/es.json'));
 const PAGES = ['index.html', 'es/index.html'];
+const ADDRESS = 'https://jochiduarte.com.co/';
 const scripts = await Promise.all(
   (await readdir(new URL('../src/js/', import.meta.url))).map((name) => read(`js/${name}`)),
 );
@@ -25,28 +26,61 @@ const findText = (texts, key) => key.split('.').reduce((branch, name) => branch[
 
 const readPage = (path) => site.get(path).toString();
 
-/** The file an address leads to, as a path inside next/. A folder is served by its index.html. */
+/** The file an address leads to, as a path from the root. A folder is served by its index.html. */
 function resolveAddress(path, address) {
   if (address.includes(':')) return address;
-  const file = posix.join(posix.dirname(path), address.replace(/\?v=\w+$/, ''));
-  return address.endsWith('/') ? posix.join(file, 'index.html') : file;
+  const bare = address.replace(/#[\w-]*$/, '').replace(/\?v=\w+$/, '');
+  const from = bare.startsWith('/') ? '.' : posix.dirname(path);
+  const file = posix.join(from, bare);
+  if (!bare.endsWith('/')) return file;
+  return posix.join(file, 'index.html');
+}
+
+/** The width and the height that a JPEG says in its frame header, after the segments that come before it. */
+function readJpegSize(image) {
+  const FRAME_MARKERS = [0xc0, 0xc2];
+  let at = 2;
+  while (!FRAME_MARKERS.includes(image[at + 1])) at += 2 + image.readUInt16BE(at + 2);
+  return [image.readUInt16BE(at + 7), image.readUInt16BE(at + 5)];
 }
 
 /**
- * The files a page, a style or a script asks for. The alternates only tell search engines about the languages, and a
- * link to the same page, to an email or to the lab asks for nothing.
+ * The files a page, a style or a script asks for. The alternates and the canonical only tell search engines which page is
+ * which, and a link to the same page, to an email or to the lab asks for nothing.
  */
 function listRequests(path, content) {
-  const pattern = /(?:src|href)="([^"]+)"|url\('([^']+)'\)|from '([^']+)'/g;
-  const withoutAlternates = content.replace(/<link rel="alternate"[^>]*>/g, '');
-  return [...withoutAlternates.matchAll(pattern)]
-    .map((match) => match[1] ?? match[2] ?? match[3])
+  const pattern = /(?:src|href)="([^"]+)"|url\('([^']+)'\)|from '([^']+)'|url=([^"]+)"/g;
+  const withoutNames = content.replace(/<link rel="(alternate|canonical)"[^>]*>/g, '');
+  return [...withoutNames.matchAll(pattern)]
+    .map((match) => match.slice(1).find(Boolean))
     .filter((address) => !/^(#|mailto:)/.test(address) && address !== config.lab.address)
     .map((address) => resolveAddress(path, address));
 }
 
-test('search engines are asked to stay out', () => {
-  for (const path of PAGES) assert.match(readPage(path), /<meta name="robots" content="noindex" \/>/, path);
+test('search engines may come in, and each page says its own address', () => {
+  assert.equal(site.get('robots.txt').toString().includes('Disallow: /\n'), false);
+  for (const path of PAGES) {
+    assert.equal(readPage(path).includes('noindex'), false, path);
+    assert.ok(readPage(path).includes(`<link rel="canonical" href="${ADDRESS}${path.replace('index.html', '')}" />`));
+  }
+});
+
+test('the sitemap has the two pages, with the same alternates as they do', () => {
+  const sitemap = site.get('sitemap.xml').toString();
+  const addresses = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, address]) => address);
+  assert.deepEqual(addresses, [ADDRESS, `${ADDRESS}es/`]);
+  const listAlternates = (content) => content.match(/rel="alternate" hreflang="[^"]+" href="[^"]+"/g);
+  const alternates = PAGES.flatMap((path) => listAlternates(readPage(path)));
+  assert.equal(alternates.length, 6);
+  assert.deepEqual(listAlternates(sitemap), alternates);
+  assert.ok(site.get('robots.txt').toString().includes(`Sitemap: ${ADDRESS}sitemap.xml`));
+});
+
+test('the icon that browsers look for at the root is the one of the pages', () => {
+  const HEADER_BYTES = 22;
+  const icon = site.get('favicon.ico');
+  assert.deepEqual([...icon.subarray(0, 4)], [0, 0, 1, 0]);
+  assert.ok(icon.subarray(HEADER_BYTES).equals(site.get('assets/img/icon.png')));
 });
 
 test('each page loads the language script before its styles', () => {
@@ -64,9 +98,9 @@ test('each page says its language, and both name the same addresses for each one
   assert.match(englishPage, /<html lang="en">/);
   assert.match(spanishPage, /<html lang="es">/);
   assert.deepEqual(listAlternates(englishPage), [
-    ['en', 'https://jochiduarte.com.co/next/'],
-    ['es', 'https://jochiduarte.com.co/next/es/'],
-    ['x-default', 'https://jochiduarte.com.co/next/'],
+    ['en', ADDRESS],
+    ['es', `${ADDRESS}es/`],
+    ['x-default', ADDRESS],
   ]);
   assert.deepEqual(listAlternates(spanishPage), listAlternates(englishPage));
 });
@@ -127,6 +161,32 @@ test('each page has its own icons, for the tab and for the phone', () => {
   }
 });
 
+test('each page has what chats and networks show when it is shared, in its language', () => {
+  for (const [path, texts] of [
+    ['index.html', english],
+    ['es/index.html', spanish],
+  ]) {
+    const page = readPage(path);
+    const tags = [...page.matchAll(/<meta property="og:([\w:]+)" content="([^"]*)" \/>/g)].map(([, ...pair]) => pair);
+    const image = `assets/img/share-${texts.language}.jpg`;
+    assert.deepEqual(Object.fromEntries(tags), {
+      type: 'website',
+      url: ADDRESS + path.replace('index.html', ''),
+      title: texts.name,
+      description: texts.share.description,
+      locale: texts.share.locale,
+      image: ADDRESS + image,
+      'image:width': '1200',
+      'image:height': '630',
+      'image:alt': texts.share.picture,
+    });
+    assert.ok(page.includes(`<meta name="description" content="${texts.share.description}" />`), path);
+    // Some chats leave out a picture that weighs more.
+    assert.ok(site.get(image).length < 300_000, image);
+    assert.deepEqual(readJpegSize(site.get(image)), [1200, 630], image);
+  }
+});
+
 test('the CV is a link to a PDF in all its places, so it needs no scripts', () => {
   for (const path of PAGES) {
     const page = readPage(path);
@@ -163,7 +223,7 @@ test('the message can be sent without scripts, and the visitor comes back to the
     // It is there with scripts too, in case they did not start: no one ends up in a page of the service.
     const withScripts = page.replace(/<noscript>.*?<\/noscript>/gs, '');
     const [, back] = withScripts.match(/<input id="message-return" type="hidden" name="redirect" value="([^"]+)" \/>/);
-    assert.equal(back, `https://jochiduarte.com.co/next/${path.replace('index.html', '')}#sent`);
+    assert.equal(back, `${ADDRESS}${path.replace('index.html', '')}#sent`);
     assert.match(withScripts, /<section id="sent" class="place">/);
   }
 });
@@ -186,6 +246,19 @@ test('the page leads to the lab only when it is open, and otherwise says that it
   }
 });
 
+test('the wrong door is in both pages, with its words and its way to the room', () => {
+  for (const [path, { wrongDoor, room }] of [
+    ['index.html', english],
+    ['es/index.html', spanish],
+  ]) {
+    const [door] = readPage(path).match(/<section id="wrong-door" class="place drawn">.*?<\/section>/s);
+    assert.ok(door.includes(`>${wrongDoor.title}</h2>`), path);
+    assert.ok(door.includes(`alt="${wrongDoor.view}"`), path);
+    assert.ok(door.includes(`</i>${wrongDoor.says}</p>`), path);
+    assert.ok(door.includes(`<a class="action cut" href="#room">${room.link}</a>`), path);
+  }
+});
+
 test('the phone is in the privacy policy and nowhere else', () => {
   for (const path of PAGES) {
     const page = readPage(path);
@@ -196,10 +269,14 @@ test('the phone is in the privacy policy and nowhere else', () => {
 });
 
 test('no text is written in the page itself', () => {
-  const visible = template.replace(/<[^>]*>/g, '').replace(/\{\{[\w.]+\}\}/g, '');
-  assert.equal(visible.trim(), '');
-  for (const [, value] of template.matchAll(/(?:alt|aria-label|title|placeholder)="([^"]*)"/g)) {
-    assert.match(value, /^(\{\{[\w.]+\}\})?$/);
+  for (const template of templates) {
+    // What is written in a script or a style of the page is not shown. The texts for the scripts are still checked.
+    const markup = template.replace(/<(script|style)>.*?<\/\1>/gs, '');
+    const visible = markup.replace(/<[^>]*>/g, '').replace(/\{\{[\w.]+\}\}/g, '');
+    assert.equal(visible.trim(), '');
+    for (const [, value] of template.matchAll(/(?:alt|aria-label|title|placeholder)="([^"]*)"/g)) {
+      assert.match(value, /^(\{\{[\w.]+\}\})?$/);
+    }
   }
 });
 
@@ -209,7 +286,8 @@ test('every text is used', () => {
   const answers = ['entrance.denied', 'entrance.unknown'];
   for (const key of listKeys(spanish)) {
     const name = key.split('.').at(-1);
-    const isUsed = template.includes(`{{${key}}}`) || answers.includes(key) || code.includes(`exts.${name}`);
+    const isWritten = templates.some((template) => template.includes(`{{${key}}}`));
+    const isUsed = isWritten || answers.includes(key) || code.includes(`exts.${name}`);
     assert.ok(isUsed || code.includes(`texts.${key}`), `${key} is not used`);
   }
 });

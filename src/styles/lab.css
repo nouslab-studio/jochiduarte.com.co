@@ -1,18 +1,22 @@
-/* The window: the city at night, with the lab in the middle */
-.lab {
+/* The places that are a drawing: the window, with the lab in the middle of the city, and the wrong door. */
+.drawn {
   overflow: hidden;
   padding: 0;
 }
 
-/* Low, wide windows cut the drawing at the bottom, never the name on the roof. */
 .drawing {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
-  height: max(100%, 47cqw);
+  height: 100%;
   object-fit: cover;
   object-position: bottom;
+}
+
+/* Low, wide windows cut the drawing at the bottom, never the name on the roof. */
+#lab .drawing {
+  height: max(100%, 47cqw);
 }
 
 .lab-name,

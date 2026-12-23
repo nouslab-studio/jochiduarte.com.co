@@ -1,19 +1,22 @@
-// Builds one page per language from src/ into next/. With --check it only says whether next/ is up to date.
+// Builds the site from src/ into the root of the repository, which is what GitHub Pages serves.
+// With --check it only says whether what is built is up to date.
 import { createHash } from 'node:crypto';
-import { realpathSync } from 'node:fs';
+import { existsSync, realpathSync } from 'node:fs';
 import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const SOURCE = join(ROOT, 'src');
-const OUTPUT = join(ROOT, 'next');
 const ASSET_FOLDERS = ['cv', 'fonts', 'img', 'js', 'styles'];
-const SITE_ADDRESS = 'https://jochiduarte.com.co/next/';
+const SITE_ADDRESS = 'https://jochiduarte.com.co/';
 const LANGUAGES = [
   { code: 'en', folder: '' },
   { code: 'es', folder: 'es/' },
 ];
+const CV = 'assets/cv/jose-luis-duarte-cv.pdf';
+// The site was made under next/, and whoever got the CV's address then still has it.
+const EARLIER_CV = `next/${CV}`;
 
 const HTML_ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
 const escapeHtml = (text) => text.replace(/[&<>"]/g, (character) => HTML_ESCAPES[character]);
@@ -77,6 +80,14 @@ async function readAssets() {
   return assets;
 }
 
+/** The files that browsers and search engines look for at the root, such as robots.txt. They go as they are. */
+async function readRootFiles() {
+  const folder = join(SOURCE, 'root');
+  const files = new Map();
+  for (const name of await readdir(folder)) files.set(name, await readFile(join(folder, name)));
+  return files;
+}
+
 /** A name for the scripts and the styles as they are now: it changes when any of them does. */
 export function nameVersion(assets) {
   const hash = createHash('sha256');
@@ -93,44 +104,89 @@ export function nameVersion(assets) {
  */
 const addVersion = (content, version) => content.replace(/(\/[\w-]+\.(?:js|css))(?=["'])/g, `$1?v=${version}`);
 
-/** Every file of the built site, by its path inside next/. */
+const readSource = (path) => readFile(join(SOURCE, path), 'utf8');
+
+const readJson = async (path) => JSON.parse(await readSource(path));
+
+/** A page for each old address, because the server cannot redirect. Its way there is relative, to work on any host. */
+async function buildMovedPages(texts) {
+  const template = await readSource('moved.html');
+  const moved = await readJson('moved.json');
+  const pages = new Map();
+  for (const { code, folder: languageFolder } of LANGUAGES) {
+    for (const [place, folders] of Object.entries(moved[code])) {
+      for (const folder of folders) {
+        const home = '../'.repeat(folder.split('/').length) + languageFolder;
+        const page = { address: SITE_ADDRESS + languageFolder, home, place };
+        pages.set(join(folder, 'index.html'), Buffer.from(fillTemplate(template, texts[code], page)));
+      }
+    }
+  }
+  return pages;
+}
+
+/** The page of each language, the ones of the old addresses and the one for an address that is not there. */
+async function buildPages(config, version) {
+  const template = await readSource('index.html');
+  const texts = {};
+  const pages = new Map();
+  for (const language of LANGUAGES) {
+    texts[language.code] = await readJson(`i18n/${language.code}.json`);
+    const page = fillTemplate(template, texts[language.code], describePage(language, config));
+    pages.set(join(language.folder, 'index.html'), Buffer.from(addVersion(page, version)));
+  }
+  // One page for both languages: GitHub Pages has only one, and its script finds the way in the right one.
+  pages.set('404.html', Buffer.from(fillTemplate(await readSource('404.html'), texts.en)));
+  return new Map([...pages, ...(await buildMovedPages(texts))]);
+}
+
+/** Every file of the built site, by its path from the root. */
 export async function buildSite(config) {
-  const site = await readAssets();
+  const site = new Map([...(await readAssets()), ...(await readRootFiles())]);
   const version = nameVersion(site);
   for (const [path, content] of site) {
     if (path.endsWith('.js')) site.set(path, Buffer.from(addVersion(content.toString(), version)));
   }
-  const template = await readFile(join(SOURCE, 'index.html'), 'utf8');
-  for (const language of LANGUAGES) {
-    const texts = JSON.parse(await readFile(join(SOURCE, 'i18n', `${language.code}.json`), 'utf8'));
-    const page = fillTemplate(template, texts, describePage(language, config));
-    site.set(join(language.folder, 'index.html'), Buffer.from(addVersion(page, version)));
-  }
-  return site;
+  site.set(EARLIER_CV, site.get(CV));
+  return new Map([...site, ...(await buildPages(config, version))]);
 }
 
-/** The files of next/, or none if it has not been built yet. */
-async function listBuiltFiles() {
-  try {
-    return await listFiles(OUTPUT);
-  } catch (error) {
-    if (error.code === 'ENOENT') return [];
-    throw error;
+/** The content of the files that are there, by their paths. */
+async function readBuiltFiles(paths) {
+  const files = new Map();
+  for (const path of paths) {
+    try {
+      files.set(path, await readFile(join(ROOT, path)));
+    } catch (error) {
+      if (error.code !== 'ENOENT') throw error;
+    }
   }
+  return files;
 }
 
-/** The paths where next/ differs from what src/ produces: missing, changed or left over. */
+/** What is in the folders of the site: they belong to the build, so a file that it does not produce is left over. */
+async function listOwnFolders(site) {
+  const inFolders = [...site.keys()].filter((path) => path.includes('/'));
+  const folders = new Set(inFolders.map((path) => path.split('/')[0]));
+  const paths = [];
+  for (const folder of folders) {
+    if (!existsSync(join(ROOT, folder))) continue;
+    for (const file of await listFiles(join(ROOT, folder))) paths.push(relative(ROOT, file));
+  }
+  return paths;
+}
+
+/** The paths where what is built differs from what src/ produces: missing, changed or left over. */
 export async function findOutdated(site) {
-  const built = new Map();
-  for (const file of await listBuiltFiles()) built.set(relative(OUTPUT, file), await readFile(file));
-  const paths = new Set([...site.keys(), ...built.keys()]);
+  const paths = new Set([...site.keys(), ...(await listOwnFolders(site))]);
+  const built = await readBuiltFiles(paths);
   const isCurrent = (path) => site.has(path) && built.has(path) && site.get(path).equals(built.get(path));
   return [...paths].filter((path) => !isCurrent(path)).sort();
 }
 
 async function writeSite(site) {
   for (const path of await findOutdated(site)) {
-    const file = join(OUTPUT, path);
+    const file = join(ROOT, path);
     if (!site.has(path)) {
       await rm(file);
       continue;
@@ -144,15 +200,15 @@ async function main() {
   const site = await buildSite(await readConfig());
   if (!process.argv.includes('--check')) {
     await writeSite(site);
-    console.log(`next/ has ${site.size} files`);
+    console.log(`The site has ${site.size} files`);
     return;
   }
   const outdated = await findOutdated(site);
   if (outdated.length === 0) {
-    console.log('next/ is up to date');
+    console.log('The site is up to date');
     return;
   }
-  console.error(`next/ is not up to date. Run node scripts/build.mjs\n${outdated.join('\n')}`);
+  console.error(`The site is not up to date. Run node scripts/build.mjs\n${outdated.join('\n')}`);
   process.exitCode = 1;
 }
 

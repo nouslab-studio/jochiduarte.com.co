@@ -1,4 +1,4 @@
 User-agent: *
-Allow: /
+Disallow: /src/
 
 Sitemap: https://jochiduarte.com.co/sitemap.xml

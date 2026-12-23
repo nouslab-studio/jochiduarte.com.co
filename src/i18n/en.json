@@ -1,6 +1,11 @@
 {
   "language": "en",
   "name": "Jochi Duarte",
+  "share": {
+    "description": "Come into my room: download my CV or say hi.",
+    "locale": "en_US",
+    "picture": "I’m in my room, in front of my screens, winking at you: “You made it. Come on in.”"
+  },
   "otherLanguage": {
     "link": "ES / EN",
     "linkInFull": "ES / EN, switch to Spanish"
@@ -54,6 +59,11 @@
     "openView": "The city at night. A building with its lights on has the name NousLab.",
     "open": "It’s open. Come across.",
     "cross": "Go to NousLab"
+  },
+  "wrongDoor": {
+    "title": "The wrong door",
+    "view": "A closed door, with violet light underneath.",
+    "says": "Wrong door. Come on, I’ll take you."
   },
   "privacy": {
     "title": "Privacy policy",

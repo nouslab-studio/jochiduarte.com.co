@@ -1,4 +1,4 @@
-/* The places that fill the screen: the message, the window and the privacy policy. The address opens them. */
+/* The places that fill the screen, such as the message and the wrong door. The address opens them. */
 .place {
   position: absolute;
   z-index: 4;
@@ -42,11 +42,11 @@
 }
 
 /* What scrolls passes under the header, where it cannot be touched. */
-.stage:has(.place:target:not(.lab)) .header {
+.stage:has(.place:target:not(.drawn)) .header {
   pointer-events: auto;
 }
 
-.stage:has(.place:target:not(.lab)) .header::before {
+.stage:has(.place:target:not(.drawn)) .header::before {
   content: '';
   position: absolute;
   z-index: -1;

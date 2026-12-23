@@ -1,6 +1,11 @@
 {
   "language": "es",
   "name": "Jochi Duarte",
+  "share": {
+    "description": "Entra a mi cuarto: ahí descargas mi CV y me escribes.",
+    "locale": "es_CO",
+    "picture": "Estoy en mi cuarto, frente a mis pantallas, y te guiño un ojo: «Llegaste. Pasa.»"
+  },
   "otherLanguage": {
     "link": "ES / EN",
     "linkInFull": "ES / EN, cambiar a inglés"
@@ -54,6 +59,11 @@
     "openView": "La ciudad de noche. Un edificio con las luces prendidas lleva el nombre NousLab.",
     "open": "Ya abrió. Cruza.",
     "cross": "Ir a NousLab"
+  },
+  "wrongDoor": {
+    "title": "La puerta equivocada",
+    "view": "Una puerta cerrada, con luz violeta por debajo.",
+    "says": "Aquí no es. Ven, te llevo."
   },
   "privacy": {
     "title": "Política de privacidad",

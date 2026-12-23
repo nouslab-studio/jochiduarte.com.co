@@ -1,61 +1,28 @@
 <!doctype html>
 <html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>sudo &gt;_ · Jochi Duarte</title>
-<meta name="description" content="Jochi Duarte, desarrollador de apps y webs en Bogotá. Toca el portátil para entrar a sudo, el personaje 3D que estoy construyendo en público.">
-<link rel="canonical" href="https://jochiduarte.com.co/sudo/">
-<meta name="theme-color" content="#050409">
-<link rel="icon" href="/favicon.ico" sizes="32x32">
-<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="manifest" href="/site.webmanifest">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Jochi Duarte">
-<meta property="og:title" content="sudo &gt;_ · Jochi Duarte">
-<meta property="og:description" content="Jochi Duarte, desarrollador de apps y webs en Bogotá. Toca el portátil para entrar a sudo, el personaje 3D que estoy construyendo en público.">
-<meta property="og:url" content="https://jochiduarte.com.co/sudo/">
-<meta property="og:locale" content="es_CO">
-<meta property="og:image" content="https://jochiduarte.com.co/img/sudo-cuarto.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="1600">
-<meta property="og:image:alt" content="Sudo, personaje 3D, sentado en su escritorio de noche; en un portátil brilla una criatura">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600&amp;display=swap">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://jochiduarte.com.co/sudo/#webpage","url":"https://jochiduarte.com.co/sudo/","name":"sudo >_ · Jochi Duarte","inLanguage":"es","description":"Jochi Duarte, desarrollador de apps y webs en Bogotá. Toca el portátil para entrar a sudo, el personaje 3D que estoy construyendo en público.","isPartOf":{"@id":"https://jochiduarte.com.co/#website"},"author":{"@id":"https://jochiduarte.com.co/#person"}}]}</script>
-<style>
-:root{--bg:#050409;--ink:#f3effa;--violet:#a78bfa;--teal:#2ec4c6}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:var(--bg);color:var(--ink);overflow:hidden}
-body{display:grid;place-items:center;font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
-.bg{position:fixed;inset:-40px;background:url(/img/sudo-cuarto.jpg) center/cover;filter:blur(40px) brightness(.35);z-index:0}
-.frame{position:relative;z-index:1;height:100svh;aspect-ratio:3/4;max-width:100vw}
-.frame img{width:100%;height:100%;object-fit:cover;display:block}
-.frame::after{content:"";position:absolute;inset:0;background:radial-gradient(80% 60% at 50% 55%,transparent 40%,rgba(5,4,9,.85)),linear-gradient(transparent 70%,rgba(5,4,9,.9));pointer-events:none}
-.mark{position:absolute;z-index:2;left:0;right:0;bottom:7%;text-align:center;font-size:clamp(28px,5vh,48px);letter-spacing:-.02em;pointer-events:none}
-.mark span{color:var(--violet);animation:blink 1.1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-/* The glowing laptop is the only door. */
-.door{position:absolute;z-index:3;left:39%;top:58.5%;width:15%;height:11%;border-radius:10px;display:block}
-.door::before{content:"";position:absolute;inset:-6px;border-radius:14px;border:2px solid var(--violet);opacity:0;animation:ping 2.6s ease-out 1.5s infinite}
-.door:hover::before,.door:focus-visible::before{opacity:1;animation:none;box-shadow:0 0 24px var(--violet)}
-.door:focus-visible{outline:2px solid var(--teal);outline-offset:8px}
-@keyframes ping{0%{opacity:.9;transform:scale(.9)}100%{opacity:0;transform:scale(1.35)}}
-@media (prefers-reduced-motion:reduce){.mark span,.door::before{animation:none}.door::before{opacity:.7}}
-.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-</style>
-</head>
-<body>
-<div class="bg" aria-hidden="true"></div>
-<main class="frame">
-  <h1 class="oculto">Jochi Duarte · sudo</h1>
-  <img src="/img/sudo-cuarto.jpg" alt="Sudo, personaje 3D, sentado en su escritorio de noche; en un portátil brilla una criatura" width="1200" height="1600">
-  <a class="door" href="https://sudo.jochiduarte.com.co/" aria-label="Entrar a sudo"></a>
-  <p class="mark" aria-hidden="true">sudo <span>&gt;_</span></p>
-</main>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <title>Jochi Duarte</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="canonical" href="https://jochiduarte.com.co/es/" />
+    <!-- Moving by script keeps a place that came in the address, and tells the site which page the visitor left. -->
+    <script>
+      location.replace('../es/' + ('' || location.hash));
+    </script>
+    <noscript><meta http-equiv="refresh" content="0; url=../es/" /></noscript>
+    <style>
+      html {
+        background: #07050d;
+        color: #fff;
+        color-scheme: dark;
+      }
+
+      a {
+        color: inherit;
+      }
+    </style>
+  </head>
+  <body>
+    <p><a href="../es/">Aquí no es. Ven, te llevo.</a></p>
+  </body>
 </html>

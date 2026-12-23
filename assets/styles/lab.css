@@ -1,0 +1,71 @@
+/* The places that are a drawing: the window, with the lab in the middle of the city, and the wrong door. */
+.drawn {
+  overflow: hidden;
+  padding: 0;
+}
+
+.drawing {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: bottom;
+}
+
+/* Low, wide windows cut the drawing at the bottom, never the name on the roof. */
+#lab .drawing {
+  height: max(100%, 47cqw);
+}
+
+.lab-name,
+.lab-board {
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.lab-name {
+  fill: #a794cf;
+  font-size: 74px;
+}
+
+.lab-name-lit {
+  fill: #fff;
+  stroke: var(--violet);
+  stroke-width: 10px;
+  paint-order: stroke;
+}
+
+.lab-board {
+  fill: var(--ink-on-white);
+  font-size: 46px;
+}
+
+.foot {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 26px;
+  padding: 0 var(--side) max(26px, env(safe-area-inset-bottom));
+}
+
+.foot .talk {
+  margin: 0;
+}
+
+@container (max-width: 430px) {
+  .foot {
+    padding-bottom: max(18px, env(safe-area-inset-bottom));
+  }
+}
+
+/* Short, wide screens, such as a phone on its side. */
+@container (min-aspect-ratio: 1/1) and (max-height: 560px) {
+  .foot .talk img {
+    width: 56px;
+    height: 56px;
+  }
+}

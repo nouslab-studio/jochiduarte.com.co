@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="{{language}}">
+  <head>
+    <meta charset="utf-8" />
+    <title>{{name}}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="canonical" href="{{page.address}}" />
+    <!-- Moving by script keeps a place that came in the address, and tells the site which page the visitor left. -->
+    <script>
+      location.replace('{{page.home}}' + ('{{page.place}}' || location.hash));
+    </script>
+    <noscript><meta http-equiv="refresh" content="0; url={{page.home}}{{page.place}}" /></noscript>
+    <style>
+      html {
+        background: #07050d;
+        color: #fff;
+        color-scheme: dark;
+      }
+
+      a {
+        color: inherit;
+      }
+    </style>
+  </head>
+  <body>
+    <p><a href="{{page.home}}{{page.place}}">{{wrongDoor.says}}</a></p>
+  </body>
+</html>
