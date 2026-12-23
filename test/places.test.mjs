@@ -9,7 +9,7 @@ const WHOLE_LINE_MS = 1200;
 const IDLE_MS = 12000;
 const GREETING_MS = 2800;
 const WALK_MS = 650;
-const ENTRANCE_TEXTS = { line: LINE, idle: 'idle', denied: 'denied', unknown: 'unknown' };
+const ENTRANCE_TEXTS = { line: LINE, idle: 'idle', denied: 'denied', unknown: 'unknown', room: 'dark room' };
 const PLACE_IDS = ['command', 'caret', 'enter', 'take-cv', 'hint', 'greeting'];
 const PAGE_IDS = ['texts', 'stage', 'view', 'light', 'other-language'];
 const ROOM_TEXTS = { greeting: 'greeting', room: 'lit room' };
@@ -118,6 +118,14 @@ test('Enter opens the door from the page itself, but not from the CV link, which
   assert.equal(preventDefault.mock.callCount(), 0);
   press('Enter', body);
   assert.equal(entries(), 1);
+});
+
+test('whoever comes back finds the door at hand, and whoever arrives is left alone', (t) => {
+  const { enter, entrance } = openEntrance(t);
+  assert.equal(FakeElement.focused, null);
+  entrance.hide();
+  entrance.show();
+  assert.equal(FakeElement.focused, enter);
 });
 
 test('the arrows go through the line, the door and the CV', (t) => {
@@ -260,4 +268,7 @@ test('whoever takes the CV is answered where they are, and holding Enter takes i
   assert.deepEqual([pressEnter(writing), pressEnter(writing, true)], [true, true]);
   goTo('');
   assert.equal(stage.classes.has('is-lit'), false);
+  assert.equal(view.alt, 'dark room');
+  assert.equal(otherLanguage.hash, '');
+  assert.equal(FakeElement.focused, places.enter);
 });

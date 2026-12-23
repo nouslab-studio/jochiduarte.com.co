@@ -104,6 +104,29 @@ test('every script and style is asked for by the same version, so a new page nev
   assert.equal(versions.has(undefined), false);
 });
 
+test('the name leads home, and needs no scripts', () => {
+  for (const [path, { name }] of [
+    ['index.html', english],
+    ['es/index.html', spanish],
+  ]) {
+    assert.ok(readPage(path).includes(`<h1><a href="#">${name}</a></h1>`), path);
+  }
+});
+
+test('each page has its own icons, for the tab and for the phone', () => {
+  for (const path of PAGES) {
+    for (const [rel, size] of [
+      ['icon', 96],
+      ['apple-touch-icon', 180],
+    ]) {
+      const [, address] = readPage(path).match(new RegExp(`<link rel="${rel}" href="([^"]+)"`));
+      const image = site.get(resolveAddress(path, address));
+      assert.equal(image.subarray(1, 4).toString(), 'PNG', address);
+      assert.deepEqual([image.readUInt32BE(16), image.readUInt32BE(20)], [size, size], address);
+    }
+  }
+});
+
 test('the CV is a link to a PDF in all its places, so it needs no scripts', () => {
   for (const path of PAGES) {
     const page = readPage(path);
