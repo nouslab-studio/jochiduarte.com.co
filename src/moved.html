@@ -5,16 +5,11 @@
     <title>{{name}}</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="canonical" href="{{page.address}}" />
-    <!-- unless page.keepsPlace -->
-    <meta http-equiv="refresh" content="0; url={{page.destination}}" />
-    <!-- end -->
-    <!-- when page.keepsPlace -->
-    <!-- The place in the address is only known in the browser, and a refresh would cancel the move that keeps it. -->
+    <!-- Moving by script keeps a place that came in the address, and tells the site which page the visitor left. -->
     <script>
-      location.replace('{{page.destination}}' + location.hash);
+      location.replace('{{page.home}}' + ('{{page.place}}' || location.hash));
     </script>
-    <noscript><meta http-equiv="refresh" content="0; url={{page.destination}}" /></noscript>
-    <!-- end -->
+    <noscript><meta http-equiv="refresh" content="0; url={{page.home}}{{page.place}}" /></noscript>
     <style>
       html {
         background: #07050d;
@@ -28,6 +23,6 @@
     </style>
   </head>
   <body>
-    <p><a href="{{page.destination}}">{{wrongDoor.says}}</a></p>
+    <p><a href="{{page.home}}{{page.place}}">{{wrongDoor.says}}</a></p>
   </body>
 </html>

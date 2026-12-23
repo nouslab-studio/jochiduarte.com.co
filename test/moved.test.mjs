@@ -111,16 +111,23 @@ test('the old site had 45 addresses, and each one is still there', () => {
   for (const address of addresses) assert.ok(site.has(fileOf(address)), address);
 });
 
-test('each old address leads to its page and place, which are there', () => {
+test('each old address leads to its page and place, which are there, with scripts and without them', () => {
   for (const [address, to] of listMoved()) {
     const page = readPage(fileOf(address));
-    const destination = findRefresh(address, page);
+    const destination = runMove(address, page, { hash: '' });
     assert.equal(destination.pathname + destination.hash, to, address);
+    assert.equal(findRefresh(address, page).href, destination.href, address);
     assertLeadsToAPage(destination, address);
+    // Not every browser says where a refresh comes from, and the old English pages count on it.
+    assert.equal(withoutNoScript(page).includes('http-equiv="refresh"'), false, address);
     assert.ok(page.includes(`<link rel="canonical" href="${DOMAIN}${destination.pathname}" />`), address);
     assert.match(page, new RegExp(`<html lang="${to.startsWith('/es/') ? 'es' : 'en'}">`), address);
-    assert.equal(page.includes('<script'), false, address);
   }
+});
+
+test('an old anchor does not change where an old address leads', () => {
+  const page = readPage('contacto/index.html');
+  assert.equal(runMove('/contacto/', page, { hash: '#form' }).hash, '#message');
 });
 
 test('the addresses of the site while it was being made keep the place', () => {
@@ -132,16 +139,11 @@ test('the addresses of the site while it was being made keep the place', () => {
       assertLeadsToAPage(destination, address);
     }
     assert.equal(findRefresh(address, page).pathname, to);
-    // Outside noscript it could cancel the move of the script, and the place would be lost.
-    assert.equal(withoutNoScript(page).includes('http-equiv="refresh"'), false, address);
   }
 });
 
 test('no address moves that is not known here', () => {
-  const listed = [
-    ...Object.values(moved.places).flatMap((places) => Object.values(places).flat()),
-    ...Object.values(moved.keepingPlace).flat(),
-  ];
+  const listed = Object.values(moved).flatMap((places) => Object.values(places).flat());
   const known = [...listMoved(), ...KEEPING_PLACE].map(([address]) => address);
   assert.deepEqual(listed.map((folder) => `/${folder}/`).sort(), known.sort());
 });

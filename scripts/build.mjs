@@ -108,24 +108,18 @@ const readSource = (path) => readFile(join(SOURCE, path), 'utf8');
 
 const readJson = async (path) => JSON.parse(await readSource(path));
 
-/** The folders of one language that had a page before and now only lead to one of this site. */
-const listOldAddresses = ({ places, keepingPlace }, code) => [
-  ...Object.entries(places[code]).flatMap(([place, folders]) =>
-    folders.map((folder) => ({ folder, place, keepsPlace: false })),
-  ),
-  ...keepingPlace[code].map((folder) => ({ folder, place: '', keepsPlace: true })),
-];
-
 /** A page for each old address, because the server cannot redirect. Its way there is relative, to work on any host. */
 async function buildMovedPages(texts) {
   const template = await readSource('moved.html');
   const moved = await readJson('moved.json');
   const pages = new Map();
   for (const { code, folder: languageFolder } of LANGUAGES) {
-    for (const { folder, place, keepsPlace } of listOldAddresses(moved, code)) {
-      const destination = '../'.repeat(folder.split('/').length) + languageFolder + place;
-      const page = { address: SITE_ADDRESS + languageFolder, destination, keepsPlace };
-      pages.set(join(folder, 'index.html'), Buffer.from(fillTemplate(template, texts[code], page)));
+    for (const [place, folders] of Object.entries(moved[code])) {
+      for (const folder of folders) {
+        const home = '../'.repeat(folder.split('/').length) + languageFolder;
+        const page = { address: SITE_ADDRESS + languageFolder, home, place };
+        pages.set(join(folder, 'index.html'), Buffer.from(fillTemplate(template, texts[code], page)));
+      }
     }
   }
   return pages;

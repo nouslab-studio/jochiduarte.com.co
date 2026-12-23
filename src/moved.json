@@ -1,58 +1,54 @@
 {
-  "places": {
-    "en": {
-      "": [
-        "en",
-        "en/about",
-        "en/app-maintenance",
-        "en/flutter-developer-colombia",
-        "en/nextjs-supabase-developer",
-        "en/thanks",
-        "en/work",
-        "en/work/duaal",
-        "en/work/midatacredito",
-        "en/work/paracelsos-app"
-      ],
-      "#message": ["en/contact"],
-      "#privacy": ["en/privacy"]
-    },
-    "es": {
-      "": [
-        "acerca-de-mi",
-        "desarrollo-apps-flutter-bogota",
-        "desarrollo-web-nextjs-supabase",
-        "soporte-apps-y-webs",
-        "gracias",
-        "portafolio",
-        "sudo",
-        "portfolio-types/apps",
-        "portfolio-types/destacado",
-        "portfolio-types/soporte",
-        "portfolio-types/web",
-        "portfolio-item/bilder",
-        "portfolio-item/bmctv",
-        "portfolio-item/directv",
-        "portfolio-item/duaal",
-        "portfolio-item/finper",
-        "portfolio-item/free-ticket",
-        "portfolio-item/gaira-cafe",
-        "portfolio-item/katari-shoes",
-        "portfolio-item/live-stereo-picnic",
-        "portfolio-item/midatacredito",
-        "portfolio-item/paracelsos-app",
-        "portfolio-item/pisos-escandinavos",
-        "portfolio-item/seguro-de-viaje-mundial",
-        "portfolio-item/seguros-la-equidad",
-        "portfolio-item/somos-maestros",
-        "portfolio-item/supernova",
-        "portfolio-item/traveler-assistance-services"
-      ],
-      "#message": ["contacto", "acerca-de-mi/contacto"],
-      "#privacy": ["privacidad"]
-    }
+  "en": {
+    "": [
+      "en",
+      "en/about",
+      "en/app-maintenance",
+      "en/flutter-developer-colombia",
+      "en/nextjs-supabase-developer",
+      "en/thanks",
+      "en/work",
+      "en/work/duaal",
+      "en/work/midatacredito",
+      "en/work/paracelsos-app",
+      "next"
+    ],
+    "#message": ["en/contact"],
+    "#privacy": ["en/privacy"]
   },
-  "keepingPlace": {
-    "en": ["next"],
-    "es": ["next/es"]
+  "es": {
+    "": [
+      "acerca-de-mi",
+      "desarrollo-apps-flutter-bogota",
+      "desarrollo-web-nextjs-supabase",
+      "soporte-apps-y-webs",
+      "gracias",
+      "portafolio",
+      "sudo",
+      "portfolio-types/apps",
+      "portfolio-types/destacado",
+      "portfolio-types/soporte",
+      "portfolio-types/web",
+      "portfolio-item/bilder",
+      "portfolio-item/bmctv",
+      "portfolio-item/directv",
+      "portfolio-item/duaal",
+      "portfolio-item/finper",
+      "portfolio-item/free-ticket",
+      "portfolio-item/gaira-cafe",
+      "portfolio-item/katari-shoes",
+      "portfolio-item/live-stereo-picnic",
+      "portfolio-item/midatacredito",
+      "portfolio-item/paracelsos-app",
+      "portfolio-item/pisos-escandinavos",
+      "portfolio-item/seguro-de-viaje-mundial",
+      "portfolio-item/seguros-la-equidad",
+      "portfolio-item/somos-maestros",
+      "portfolio-item/supernova",
+      "portfolio-item/traveler-assistance-services",
+      "next/es"
+    ],
+    "#message": ["contacto", "acerca-de-mi/contacto"],
+    "#privacy": ["privacidad"]
   }
 }
