@@ -129,6 +129,23 @@ test('the message can be sent without scripts, and the visitor comes back to the
   }
 });
 
+test('while the lab is closed the page does not lead to it, and says so', async () => {
+  const { address } = config.lab;
+  const openSite = await buildSite({ ...config, lab: { address, isOpen: true } });
+  for (const [path, texts] of [
+    ['index.html', english],
+    ['es/index.html', spanish],
+  ]) {
+    const closed = readPage(path);
+    const open = openSite.get(path).toString();
+    assert.equal(config.lab.isOpen, false);
+    assert.equal(closed.includes('nouslab.studio'), false, path);
+    assert.ok(closed.includes(`>${texts.lab.board}</text>`) && closed.includes(texts.lab.closed), path);
+    assert.ok(open.includes(`<a class="action cut" href="${address}">${texts.lab.cross}</a>`), path);
+    assert.equal(open.includes(`>${texts.lab.board}</text>`), false, path);
+  }
+});
+
 test('no text is written in the page itself', () => {
   const visible = template.replace(/<[^>]*>/g, '').replace(/\{\{[\w.]+\}\}/g, '');
   assert.equal(visible.trim(), '');

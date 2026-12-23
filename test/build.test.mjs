@@ -19,6 +19,15 @@ test('a text that is missing stops the build', () => {
   assert.throws(() => fillTemplate('{{room}}', { room: {} }), /Missing text: room/);
 });
 
+test('a part of the page stays or goes with its mark', () => {
+  const template =
+    '<!-- when page.isOpen --><a>{{go}}</a>\n<!-- end --><!-- unless page.isOpen --><p>{{wait}}</p><!-- end -->';
+  const texts = { go: 'Go', wait: 'Wait' };
+  assert.equal(fillTemplate(template, texts, { isOpen: true }), '<a>Go</a>\n');
+  assert.equal(fillTemplate(template, texts, { isOpen: false }), '<p>Wait</p>');
+  assert.throws(() => fillTemplate(template, texts, {}), /Missing mark: page\.isOpen/);
+});
+
 test('the texts for the scripts cannot close their element', () => {
   const filled = fillTemplate('{{texts}}', { sign: '</script>' });
   assert.equal(filled.includes('</script>'), false);

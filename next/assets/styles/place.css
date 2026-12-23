@@ -41,7 +41,7 @@
 }
 
 /* What scrolls passes under the header. */
-.stage:has(.place:target) .header::before {
+.stage:has(.place:target:not(.lab)) .header::before {
   content: '';
   position: absolute;
   z-index: -1;

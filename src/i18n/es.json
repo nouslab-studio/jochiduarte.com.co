@@ -48,7 +48,12 @@
   },
   "lab": {
     "title": "La ventana: NousLab",
-    "closed": "Ese es mi laboratorio. Todavía no abre."
+    "closedView": "La ciudad de noche. Un edificio a oscuras, con una sola luz prendida, lleva el nombre NousLab y un aviso: En obra.",
+    "closed": "Ese es mi laboratorio. Todavía no abre.",
+    "board": "En obra",
+    "openView": "La ciudad de noche. Un edificio con las luces prendidas lleva el nombre NousLab.",
+    "open": "Ya abrió. Cruza.",
+    "cross": "Ir a NousLab"
   },
   "privacy": {
     "title": "Política de privacidad",

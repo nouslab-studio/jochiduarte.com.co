@@ -48,7 +48,12 @@
   },
   "lab": {
     "title": "The window: NousLab",
-    "closed": "That’s my lab. It’s not open yet."
+    "closedView": "The city at night. A dark building, with a single light on, has the name NousLab and a sign: Soon.",
+    "closed": "That’s my lab. It’s not open yet.",
+    "board": "Soon",
+    "openView": "The city at night. A building with its lights on has the name NousLab.",
+    "open": "It’s open. Come across.",
+    "cross": "Go to NousLab"
   },
   "privacy": {
     "title": "Privacy policy",

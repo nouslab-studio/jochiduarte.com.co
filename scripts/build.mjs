@@ -35,13 +35,22 @@ function describePage({ code, folder }, config) {
 
 const findValue = (values, key) => key.split('.').reduce((branch, name) => branch?.[name], values);
 
+/** Leaves out the parts that do not apply: <!-- when page.lab.isOpen -->...<!-- end -->, or unless instead of when. */
+function choosePartsOf(template, values) {
+  return template.replace(/<!-- (when|unless) ([\w.]+) -->(.*?)<!-- end -->/gs, (_, word, key, part) => {
+    const isOn = findValue(values, key);
+    if (typeof isOn !== 'boolean') throw new Error(`Missing mark: ${key}`);
+    return isOn === (word === 'when') ? part : '';
+  });
+}
+
 /**
  * Puts the texts in the template: {{entrance.enter}} is one text and {{texts}} is all of them, for the scripts.
  * What starts with page, such as {{page.assets}}, comes from the page's own description.
  */
 export function fillTemplate(template, texts, page = {}) {
   const values = { ...texts, page };
-  return template.replace(/\{\{([\w.]+)\}\}/g, (_, key) => {
+  return choosePartsOf(template, values).replace(/\{\{([\w.]+)\}\}/g, (_, key) => {
     if (key === 'texts') return embedJson(texts);
     const text = findValue(values, key);
     if (typeof text !== 'string') throw new Error(`Missing text: ${key}`);
