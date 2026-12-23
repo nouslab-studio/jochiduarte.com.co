@@ -140,7 +140,7 @@
                 <textarea id="message-text" name="message" required></textarea>
                 <small id="message-text-missing">{{message.textMissing}}</small>
               </div>
-              <p class="fine">{{message.use}}</p>
+              <p class="fine">{{message.use}} <a href="#privacy">{{privacy.title}}</a></p>
               <button class="action cut" type="submit">{{message.send}}</button>
             </form>
           </div>
@@ -160,6 +160,40 @@
         <div class="column talk">
           <img src="{{page.assets}}/img/sudo.webp" width="320" height="320" alt="{{name}}" />
           <p class="cut"><i class="tail"></i>{{lab.closed}}</p>
+        </div>
+      </section>
+
+      <section id="privacy" class="place sheet">
+        <div class="column">
+          <h2 tabindex="-1">{{privacy.title}}</h2>
+          <p>{{privacy.since}}</p>
+          <h3>{{privacy.who}}</h3>
+          <p>{{privacy.whoText}} <a href="mailto:{{page.email}}">{{page.email}}</a></p>
+          <h3>{{privacy.what}}</h3>
+          <p>{{privacy.whatMessage}}</p>
+          <p>{{privacy.whatVisit}}</p>
+          <h3>{{privacy.where}}</h3>
+          <ul>
+            <li>{{privacy.whereForm}}</li>
+            <li>{{privacy.whereMail}}</li>
+            <li>{{privacy.whereSite}}</li>
+          </ul>
+          <p>{{privacy.whereElse}}</p>
+          <h3>{{privacy.long}}</h3>
+          <p>{{privacy.longText}}</p>
+          <h3>{{privacy.rights}}</h3>
+          <ul>
+            <li>{{privacy.rightKnow}}</li>
+            <li>{{privacy.rightProof}}</li>
+            <li>{{privacy.rightUse}}</li>
+            <li>{{privacy.rightRevoke}}</li>
+            <li>{{privacy.rightComplain}}</li>
+          </ul>
+          <h3>{{privacy.how}}</h3>
+          <p>{{privacy.howText}}</p>
+          <h3>{{privacy.changes}}</h3>
+          <p>{{privacy.changesText}}</p>
+          <a class="action action-second cut" href="#message">{{privacy.back}}</a>
         </div>
       </section>
     </main>

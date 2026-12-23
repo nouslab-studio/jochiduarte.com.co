@@ -25,7 +25,7 @@
     <link rel="stylesheet" href="assets/styles/message.css" />
     <noscript><link rel="stylesheet" href="assets/styles/no-script.css" /></noscript>
     <script type="application/json" id="texts">
-      {"language":"en","name":"Jochi Duarte","otherLanguage":{"link":"ES / EN","linkInFull":"ES / EN, switch to Spanish"},"cv":{"link":"CV","linkInFull":"CV, download the PDF","download":"Download my CV","downloaded":"Done. It’s all yours."},"entrance":{"line":"sudo open cv","command":"Command","enter":"Enter","room":"My room at night, almost dark. I’m a silhouette against the light of my screens.","turningOn":"Let me get the light.","idle":"Coming in, or just watching the cursor?","denied":"Permission denied. Around here, you ask with sudo.","unknown":"I don’t know that command."},"room":{"room":"My room with the light on. I’m in my chair, winking at you.","greeting":"You made it. Come on in.","cv":"Download my CV","message":"Say hi","lab":"NousLab","link":"To the room"},"message":{"subject":"New message from jochiduarte.com.co","says":"Say hi.","name":"Your name","nameMissing":"Your name is missing.","email":"Your email","emailMissing":"I need an email to write back to you.","text":"Your message","textMissing":"Your message is missing.","use":"I only use this to write back to you.","send":"Send","missing":"Something’s missing.","sending":"Sending…","sent":"Sent.","failed":"It didn’t go through. Try again.","otherWay":"Another way to reach me:"},"lab":{"title":"The window: NousLab","closed":"That’s my lab. It’s not open yet."}}
+      {"language":"en","name":"Jochi Duarte","otherLanguage":{"link":"ES / EN","linkInFull":"ES / EN, switch to Spanish"},"cv":{"link":"CV","linkInFull":"CV, download the PDF","download":"Download my CV","downloaded":"Done. It’s all yours."},"entrance":{"line":"sudo open cv","command":"Command","enter":"Enter","room":"My room at night, almost dark. I’m a silhouette against the light of my screens.","turningOn":"Let me get the light.","idle":"Coming in, or just watching the cursor?","denied":"Permission denied. Around here, you ask with sudo.","unknown":"I don’t know that command."},"room":{"room":"My room with the light on. I’m in my chair, winking at you.","greeting":"You made it. Come on in.","cv":"Download my CV","message":"Say hi","lab":"NousLab","link":"To the room"},"message":{"subject":"New message from jochiduarte.com.co","says":"Say hi.","name":"Your name","nameMissing":"Your name is missing.","email":"Your email","emailMissing":"I need an email to write back to you.","text":"Your message","textMissing":"Your message is missing.","use":"I only use this to write back to you.","send":"Send","missing":"Something’s missing.","sending":"Sending…","sent":"Sent.","failed":"It didn’t go through. Try again.","otherWay":"Another way to reach me:"},"lab":{"title":"The window: NousLab","closed":"That’s my lab. It’s not open yet."},"privacy":{"title":"Privacy policy","since":"In effect since December 23, 2026.","who":"Who answers for your data","whoText":"Jose Luis Duarte Mesa, based in Bogotá, Colombia. I handle anything about your data myself:","what":"What data I use, and what for","whatMessage":"If you write to me: your name, your email and your message, only to write back to you. By sending it you authorize me to use them for that. Please leave out sensitive data, such as health information, and data about minors.","whatVisit":"If you only visit the site: it uses no cookies and doesn’t track visits. If you switch the language, your choice is saved on your device and never leaves it.","where":"Where it goes","whereForm":"Web3Forms, a company from India with servers in the United States and other countries, receives your message and emails it to me. It also records your IP address, your browser and the time, and uses them to stop spam.","whereMail":"Google hosts my email, and your message stays there.","whereSite":"GitHub hosts the site and records the IP address of whoever visits it, for security.","whereElse":"I don’t give your data to anyone else or use it for advertising.","long":"How long I keep it","longText":"In my email, for as long as I need it to write back to you and keep the conversation going. Web3Forms keeps its copy for up to three years. If you want it deleted sooner, ask me.","rights":"Your rights","rightKnow":"To know, update and correct your data, and to see it free of charge.","rightProof":"To ask me for proof of the authorization you gave me.","rightUse":"To know how I have used it.","rightRevoke":"To withdraw your authorization or ask me to delete your data.","rightComplain":"To complain to Colombia’s data protection authority, the Superintendencia de Industria y Comercio, once you have brought your question or claim to me.","how":"How to use them","howText":"Write to me at the email above with your name and what you need. I answer a question within 10 business days, and a claim, such as correcting or deleting your data, within 15. If I need longer I’ll tell you why, and it will be at most 5 more business days for a question and 8 for a claim.","changes":"If something changes","changesText":"The new version goes here with its date. If I ever want to use your data for something else, I’ll ask you again. This policy follows Colombia’s Law 1581 of 2012 and Decree 1377 of 2013.","back":"Back to the message"}}
     </script>
     <script type="module" src="assets/js/main.js"></script>
   </head>
@@ -140,7 +140,7 @@
                 <textarea id="message-text" name="message" required></textarea>
                 <small id="message-text-missing">Your message is missing.</small>
               </div>
-              <p class="fine">I only use this to write back to you.</p>
+              <p class="fine">I only use this to write back to you. <a href="#privacy">Privacy policy</a></p>
               <button class="action cut" type="submit">Send</button>
             </form>
           </div>
@@ -160,6 +160,40 @@
         <div class="column talk">
           <img src="assets/img/sudo.webp" width="320" height="320" alt="Jochi Duarte" />
           <p class="cut"><i class="tail"></i>That’s my lab. It’s not open yet.</p>
+        </div>
+      </section>
+
+      <section id="privacy" class="place sheet">
+        <div class="column">
+          <h2 tabindex="-1">Privacy policy</h2>
+          <p>In effect since December 23, 2026.</p>
+          <h3>Who answers for your data</h3>
+          <p>Jose Luis Duarte Mesa, based in Bogotá, Colombia. I handle anything about your data myself: <a href="mailto:info@jochiduarte.com.co">info@jochiduarte.com.co</a></p>
+          <h3>What data I use, and what for</h3>
+          <p>If you write to me: your name, your email and your message, only to write back to you. By sending it you authorize me to use them for that. Please leave out sensitive data, such as health information, and data about minors.</p>
+          <p>If you only visit the site: it uses no cookies and doesn’t track visits. If you switch the language, your choice is saved on your device and never leaves it.</p>
+          <h3>Where it goes</h3>
+          <ul>
+            <li>Web3Forms, a company from India with servers in the United States and other countries, receives your message and emails it to me. It also records your IP address, your browser and the time, and uses them to stop spam.</li>
+            <li>Google hosts my email, and your message stays there.</li>
+            <li>GitHub hosts the site and records the IP address of whoever visits it, for security.</li>
+          </ul>
+          <p>I don’t give your data to anyone else or use it for advertising.</p>
+          <h3>How long I keep it</h3>
+          <p>In my email, for as long as I need it to write back to you and keep the conversation going. Web3Forms keeps its copy for up to three years. If you want it deleted sooner, ask me.</p>
+          <h3>Your rights</h3>
+          <ul>
+            <li>To know, update and correct your data, and to see it free of charge.</li>
+            <li>To ask me for proof of the authorization you gave me.</li>
+            <li>To know how I have used it.</li>
+            <li>To withdraw your authorization or ask me to delete your data.</li>
+            <li>To complain to Colombia’s data protection authority, the Superintendencia de Industria y Comercio, once you have brought your question or claim to me.</li>
+          </ul>
+          <h3>How to use them</h3>
+          <p>Write to me at the email above with your name and what you need. I answer a question within 10 business days, and a claim, such as correcting or deleting your data, within 15. If I need longer I’ll tell you why, and it will be at most 5 more business days for a question and 8 for a claim.</p>
+          <h3>If something changes</h3>
+          <p>The new version goes here with its date. If I ever want to use your data for something else, I’ll ask you again. This policy follows Colombia’s Law 1581 of 2012 and Decree 1377 of 2013.</p>
+          <a class="action action-second cut" href="#message">Back to the message</a>
         </div>
       </section>
     </main>

@@ -49,5 +49,32 @@
   "lab": {
     "title": "La ventana: NousLab",
     "closed": "Ese es mi laboratorio. Todavía no abre."
+  },
+  "privacy": {
+    "title": "Política de privacidad",
+    "since": "Vigente desde el 23 de diciembre de 2026.",
+    "who": "Quién responde por tus datos",
+    "whoText": "Jose Luis Duarte Mesa, con domicilio en Bogotá, Colombia. Atiendo yo mismo lo que tenga que ver con tus datos:",
+    "what": "Qué datos uso y para qué",
+    "whatMessage": "Si me escribes: tu nombre, tu correo y tu mensaje, solo para responderte. Al enviarlo me autorizas a usarlos para eso. No incluyas datos sensibles, como los de salud, ni de menores de edad.",
+    "whatVisit": "Si solo visitas la web: no usa cookies ni mide visitas. Si cambias el idioma, tu elección se guarda en tu aparato y no sale de ahí.",
+    "where": "Por dónde pasan",
+    "whereForm": "Web3Forms, una empresa de India con servidores en Estados Unidos y otros países, recibe tu mensaje y me lo manda por correo. También registra tu dirección IP, tu navegador y la hora, y los usa para frenar el correo basura.",
+    "whereMail": "Google guarda mi correo, y ahí queda tu mensaje.",
+    "whereSite": "GitHub aloja la web y registra la dirección IP de quien la visita, por seguridad.",
+    "whereElse": "No le doy tus datos a nadie más ni los uso para publicidad.",
+    "long": "Cuánto tiempo los guardo",
+    "longText": "En mi correo, mientras hagan falta para responderte y seguir la conversación. Web3Forms guarda su copia hasta por tres años. Si quieres que se borren antes, pídemelo.",
+    "rights": "Tus derechos",
+    "rightKnow": "Conocer, actualizar y corregir tus datos, y consultarlos gratis.",
+    "rightProof": "Pedirme prueba de la autorización que me diste.",
+    "rightUse": "Saber qué uso les he dado.",
+    "rightRevoke": "Quitarme la autorización o pedirme que los borre.",
+    "rightComplain": "Quejarte ante la Superintendencia de Industria y Comercio, después de haberme hecho tu consulta o reclamo.",
+    "how": "Cómo ejercerlos",
+    "howText": "Escríbeme al correo de arriba con tu nombre y lo que pides. Una consulta la respondo en máximo 10 días hábiles; un reclamo, como corregir o borrar tus datos, en máximo 15. Si necesito más tiempo te aviso por qué, y son máximo 5 días hábiles más para una consulta y 8 para un reclamo.",
+    "changes": "Si algo cambia",
+    "changesText": "La nueva versión sale aquí con su fecha. Si cambia para qué uso tus datos, te pido permiso otra vez. Esta política sigue la Ley 1581 de 2012 y el Decreto 1377 de 2013 de Colombia.",
+    "back": "Volver al mensaje"
   }
 }

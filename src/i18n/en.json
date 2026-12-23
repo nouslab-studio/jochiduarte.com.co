@@ -49,5 +49,32 @@
   "lab": {
     "title": "The window: NousLab",
     "closed": "That’s my lab. It’s not open yet."
+  },
+  "privacy": {
+    "title": "Privacy policy",
+    "since": "In effect since December 23, 2026.",
+    "who": "Who answers for your data",
+    "whoText": "Jose Luis Duarte Mesa, based in Bogotá, Colombia. I handle anything about your data myself:",
+    "what": "What data I use, and what for",
+    "whatMessage": "If you write to me: your name, your email and your message, only to write back to you. By sending it you authorize me to use them for that. Please leave out sensitive data, such as health information, and data about minors.",
+    "whatVisit": "If you only visit the site: it uses no cookies and doesn’t track visits. If you switch the language, your choice is saved on your device and never leaves it.",
+    "where": "Where it goes",
+    "whereForm": "Web3Forms, a company from India with servers in the United States and other countries, receives your message and emails it to me. It also records your IP address, your browser and the time, and uses them to stop spam.",
+    "whereMail": "Google hosts my email, and your message stays there.",
+    "whereSite": "GitHub hosts the site and records the IP address of whoever visits it, for security.",
+    "whereElse": "I don’t give your data to anyone else or use it for advertising.",
+    "long": "How long I keep it",
+    "longText": "In my email, for as long as I need it to write back to you and keep the conversation going. Web3Forms keeps its copy for up to three years. If you want it deleted sooner, ask me.",
+    "rights": "Your rights",
+    "rightKnow": "To know, update and correct your data, and to see it free of charge.",
+    "rightProof": "To ask me for proof of the authorization you gave me.",
+    "rightUse": "To know how I have used it.",
+    "rightRevoke": "To withdraw your authorization or ask me to delete your data.",
+    "rightComplain": "To complain to Colombia’s data protection authority, the Superintendencia de Industria y Comercio, once you have brought your question or claim to me.",
+    "how": "How to use them",
+    "howText": "Write to me at the email above with your name and what you need. I answer a question within 10 business days, and a claim, such as correcting or deleting your data, within 15. If I need longer I’ll tell you why, and it will be at most 5 more business days for a question and 8 for a claim.",
+    "changes": "If something changes",
+    "changesText": "The new version goes here with its date. If I ever want to use your data for something else, I’ll ask you again. This policy follows Colombia’s Law 1581 of 2012 and Decree 1377 of 2013.",
+    "back": "Back to the message"
   }
 }

@@ -16,6 +16,7 @@ const places = {
   [ROOM_ADDRESS]: new Room({ texts: texts.room, stage, calm }),
   '#message': new Message({ element: document.getElementById('message'), texts: texts.message }),
   '#lab': new Place(document.getElementById('lab')),
+  '#privacy': new Place(document.getElementById('privacy')),
 };
 let shownPlace = null;
 let isDoorOpening = false;

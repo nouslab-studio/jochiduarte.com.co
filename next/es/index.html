@@ -25,7 +25,7 @@
     <link rel="stylesheet" href="../assets/styles/message.css" />
     <noscript><link rel="stylesheet" href="../assets/styles/no-script.css" /></noscript>
     <script type="application/json" id="texts">
-      {"language":"es","name":"Jochi Duarte","otherLanguage":{"link":"ES / EN","linkInFull":"ES / EN, cambiar a inglés"},"cv":{"link":"CV","linkInFull":"CV, descargar en PDF","download":"Descargar mi CV","downloaded":"Listo. Ya es tuyo."},"entrance":{"line":"sudo open cv","command":"Comando","enter":"Entrar","room":"Mi cuarto de noche, casi a oscuras. Soy una silueta contra la luz de mis pantallas.","turningOn":"Ya prendo la luz.","idle":"¿Entras o te quedas mirando el cursor?","denied":"Permiso denegado. Aquí las cosas se piden con sudo.","unknown":"No conozco ese comando."},"room":{"room":"Mi cuarto con la luz encendida. Estoy en mi silla y te guiño un ojo.","greeting":"Llegaste. Pasa.","cv":"Descarga mi CV","message":"Escríbeme","lab":"NousLab","link":"Ir al cuarto"},"message":{"subject":"Mensaje nuevo desde jochiduarte.com.co","says":"Escríbeme.","name":"Tu nombre","nameMissing":"Falta tu nombre.","email":"Tu correo","emailMissing":"Falta un correo para responderte.","text":"Tu mensaje","textMissing":"Falta el mensaje.","use":"Uso estos datos solo para responderte.","send":"Enviar","missing":"Te falta un dato.","sending":"Enviando…","sent":"Enviado.","failed":"No salió. Prueba otra vez.","otherWay":"Otra forma de escribirme:"},"lab":{"title":"La ventana: NousLab","closed":"Ese es mi laboratorio. Todavía no abre."}}
+      {"language":"es","name":"Jochi Duarte","otherLanguage":{"link":"ES / EN","linkInFull":"ES / EN, cambiar a inglés"},"cv":{"link":"CV","linkInFull":"CV, descargar en PDF","download":"Descargar mi CV","downloaded":"Listo. Ya es tuyo."},"entrance":{"line":"sudo open cv","command":"Comando","enter":"Entrar","room":"Mi cuarto de noche, casi a oscuras. Soy una silueta contra la luz de mis pantallas.","turningOn":"Ya prendo la luz.","idle":"¿Entras o te quedas mirando el cursor?","denied":"Permiso denegado. Aquí las cosas se piden con sudo.","unknown":"No conozco ese comando."},"room":{"room":"Mi cuarto con la luz encendida. Estoy en mi silla y te guiño un ojo.","greeting":"Llegaste. Pasa.","cv":"Descarga mi CV","message":"Escríbeme","lab":"NousLab","link":"Ir al cuarto"},"message":{"subject":"Mensaje nuevo desde jochiduarte.com.co","says":"Escríbeme.","name":"Tu nombre","nameMissing":"Falta tu nombre.","email":"Tu correo","emailMissing":"Falta un correo para responderte.","text":"Tu mensaje","textMissing":"Falta el mensaje.","use":"Uso estos datos solo para responderte.","send":"Enviar","missing":"Te falta un dato.","sending":"Enviando…","sent":"Enviado.","failed":"No salió. Prueba otra vez.","otherWay":"Otra forma de escribirme:"},"lab":{"title":"La ventana: NousLab","closed":"Ese es mi laboratorio. Todavía no abre."},"privacy":{"title":"Política de privacidad","since":"Vigente desde el 23 de diciembre de 2026.","who":"Quién responde por tus datos","whoText":"Jose Luis Duarte Mesa, con domicilio en Bogotá, Colombia. Atiendo yo mismo lo que tenga que ver con tus datos:","what":"Qué datos uso y para qué","whatMessage":"Si me escribes: tu nombre, tu correo y tu mensaje, solo para responderte. Al enviarlo me autorizas a usarlos para eso. No incluyas datos sensibles, como los de salud, ni de menores de edad.","whatVisit":"Si solo visitas la web: no usa cookies ni mide visitas. Si cambias el idioma, tu elección se guarda en tu aparato y no sale de ahí.","where":"Por dónde pasan","whereForm":"Web3Forms, una empresa de India con servidores en Estados Unidos y otros países, recibe tu mensaje y me lo manda por correo. También registra tu dirección IP, tu navegador y la hora, y los usa para frenar el correo basura.","whereMail":"Google guarda mi correo, y ahí queda tu mensaje.","whereSite":"GitHub aloja la web y registra la dirección IP de quien la visita, por seguridad.","whereElse":"No le doy tus datos a nadie más ni los uso para publicidad.","long":"Cuánto tiempo los guardo","longText":"En mi correo, mientras hagan falta para responderte y seguir la conversación. Web3Forms guarda su copia hasta por tres años. Si quieres que se borren antes, pídemelo.","rights":"Tus derechos","rightKnow":"Conocer, actualizar y corregir tus datos, y consultarlos gratis.","rightProof":"Pedirme prueba de la autorización que me diste.","rightUse":"Saber qué uso les he dado.","rightRevoke":"Quitarme la autorización o pedirme que los borre.","rightComplain":"Quejarte ante la Superintendencia de Industria y Comercio, después de haberme hecho tu consulta o reclamo.","how":"Cómo ejercerlos","howText":"Escríbeme al correo de arriba con tu nombre y lo que pides. Una consulta la respondo en máximo 10 días hábiles; un reclamo, como corregir o borrar tus datos, en máximo 15. Si necesito más tiempo te aviso por qué, y son máximo 5 días hábiles más para una consulta y 8 para un reclamo.","changes":"Si algo cambia","changesText":"La nueva versión sale aquí con su fecha. Si cambia para qué uso tus datos, te pido permiso otra vez. Esta política sigue la Ley 1581 de 2012 y el Decreto 1377 de 2013 de Colombia.","back":"Volver al mensaje"}}
     </script>
     <script type="module" src="../assets/js/main.js"></script>
   </head>
@@ -140,7 +140,7 @@
                 <textarea id="message-text" name="message" required></textarea>
                 <small id="message-text-missing">Falta el mensaje.</small>
               </div>
-              <p class="fine">Uso estos datos solo para responderte.</p>
+              <p class="fine">Uso estos datos solo para responderte. <a href="#privacy">Política de privacidad</a></p>
               <button class="action cut" type="submit">Enviar</button>
             </form>
           </div>
@@ -160,6 +160,40 @@
         <div class="column talk">
           <img src="../assets/img/sudo.webp" width="320" height="320" alt="Jochi Duarte" />
           <p class="cut"><i class="tail"></i>Ese es mi laboratorio. Todavía no abre.</p>
+        </div>
+      </section>
+
+      <section id="privacy" class="place sheet">
+        <div class="column">
+          <h2 tabindex="-1">Política de privacidad</h2>
+          <p>Vigente desde el 23 de diciembre de 2026.</p>
+          <h3>Quién responde por tus datos</h3>
+          <p>Jose Luis Duarte Mesa, con domicilio en Bogotá, Colombia. Atiendo yo mismo lo que tenga que ver con tus datos: <a href="mailto:info@jochiduarte.com.co">info@jochiduarte.com.co</a></p>
+          <h3>Qué datos uso y para qué</h3>
+          <p>Si me escribes: tu nombre, tu correo y tu mensaje, solo para responderte. Al enviarlo me autorizas a usarlos para eso. No incluyas datos sensibles, como los de salud, ni de menores de edad.</p>
+          <p>Si solo visitas la web: no usa cookies ni mide visitas. Si cambias el idioma, tu elección se guarda en tu aparato y no sale de ahí.</p>
+          <h3>Por dónde pasan</h3>
+          <ul>
+            <li>Web3Forms, una empresa de India con servidores en Estados Unidos y otros países, recibe tu mensaje y me lo manda por correo. También registra tu dirección IP, tu navegador y la hora, y los usa para frenar el correo basura.</li>
+            <li>Google guarda mi correo, y ahí queda tu mensaje.</li>
+            <li>GitHub aloja la web y registra la dirección IP de quien la visita, por seguridad.</li>
+          </ul>
+          <p>No le doy tus datos a nadie más ni los uso para publicidad.</p>
+          <h3>Cuánto tiempo los guardo</h3>
+          <p>En mi correo, mientras hagan falta para responderte y seguir la conversación. Web3Forms guarda su copia hasta por tres años. Si quieres que se borren antes, pídemelo.</p>
+          <h3>Tus derechos</h3>
+          <ul>
+            <li>Conocer, actualizar y corregir tus datos, y consultarlos gratis.</li>
+            <li>Pedirme prueba de la autorización que me diste.</li>
+            <li>Saber qué uso les he dado.</li>
+            <li>Quitarme la autorización o pedirme que los borre.</li>
+            <li>Quejarte ante la Superintendencia de Industria y Comercio, después de haberme hecho tu consulta o reclamo.</li>
+          </ul>
+          <h3>Cómo ejercerlos</h3>
+          <p>Escríbeme al correo de arriba con tu nombre y lo que pides. Una consulta la respondo en máximo 10 días hábiles; un reclamo, como corregir o borrar tus datos, en máximo 15. Si necesito más tiempo te aviso por qué, y son máximo 5 días hábiles más para una consulta y 8 para un reclamo.</p>
+          <h3>Si algo cambia</h3>
+          <p>La nueva versión sale aquí con su fecha. Si cambia para qué uso tus datos, te pido permiso otra vez. Esta política sigue la Ley 1581 de 2012 y el Decreto 1377 de 2013 de Colombia.</p>
+          <a class="action action-second cut" href="#message">Volver al mensaje</a>
         </div>
       </section>
     </main>
