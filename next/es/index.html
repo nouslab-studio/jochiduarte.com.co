@@ -21,9 +21,12 @@
     <link rel="stylesheet" href="../assets/styles/scene.css" />
     <link rel="stylesheet" href="../assets/styles/entrance.css" />
     <link rel="stylesheet" href="../assets/styles/room.css" />
+    <link rel="stylesheet" href="../assets/styles/place.css" />
+    <link rel="stylesheet" href="../assets/styles/message.css" />
+    <link rel="stylesheet" href="../assets/styles/lab.css" />
     <noscript><link rel="stylesheet" href="../assets/styles/no-script.css" /></noscript>
     <script type="application/json" id="texts">
-      {"language":"es","name":"Jochi Duarte","otherLanguage":{"link":"ES / EN","linkInFull":"ES / EN, cambiar a inglés"},"cv":{"link":"CV","linkInFull":"CV, descargar en PDF","download":"Descargar mi CV","downloaded":"Listo. Ya es tuyo."},"entrance":{"line":"sudo open cv","command":"Comando","enter":"Entrar","room":"Mi cuarto de noche, casi a oscuras. Soy una silueta contra la luz de mis pantallas.","turningOn":"Ya prendo la luz.","idle":"¿Entras o te quedas mirando el cursor?","denied":"Permiso denegado. Aquí las cosas se piden con sudo.","unknown":"No conozco ese comando."},"room":{"room":"Mi cuarto con la luz encendida. Estoy en mi silla y te guiño un ojo.","greeting":"Llegaste. Pasa.","cv":"Descarga mi CV","message":"Escríbeme","lab":"NousLab","notYet":"En obra."}}
+      {"language":"es","name":"Jochi Duarte","otherLanguage":{"link":"ES / EN","linkInFull":"ES / EN, cambiar a inglés"},"cv":{"link":"CV","linkInFull":"CV, descargar en PDF","download":"Descargar mi CV","downloaded":"Listo. Ya es tuyo."},"entrance":{"line":"sudo open cv","command":"Comando","enter":"Entrar","room":"Mi cuarto de noche, casi a oscuras. Soy una silueta contra la luz de mis pantallas.","turningOn":"Ya prendo la luz.","idle":"¿Entras o te quedas mirando el cursor?","denied":"Permiso denegado. Aquí las cosas se piden con sudo.","unknown":"No conozco ese comando."},"room":{"room":"Mi cuarto con la luz encendida. Estoy en mi silla y te guiño un ojo.","greeting":"Llegaste. Pasa.","cv":"Descarga mi CV","message":"Escríbeme","lab":"NousLab","link":"Ir al cuarto"},"message":{"subject":"Mensaje nuevo desde jochiduarte.com.co","says":"Escríbeme.","name":"Tu nombre","nameMissing":"Falta tu nombre.","email":"Tu correo","emailMissing":"Falta un correo para responderte.","text":"Tu mensaje","textMissing":"Falta el mensaje.","use":"Uso estos datos solo para responderte.","send":"Enviar","missing":"Te falta un dato.","sending":"Enviando…","sent":"Enviado.","failed":"No salió. Prueba otra vez.","otherWay":"Otra forma de escribirme:"},"lab":{"title":"La ventana: NousLab","closedView":"La ciudad de noche. Un edificio a oscuras, con una sola luz prendida, lleva el nombre NousLab y un aviso: En obra.","closed":"Ese es mi laboratorio. Todavía no abre.","board":"En obra","openView":"La ciudad de noche. Un edificio con las luces prendidas lleva el nombre NousLab.","open":"Ya abrió. Cruza.","cross":"Ir a NousLab"},"privacy":{"title":"Política de privacidad","since":"Vigente desde el 23 de diciembre de 2026.","who":"Quién responde por tus datos","whoText":"Jose Luis Duarte Mesa, con domicilio en Bogotá, Colombia. Atiendo yo mismo lo que tenga que ver con tus datos:","what":"Qué datos uso y para qué","whatMessage":"Si me escribes: tu nombre, tu correo y tu mensaje, solo para responderte. Al enviarlo me autorizas a usarlos para eso y a que pasen por los servicios de abajo, fuera de Colombia. No incluyas datos sensibles, como los de salud, ni de menores de edad.","whatVisit":"Si solo visitas la web: no usa cookies ni mide visitas. Si cambias el idioma, tu elección se guarda en tu aparato y no sale de ahí.","where":"Por dónde pasan","whereForm":"Web3Forms, una empresa de India con servidores en Estados Unidos y otros países, recibe tu mensaje y me lo manda por correo. También registra tu dirección IP, tu navegador, la hora y la página desde la que escribes. Para frenar el correo basura les pasa tu IP y tu correo a dos filtros, CleanTalk y Akismet.","whereMail":"Google guarda mi correo, y ahí queda tu mensaje.","whereSite":"GitHub aloja la web y registra la dirección IP de quien la visita, por seguridad.","whereElse":"No le doy tus datos a nadie más ni los uso para publicidad.","long":"Cuánto tiempo los guardo","longText":"En mi correo, mientras hagan falta para responderte y seguir la conversación. Web3Forms guarda su copia hasta por tres años. Si quieres que se borren antes, pídemelo: los borro de mi correo y le pido a Web3Forms que borre su copia.","rights":"Tus derechos","rightKnow":"Conocer, actualizar y corregir tus datos, y consultarlos gratis.","rightProof":"Pedirme prueba de la autorización que me diste.","rightUse":"Saber qué uso les he dado.","rightRevoke":"Quitarme la autorización o pedirme que los borre.","rightComplain":"Quejarte ante la Superintendencia de Industria y Comercio, después de haberme hecho tu consulta o reclamo.","how":"Cómo ejercerlos","howText":"Escríbeme al correo de arriba con tu nombre y lo que pides. Una consulta la respondo en máximo 10 días hábiles; un reclamo, como corregir o borrar tus datos, en máximo 15. Si necesito más tiempo te aviso por qué, y son máximo 5 días hábiles más para una consulta y 8 para un reclamo.","changes":"Si algo cambia","changesText":"La nueva versión sale aquí con su fecha. Si cambia para qué uso tus datos, te pido permiso otra vez. Esta política sigue la Ley 1581 de 2012 y el Decreto 1377 de 2013 de Colombia.","back":"Volver al mensaje"}}
     </script>
     <script type="module" src="../assets/js/main.js"></script>
   </head>
@@ -42,18 +45,18 @@
             </svg>
             <span>Descarga mi CV</span>
           </a>
-          <button class="sign sign-message" type="button">
+          <a class="sign sign-message" href="#message">
             <svg viewBox="0 0 263 269" preserveAspectRatio="none" aria-hidden="true">
               <polygon points="0,14 263,0 263,217 2,269" />
             </svg>
             <span>Escríbeme</span>
-          </button>
-          <button class="sign sign-lab" type="button">
+          </a>
+          <a class="sign sign-lab" href="#lab">
             <svg viewBox="0 0 175 1063" preserveAspectRatio="none" aria-hidden="true">
               <polygon points="7,33 175,0 175,1063 0,1040" />
             </svg>
             <span>NousLab</span>
-          </button>
+          </a>
         </div>
       </div>
       <div class="shade"></div>
@@ -61,6 +64,7 @@
 
       <header class="header">
         <h1>Jochi Duarte</h1>
+        <a class="shortcut to-room" href="#room">Ir al cuarto</a>
         <a class="shortcut" href="../assets/cv/jose-luis-duarte-cv.pdf" aria-label="CV, descargar en PDF" download>
           CV
         </a>
@@ -101,6 +105,135 @@
         </div>
         <p id="hint" class="hint" role="status"></p>
       </div>
+
+      <section id="message" class="place">
+        <div class="column">
+          <div class="talk">
+            <img src="../assets/img/sudo.webp" width="320" height="320" alt="Jochi Duarte" />
+            <p class="cut" role="status"><i class="tail"></i><span id="message-says">Escríbeme.</span></p>
+          </div>
+          <p id="other-way" class="other-way" hidden>
+            Otra forma de escribirme: <a href="mailto:info@jochiduarte.com.co">info@jochiduarte.com.co</a>
+          </p>
+          <div class="monitor">
+            <h2 class="visually-hidden" tabindex="-1">Escríbeme</h2>
+            <form id="message-form" action="https://api.web3forms.com/submit" method="post">
+              <input type="hidden" name="access_key" value="8028fffa-7f32-41c9-802b-9ad3374e3faa" />
+              <input type="hidden" name="from_name" value="jochiduarte.com.co" />
+              <input type="hidden" name="subject" value="Mensaje nuevo desde jochiduarte.com.co" />
+              <!-- The scripts wait for the answer here. Without them the service brings the visitor back. -->
+              <noscript><input type="hidden" name="redirect" value="https://jochiduarte.com.co/next/es/#sent" /></noscript>
+              <input id="message-trap" class="trap" type="checkbox" name="botcheck" />
+              <div class="pair">
+                <div class="field">
+                  <label for="message-name">Tu nombre</label>
+                  <input id="message-name" name="name" autocomplete="name" required />
+                  <small id="message-name-missing">Falta tu nombre.</small>
+                </div>
+                <div class="field">
+                  <label for="message-email">Tu correo</label>
+                  <input id="message-email" name="email" type="email" autocomplete="email" required />
+                  <small id="message-email-missing">Falta un correo para responderte.</small>
+                </div>
+              </div>
+              <div class="field">
+                <label for="message-text">Tu mensaje</label>
+                <textarea id="message-text" name="message" required></textarea>
+                <small id="message-text-missing">Falta el mensaje.</small>
+              </div>
+              <p class="fine">Uso estos datos solo para responderte. <a href="#privacy">Política de privacidad</a></p>
+              <button class="action cut" type="submit">Enviar</button>
+            </form>
+          </div>
+        </div>
+      </section>
+      <noscript>
+        <section id="sent" class="place">
+          <div class="column talk">
+            <img src="../assets/img/sudo.webp" width="320" height="320" alt="Jochi Duarte" />
+            <p class="cut"><i class="tail"></i>Enviado.</p>
+          </div>
+        </section>
+      </noscript>
+
+      <section id="lab" class="place lab">
+        <h2 class="visually-hidden" tabindex="-1">La ventana: NousLab</h2>
+        <img class="drawing" src="../assets/img/city.svg" width="1600" height="900" alt="" />
+        
+        <svg
+          class="drawing"
+          viewBox="0 0 1600 900"
+          preserveAspectRatio="xMidYMax slice"
+          role="img"
+          aria-label="La ciudad de noche. Un edificio a oscuras, con una sola luz prendida, lleva el nombre NousLab y un aviso: En obra."
+        >
+          <pattern id="panes" x="670" y="319" width="45" height="46" patternUnits="userSpaceOnUse">
+            <path fill="#1a1130" d="M0 0h30v30H0z" />
+          </pattern>
+          <path
+            fill="none"
+            stroke="#a78fd6"
+            stroke-width="7"
+            d="M1012 900V170M1036 900V170M1012 220l24 40-24 40 24 40-24 40 24 40-24 40 24 40-24 40 24 40M760 170h330M1024 110L790 170M1024 110l60 60M1024 170v-60"
+          />
+          <path stroke="#6b5a94" stroke-width="8" d="M690 285v-46M910 285v-46" />
+          <path fill="#0b0716" d="M640 285h320v615H640z" />
+          <path fill="#5b3aa8" d="M640 285h10v615h-10z" />
+          <path fill="url(#panes)" d="M670 319h270v581H670z" />
+          <path fill="#ffdca6" d="M850 411h30v30h-30z" />
+          <text class="lab-name" x="800" y="246">NousLab</text>
+          <g transform="rotate(-4 800 560)">
+            <path fill="#7c3aed" d="M686 516h228l14 14v60l-14 14H686l-14-14v-60z" />
+            <path fill="#fff" d="M690 523h220l11 11v52l-11 11H690l-11-11v-52z" />
+            <text class="lab-board" x="800" y="576">En obra</text>
+          </g>
+        </svg>
+        <div class="foot">
+          <div class="talk">
+            <img src="../assets/img/sudo.webp" width="320" height="320" alt="Jochi Duarte" />
+            <p class="cut"><i class="tail"></i>Ese es mi laboratorio. Todavía no abre.</p>
+          </div>
+        </div>
+        
+        
+      </section>
+
+      <section id="privacy" class="place sheet">
+        <div class="column">
+          <h2 tabindex="-1">Política de privacidad</h2>
+          <p>Vigente desde el 23 de diciembre de 2026.</p>
+          <h3>Quién responde por tus datos</h3>
+          <p>
+            Jose Luis Duarte Mesa, con domicilio en Bogotá, Colombia. Atiendo yo mismo lo que tenga que ver con tus datos: <a href="mailto:info@jochiduarte.com.co">info@jochiduarte.com.co</a><br />
+            +57 300 657 3177
+          </p>
+          <h3>Qué datos uso y para qué</h3>
+          <p>Si me escribes: tu nombre, tu correo y tu mensaje, solo para responderte. Al enviarlo me autorizas a usarlos para eso y a que pasen por los servicios de abajo, fuera de Colombia. No incluyas datos sensibles, como los de salud, ni de menores de edad.</p>
+          <p>Si solo visitas la web: no usa cookies ni mide visitas. Si cambias el idioma, tu elección se guarda en tu aparato y no sale de ahí.</p>
+          <h3>Por dónde pasan</h3>
+          <ul>
+            <li>Web3Forms, una empresa de India con servidores en Estados Unidos y otros países, recibe tu mensaje y me lo manda por correo. También registra tu dirección IP, tu navegador, la hora y la página desde la que escribes. Para frenar el correo basura les pasa tu IP y tu correo a dos filtros, CleanTalk y Akismet.</li>
+            <li>Google guarda mi correo, y ahí queda tu mensaje.</li>
+            <li>GitHub aloja la web y registra la dirección IP de quien la visita, por seguridad.</li>
+          </ul>
+          <p>No le doy tus datos a nadie más ni los uso para publicidad.</p>
+          <h3>Cuánto tiempo los guardo</h3>
+          <p>En mi correo, mientras hagan falta para responderte y seguir la conversación. Web3Forms guarda su copia hasta por tres años. Si quieres que se borren antes, pídemelo: los borro de mi correo y le pido a Web3Forms que borre su copia.</p>
+          <h3>Tus derechos</h3>
+          <ul>
+            <li>Conocer, actualizar y corregir tus datos, y consultarlos gratis.</li>
+            <li>Pedirme prueba de la autorización que me diste.</li>
+            <li>Saber qué uso les he dado.</li>
+            <li>Quitarme la autorización o pedirme que los borre.</li>
+            <li>Quejarte ante la Superintendencia de Industria y Comercio, después de haberme hecho tu consulta o reclamo.</li>
+          </ul>
+          <h3>Cómo ejercerlos</h3>
+          <p>Escríbeme al correo de arriba con tu nombre y lo que pides. Una consulta la respondo en máximo 10 días hábiles; un reclamo, como corregir o borrar tus datos, en máximo 15. Si necesito más tiempo te aviso por qué, y son máximo 5 días hábiles más para una consulta y 8 para un reclamo.</p>
+          <h3>Si algo cambia</h3>
+          <p>La nueva versión sale aquí con su fecha. Si cambia para qué uso tus datos, te pido permiso otra vez. Esta política sigue la Ley 1581 de 2012 y el Decreto 1377 de 2013 de Colombia.</p>
+          <a class="action action-second cut" href="#message">Volver al mensaje</a>
+        </div>
+      </section>
     </main>
   </body>
 </html>

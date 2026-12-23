@@ -8,7 +8,22 @@
   top: calc((100cqh - var(--height)) * var(--y, 0.42));
   width: var(--width);
   height: var(--height);
-  transition: left 0.9s ease-in-out;
+  transition:
+    transform 0.7s ease-in,
+    left 0.9s ease-in-out;
+}
+
+/* Walking up to the monitor or to the window, just before it opens */
+[data-walk] .scene {
+  transform: scale(3);
+}
+
+[data-walk='message'] .scene {
+  transform-origin: 45% 56%;
+}
+
+[data-walk='lab'] .scene {
+  transform-origin: 94% 37%;
 }
 
 .scene img {

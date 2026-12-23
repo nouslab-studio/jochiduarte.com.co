@@ -198,6 +198,16 @@ button {
   }
 }
 
+@container (max-width: 340px) {
+  .header h1 {
+    font-size: 15px;
+  }
+
+  .shortcut {
+    padding-inline: 5px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

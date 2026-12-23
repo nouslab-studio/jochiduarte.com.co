@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { buildSite, fillTemplate, findOutdated } from '../scripts/build.mjs';
+import { buildSite, fillTemplate, findOutdated, readConfig } from '../scripts/build.mjs';
 
 test('the texts take their places, safe for HTML', () => {
   assert.equal(
@@ -19,6 +19,15 @@ test('a text that is missing stops the build', () => {
   assert.throws(() => fillTemplate('{{room}}', { room: {} }), /Missing text: room/);
 });
 
+test('a part of the page stays or goes with its mark', () => {
+  const template =
+    '<!-- when page.isOpen --><a>{{go}}</a>\n<!-- end --><!-- unless page.isOpen --><p>{{wait}}</p><!-- end -->';
+  const texts = { go: 'Go', wait: 'Wait' };
+  assert.equal(fillTemplate(template, texts, { isOpen: true }), '<a>Go</a>\n');
+  assert.equal(fillTemplate(template, texts, { isOpen: false }), '<p>Wait</p>');
+  assert.throws(() => fillTemplate(template, texts, {}), /Missing mark: page\.isOpen/);
+});
+
 test('the texts for the scripts cannot close their element', () => {
   const filled = fillTemplate('{{texts}}', { sign: '</script>' });
   assert.equal(filled.includes('</script>'), false);
@@ -26,11 +35,11 @@ test('the texts for the scripts cannot close their element', () => {
 });
 
 test('next/ is what src/ produces', async () => {
-  assert.deepEqual(await findOutdated(await buildSite()), []);
+  assert.deepEqual(await findOutdated(await buildSite(await readConfig())), []);
 });
 
 test('a missing, changed or left over file is outdated', async () => {
-  const site = await buildSite();
+  const site = await buildSite(await readConfig());
   site.set('index.html', Buffer.from('changed'));
   site.set('new.txt', Buffer.from(''));
   site.delete('assets/js/main.js');

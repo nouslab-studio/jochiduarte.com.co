@@ -21,6 +21,9 @@
     <link rel="stylesheet" href="{{page.assets}}/styles/scene.css" />
     <link rel="stylesheet" href="{{page.assets}}/styles/entrance.css" />
     <link rel="stylesheet" href="{{page.assets}}/styles/room.css" />
+    <link rel="stylesheet" href="{{page.assets}}/styles/place.css" />
+    <link rel="stylesheet" href="{{page.assets}}/styles/message.css" />
+    <link rel="stylesheet" href="{{page.assets}}/styles/lab.css" />
     <noscript><link rel="stylesheet" href="{{page.assets}}/styles/no-script.css" /></noscript>
     <script type="application/json" id="texts">
       {{texts}}
@@ -42,18 +45,18 @@
             </svg>
             <span>{{room.cv}}</span>
           </a>
-          <button class="sign sign-message" type="button">
+          <a class="sign sign-message" href="#message">
             <svg viewBox="0 0 263 269" preserveAspectRatio="none" aria-hidden="true">
               <polygon points="0,14 263,0 263,217 2,269" />
             </svg>
             <span>{{room.message}}</span>
-          </button>
-          <button class="sign sign-lab" type="button">
+          </a>
+          <a class="sign sign-lab" href="#lab">
             <svg viewBox="0 0 175 1063" preserveAspectRatio="none" aria-hidden="true">
               <polygon points="7,33 175,0 175,1063 0,1040" />
             </svg>
             <span>{{room.lab}}</span>
-          </button>
+          </a>
         </div>
       </div>
       <div class="shade"></div>
@@ -61,6 +64,7 @@
 
       <header class="header">
         <h1>{{name}}</h1>
+        <a class="shortcut to-room" href="#room">{{room.link}}</a>
         <a class="shortcut" href="{{page.assets}}/cv/jose-luis-duarte-cv.pdf" aria-label="{{cv.linkInFull}}" download>
           {{cv.link}}
         </a>
@@ -101,6 +105,166 @@
         </div>
         <p id="hint" class="hint" role="status"></p>
       </div>
+
+      <section id="message" class="place">
+        <div class="column">
+          <div class="talk">
+            <img src="{{page.assets}}/img/sudo.webp" width="320" height="320" alt="{{name}}" />
+            <p class="cut" role="status"><i class="tail"></i><span id="message-says">{{message.says}}</span></p>
+          </div>
+          <p id="other-way" class="other-way" hidden>
+            {{message.otherWay}} <a href="mailto:{{page.email}}">{{page.email}}</a>
+          </p>
+          <div class="monitor">
+            <h2 class="visually-hidden" tabindex="-1">{{room.message}}</h2>
+            <form id="message-form" action="{{page.form.address}}" method="post">
+              <input type="hidden" name="access_key" value="{{page.form.key}}" />
+              <input type="hidden" name="from_name" value="{{page.form.sender}}" />
+              <input type="hidden" name="subject" value="{{message.subject}}" />
+              <!-- The scripts wait for the answer here. Without them the service brings the visitor back. -->
+              <noscript><input type="hidden" name="redirect" value="{{page.address}}#sent" /></noscript>
+              <input id="message-trap" class="trap" type="checkbox" name="botcheck" />
+              <div class="pair">
+                <div class="field">
+                  <label for="message-name">{{message.name}}</label>
+                  <input id="message-name" name="name" autocomplete="name" required />
+                  <small id="message-name-missing">{{message.nameMissing}}</small>
+                </div>
+                <div class="field">
+                  <label for="message-email">{{message.email}}</label>
+                  <input id="message-email" name="email" type="email" autocomplete="email" required />
+                  <small id="message-email-missing">{{message.emailMissing}}</small>
+                </div>
+              </div>
+              <div class="field">
+                <label for="message-text">{{message.text}}</label>
+                <textarea id="message-text" name="message" required></textarea>
+                <small id="message-text-missing">{{message.textMissing}}</small>
+              </div>
+              <p class="fine">{{message.use}} <a href="#privacy">{{privacy.title}}</a></p>
+              <button class="action cut" type="submit">{{message.send}}</button>
+            </form>
+          </div>
+        </div>
+      </section>
+      <noscript>
+        <section id="sent" class="place">
+          <div class="column talk">
+            <img src="{{page.assets}}/img/sudo.webp" width="320" height="320" alt="{{name}}" />
+            <p class="cut"><i class="tail"></i>{{message.sent}}</p>
+          </div>
+        </section>
+      </noscript>
+
+      <section id="lab" class="place lab">
+        <h2 class="visually-hidden" tabindex="-1">{{lab.title}}</h2>
+        <img class="drawing" src="{{page.assets}}/img/city.svg" width="1600" height="900" alt="" />
+        <!-- unless page.lab.isOpen -->
+        <svg
+          class="drawing"
+          viewBox="0 0 1600 900"
+          preserveAspectRatio="xMidYMax slice"
+          role="img"
+          aria-label="{{lab.closedView}}"
+        >
+          <pattern id="panes" x="670" y="319" width="45" height="46" patternUnits="userSpaceOnUse">
+            <path fill="#1a1130" d="M0 0h30v30H0z" />
+          </pattern>
+          <path
+            fill="none"
+            stroke="#a78fd6"
+            stroke-width="7"
+            d="M1012 900V170M1036 900V170M1012 220l24 40-24 40 24 40-24 40 24 40-24 40 24 40-24 40 24 40M760 170h330M1024 110L790 170M1024 110l60 60M1024 170v-60"
+          />
+          <path stroke="#6b5a94" stroke-width="8" d="M690 285v-46M910 285v-46" />
+          <path fill="#0b0716" d="M640 285h320v615H640z" />
+          <path fill="#5b3aa8" d="M640 285h10v615h-10z" />
+          <path fill="url(#panes)" d="M670 319h270v581H670z" />
+          <path fill="#ffdca6" d="M850 411h30v30h-30z" />
+          <text class="lab-name" x="800" y="246">{{room.lab}}</text>
+          <g transform="rotate(-4 800 560)">
+            <path fill="#7c3aed" d="M686 516h228l14 14v60l-14 14H686l-14-14v-60z" />
+            <path fill="#fff" d="M690 523h220l11 11v52l-11 11H690l-11-11v-52z" />
+            <text class="lab-board" x="800" y="576">{{lab.board}}</text>
+          </g>
+        </svg>
+        <div class="foot">
+          <div class="talk">
+            <img src="{{page.assets}}/img/sudo.webp" width="320" height="320" alt="{{name}}" />
+            <p class="cut"><i class="tail"></i>{{lab.closed}}</p>
+          </div>
+        </div>
+        <!-- end -->
+        <!-- when page.lab.isOpen -->
+        <svg
+          class="drawing"
+          viewBox="0 0 1600 900"
+          preserveAspectRatio="xMidYMax slice"
+          role="img"
+          aria-label="{{lab.openView}}"
+        >
+          <pattern id="panes" x="670" y="319" width="45" height="46" patternUnits="userSpaceOnUse">
+            <path fill="#ffe3b8" d="M0 0h30v30H0z" />
+          </pattern>
+          <!-- For the finger and the mouse: the button below is the same link for everyone. -->
+          <a href="{{page.lab.address}}" tabindex="-1">
+            <path stroke="#6b5a94" stroke-width="8" d="M690 285v-46M910 285v-46" />
+            <path fill="#0b0716" d="M640 285h320v615H640z" />
+            <path fill="#5b3aa8" d="M640 285h10v615h-10z" />
+            <path fill="url(#panes)" d="M670 319h270v581H670z" />
+            <path
+              fill="#b794ff"
+              d="M670 319h30v30h-30zM895 319h30v30h-30zM715 365h30v30h-30zM805 365h30v30h-30zM850 411h30v30h-30zM670 457h30v30h-30zM760 457h30v30h-30zM805 503h30v30h-30zM895 503h30v30h-30zM715 549h30v30h-30zM760 595h30v30h-30zM850 595h30v30h-30zM670 641h30v30h-30zM895 641h30v30h-30zM715 687h30v30h-30zM805 687h30v30h-30zM850 733h30v30h-30zM670 779h30v30h-30zM760 779h30v30h-30zM805 825h30v30h-30zM895 825h30v30h-30zM715 871h30v30h-30z"
+            />
+            <text class="lab-name lab-name-lit" x="800" y="246">{{room.lab}}</text>
+          </a>
+        </svg>
+        <div class="foot">
+          <div class="talk">
+            <img src="{{page.assets}}/img/sudo.webp" width="320" height="320" alt="{{name}}" />
+            <p class="cut"><i class="tail"></i>{{lab.open}}</p>
+          </div>
+          <a class="action cut" href="{{page.lab.address}}">{{lab.cross}}</a>
+        </div>
+        <!-- end -->
+      </section>
+
+      <section id="privacy" class="place sheet">
+        <div class="column">
+          <h2 tabindex="-1">{{privacy.title}}</h2>
+          <p>{{privacy.since}}</p>
+          <h3>{{privacy.who}}</h3>
+          <p>
+            {{privacy.whoText}} <a href="mailto:{{page.email}}">{{page.email}}</a><br />
+            {{page.phone}}
+          </p>
+          <h3>{{privacy.what}}</h3>
+          <p>{{privacy.whatMessage}}</p>
+          <p>{{privacy.whatVisit}}</p>
+          <h3>{{privacy.where}}</h3>
+          <ul>
+            <li>{{privacy.whereForm}}</li>
+            <li>{{privacy.whereMail}}</li>
+            <li>{{privacy.whereSite}}</li>
+          </ul>
+          <p>{{privacy.whereElse}}</p>
+          <h3>{{privacy.long}}</h3>
+          <p>{{privacy.longText}}</p>
+          <h3>{{privacy.rights}}</h3>
+          <ul>
+            <li>{{privacy.rightKnow}}</li>
+            <li>{{privacy.rightProof}}</li>
+            <li>{{privacy.rightUse}}</li>
+            <li>{{privacy.rightRevoke}}</li>
+            <li>{{privacy.rightComplain}}</li>
+          </ul>
+          <h3>{{privacy.how}}</h3>
+          <p>{{privacy.howText}}</p>
+          <h3>{{privacy.changes}}</h3>
+          <p>{{privacy.changesText}}</p>
+          <a class="action action-second cut" href="#message">{{privacy.back}}</a>
+        </div>
+      </section>
     </main>
   </body>
 </html>

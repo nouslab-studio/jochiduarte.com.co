@@ -2,10 +2,11 @@ import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import { posix } from 'node:path';
 import test from 'node:test';
-import { buildSite } from '../scripts/build.mjs';
+import { buildSite, readConfig } from '../scripts/build.mjs';
 
 const read = (path) => readFile(new URL(`../src/${path}`, import.meta.url), 'utf8');
-const site = await buildSite();
+const config = await readConfig();
+const site = await buildSite(config);
 const template = await read('index.html');
 const english = JSON.parse(await read('i18n/en.json'));
 const spanish = JSON.parse(await read('i18n/es.json'));
@@ -31,12 +32,16 @@ function resolveAddress(path, address) {
   return address.endsWith('/') ? posix.join(file, 'index.html') : file;
 }
 
-/** The files a page, a style or a script asks for. The alternates only tell search engines about the languages. */
+/**
+ * The files a page, a style or a script asks for. The alternates only tell search engines about the languages, and a
+ * link to the same page, to an email or to the lab asks for nothing.
+ */
 function listRequests(path, content) {
   const pattern = /(?:src|href)="([^"]+)"|url\('([^']+)'\)|from '([^']+)'/g;
   const withoutAlternates = content.replace(/<link rel="alternate"[^>]*>/g, '');
   return [...withoutAlternates.matchAll(pattern)]
     .map((match) => match[1] ?? match[2] ?? match[3])
+    .filter((address) => !/^(#|mailto:)/.test(address) && address !== config.lab.address)
     .map((address) => resolveAddress(path, address));
 }
 
@@ -93,6 +98,61 @@ test('the CV is a link to a PDF in all its places, so it needs no scripts', () =
       assert.equal(site.get(resolveAddress(path, address)).subarray(0, 5).toString(), '%PDF-', address);
     }
     assert.match(page, /<noscript><link rel="stylesheet" href="[^"]*\/no-script\.css" \/><\/noscript>/);
+  }
+});
+
+test('the other two signs are links to places of the page, so they need no scripts', () => {
+  for (const path of PAGES) {
+    const page = readPage(path);
+    const signs = [...page.matchAll(/<a class="sign [^"]*" href="(#[^"]+)">/g)].map(([, address]) => address);
+    assert.deepEqual(signs, ['#message', '#lab']);
+    const links = [...page.matchAll(/<a\s[^>]*href="#([^"]+)"/g)].map(([, place]) => place);
+    // The room is what is left when no place is open.
+    for (const place of links.filter((link) => link !== 'room')) {
+      assert.match(page, new RegExp(`<section id="${place}" class="place[ "]`), place);
+    }
+  }
+});
+
+test('the message can be sent without scripts, and the visitor comes back to the same language', () => {
+  for (const path of PAGES) {
+    const page = readPage(path);
+    assert.match(page, /<form id="message-form" action="https:\/\/api\.web3forms\.com\/submit" method="post">/);
+    assert.match(page, new RegExp(`name="access_key" value="${config.form.key}"`));
+    for (const name of ['name', 'email', 'message']) {
+      assert.match(page, new RegExp(`<(input|textarea) [^>]*name="${name}"[^>]* required( /)?>`), name);
+    }
+    // The scripts must not send it: the service would answer with a page instead of saying how it went.
+    const [, back] = page.match(/<noscript><input type="hidden" name="redirect" value="([^"]+)" \/><\/noscript>/);
+    assert.equal(back, `https://jochiduarte.com.co/next/${path.replace('index.html', '')}#sent`);
+    assert.match(page, /<noscript>\s*<section id="sent" class="place">/);
+  }
+});
+
+test('the page leads to the lab only when it is open, and otherwise says that it is not', async () => {
+  const { address } = config.lab;
+  const [closedSite, openSite] = await Promise.all(
+    [false, true].map((isOpen) => buildSite({ ...config, lab: { address, isOpen } })),
+  );
+  for (const [path, texts] of [
+    ['index.html', english],
+    ['es/index.html', spanish],
+  ]) {
+    const closed = closedSite.get(path).toString();
+    const open = openSite.get(path).toString();
+    assert.equal(closed.includes(address), false, path);
+    assert.ok(closed.includes(`>${texts.lab.board}</text>`) && closed.includes(texts.lab.closed), path);
+    assert.ok(open.includes(`<a class="action cut" href="${address}">${texts.lab.cross}</a>`), path);
+    assert.equal(open.includes(`>${texts.lab.board}</text>`), false, path);
+  }
+});
+
+test('the phone is in the privacy policy and nowhere else', () => {
+  for (const path of PAGES) {
+    const page = readPage(path);
+    const [policy] = page.match(/<section id="privacy".*?<\/section>/s);
+    assert.equal(policy.split(config.phone).length, 2, path);
+    assert.equal(page.split(config.phone).length, 2, path);
   }
 });
 

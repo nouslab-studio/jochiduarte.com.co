@@ -19,10 +19,13 @@ export default [
     files: ['src/js/**/*.js'],
     languageOptions: {
       globals: readonly([
+        'AbortSignal',
         'addEventListener',
         'clearInterval',
         'clearTimeout',
         'document',
+        'fetch',
+        'FormData',
         'localStorage',
         'location',
         'matchMedia',
@@ -36,7 +39,20 @@ export default [
   },
   {
     files: ['scripts/**/*.mjs', 'test/**/*.mjs', 'eslint.config.mjs'],
-    languageOptions: { globals: readonly(['Buffer', 'Event', 'EventTarget', 'URL', 'console', 'process']) },
+    languageOptions: {
+      globals: readonly([
+        'AbortSignal',
+        'Buffer',
+        'console',
+        'DOMException',
+        'Event',
+        'EventTarget',
+        'process',
+        'Response',
+        'setTimeout',
+        'URL',
+      ]),
+    },
     // The build speaks to whoever runs it.
     rules: { ...RULES, 'no-console': 'off' },
   },
