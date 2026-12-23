@@ -65,12 +65,13 @@ async function openPage(t) {
     globalThis.location.hash = '#room';
     visitor.dispatchEvent(new Event('hashchange'));
   };
-  const isEnterStopped = (repeat) => {
+  /** Presses Enter and says if the browser is left to do its part, such as following a link. */
+  const pressEnter = (target, repeat = false) => {
     const event = Object.assign(new Event('keydown', { cancelable: true }), { key: 'Enter', repeat });
-    visitor.dispatchEvent(event);
-    return event.defaultPrevented;
+    Object.defineProperty(event, 'target', { value: target });
+    return visitor.dispatchEvent(event);
   };
-  return { ...elements, goToRoom, isEnterStopped };
+  return { ...elements, goToRoom, pressEnter };
 }
 
 function openEntrance(t, { isCalm = false } = {}) {
@@ -205,14 +206,18 @@ test('the signs that lead nowhere yet say so, and the answer is gone on the next
 });
 
 test('whoever takes the CV is answered where they are, and holding Enter takes it once', async (t) => {
-  const { answers, goToRoom, hint, isEnterStopped, takeCv } = await openPage(t);
+  const { answers, command, goToRoom, hint, pressEnter, takeCv } = await openPage(t);
   takeCv.dispatchEvent(new Event('click'));
   assert.equal(hint.textContent, 'yours');
   t.mock.timers.tick(IDLE_MS);
   assert.equal(hint.textContent, 'idle');
-  assert.deepEqual([isEnterStopped(false), isEnterStopped(true)], [false, true]);
+  assert.deepEqual([pressEnter(takeCv), pressEnter(takeCv, true)], [true, false]);
+  command.value = 'ls';
+  pressEnter(command);
+  pressEnter(command, true);
+  assert.equal(hint.textContent, 'unknown');
   goToRoom();
-  assert.deepEqual([isEnterStopped(false), isEnterStopped(true)], [false, true]);
+  assert.deepEqual([pressEnter(takeCv), pressEnter(takeCv, true)], [true, false]);
   takeCv.dispatchEvent(new Event('click'));
   assert.deepEqual(
     answers.map(({ textContent }) => textContent),
