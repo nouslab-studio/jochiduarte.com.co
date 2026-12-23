@@ -1,0 +1,163 @@
+@font-face {
+  font-family: Outfit;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../fonts/outfit-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-weight: 100 800;
+  font-display: swap;
+  src: url('../fonts/jetbrains-mono-latin.woff2') format('woff2');
+}
+
+/* Always night: the room is dark until the visitor turns the light on. */
+:root {
+  color-scheme: dark;
+  --night: #07050d;
+  --panel: #120d1e;
+  --ink: #fff;
+  --ink-on-white: #16101f;
+  --violet: #7c3aed;
+  --glow: #b794ff;
+  --side: max(4vw, 16px, env(safe-area-inset-left), env(safe-area-inset-right));
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--ink);
+  font:
+    500 17px/1.45 Outfit,
+    system-ui,
+    sans-serif;
+  overflow: hidden;
+}
+
+h1,
+p {
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--glow);
+  outline-offset: 3px;
+}
+
+/* Everything is measured against the stage, so it adapts to the window and not to the device. */
+.stage {
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  container-type: size;
+}
+
+.stage::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  height: 110px;
+  background: linear-gradient(#07050dcc, #07050d00);
+  pointer-events: none;
+}
+
+.header {
+  position: absolute;
+  z-index: 6;
+  inset: 0 0 auto;
+  padding: 24px var(--side);
+  pointer-events: none;
+}
+
+.header h1 {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.08;
+}
+
+/* Cut corners and a violet edge, like the letter on his cap. */
+.cut {
+  --cut: 12px;
+  --edge: var(--violet);
+  --fill: var(--panel);
+  position: relative;
+  isolation: isolate;
+}
+
+.cut::before,
+.cut::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--edge);
+  clip-path: polygon(
+    var(--cut) 0,
+    calc(100% - var(--cut)) 0,
+    100% var(--cut),
+    100% calc(100% - var(--cut)),
+    calc(100% - var(--cut)) 100%,
+    var(--cut) 100%,
+    0 calc(100% - var(--cut)),
+    0 var(--cut)
+  );
+}
+
+.cut::after {
+  inset: 4px;
+  --cut: 10px;
+  background: var(--fill);
+}
+
+.action {
+  --fill: #fff;
+  min-height: 44px;
+  padding: 14px 28px;
+  color: var(--ink-on-white);
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.action:hover {
+  --fill: #eadfff;
+}
+
+@container (max-width: 430px) {
+  .header h1 {
+    font-size: 17px;
+  }
+
+  .action {
+    padding: 12px 20px;
+    font-size: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

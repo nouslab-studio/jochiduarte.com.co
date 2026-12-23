@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Jochi Duarte</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <link rel="preload" href="assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="assets/styles/base.css" />
+    <link rel="stylesheet" href="assets/styles/scene.css" />
+    <link rel="stylesheet" href="assets/styles/entrance.css" />
+    <script type="application/json" id="texts">
+      {"language":"es","name":"Jochi Duarte","entrance":{"line":"sudo open cv","command":"Comando","enter":"Entrar","room":"Mi cuarto de noche, casi a oscuras. Soy una silueta contra la luz de mis pantallas.","turningOn":"Ya prendo la luz.","idle":"¿Entras o te quedas mirando el cursor?","denied":"Permiso denegado. Aquí las cosas se piden con sudo.","unknown":"No conozco ese comando."},"room":{"room":"Mi cuarto con la luz encendida. Estoy en mi silla y te guiño un ojo.","greeting":"Llegaste. Pasa."}}
+    </script>
+    <script type="module" src="assets/js/main.js"></script>
+  </head>
+  <body>
+    <main id="stage" class="stage">
+      <div class="scene">
+        <img id="view" src="assets/img/room-off.webp" width="1520" height="2010" alt="Mi cuarto de noche, casi a oscuras. Soy una silueta contra la luz de mis pantallas." />
+        <img id="light" class="light" src="assets/img/room-on.webp" width="1520" height="2010" alt="" />
+        <p id="greeting" class="bubble greeting cut" role="status"></p>
+      </div>
+      <div class="shade"></div>
+
+      <header class="header">
+        <h1>Jochi Duarte</h1>
+      </header>
+
+      <div class="entrance">
+        <div class="line">
+          <span class="prompt" aria-hidden="true"></span>
+          <div class="typed">
+            <input
+              id="command"
+              aria-label="Comando"
+              value="sudo open cv"
+              maxlength="24"
+              autocomplete="off"
+              autocapitalize="off"
+              autocorrect="off"
+              spellcheck="false"
+              enterkeyhint="go"
+            />
+            <i id="caret" class="caret"></i>
+          </div>
+        </div>
+        <button id="enter" class="action cut" type="button">Entrar</button>
+        <p id="hint" class="hint" role="status"></p>
+      </div>
+    </main>
+  </body>
+</html>

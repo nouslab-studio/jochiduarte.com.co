@@ -1,0 +1,29 @@
+name: Checks
+
+on: pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      FORMATTED: src scripts test package.json eslint.config.mjs .prettierrc.json .github
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: Tests
+        run: node --test
+      - name: The built site is up to date
+        run: node scripts/build.mjs --check
+      - name: Lint
+        run: npx --yes eslint@10.17.0 src scripts test eslint.config.mjs
+      - name: Format
+        run: npx --yes prettier@3.10.3 --check $FORMATTED
+      - name: Show what the formatter would change
+        if: failure()
+        run: npx --yes prettier@3.10.3 --write $FORMATTED && git diff
