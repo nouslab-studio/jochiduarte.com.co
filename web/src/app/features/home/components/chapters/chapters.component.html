@@ -1,0 +1,71 @@
+<fieldset class="chapters">
+  <legend class="visually-hidden" i18n="@@chapters.legend">What is in the workshop</legend>
+  <input
+    class="chapter-radio"
+    type="radio"
+    name="chapter"
+    id="chapter-work"
+    value="work"
+    autocomplete="off"
+    (click)="onChoose($event)"
+  /><label for="chapter-work" i18n="@@chapters.work">Work</label>
+  <input
+    class="chapter-radio"
+    type="radio"
+    name="chapter"
+    id="chapter-django"
+    value="django"
+    autocomplete="off"
+    (click)="onChoose($event)"
+  /><label for="chapter-django" i18n="@@chapters.django">Django</label>
+  <input
+    class="chapter-radio"
+    type="radio"
+    name="chapter"
+    id="chapter-sudo"
+    value="sudo"
+    autocomplete="off"
+    (click)="onChoose($event)"
+  /><label for="chapter-sudo" i18n="@@chapters.sudo">Sudo</label>
+  <input
+    class="chapter-radio"
+    type="radio"
+    name="chapter"
+    id="chapter-nouslab"
+    value="nouslab"
+    autocomplete="off"
+    (click)="onChoose($event)"
+  /><label for="chapter-nouslab" i18n="@@chapters.nouslab">NousLab</label>
+</fieldset>
+<div class="captions" aria-live="polite">
+  <p class="caption" data-chapter="work">
+    <span i18n="@@captions.work"
+      >At CleverTap I lead the most complex implementations in Latin America. Before that, I coded apps like
+      Nequi.</span
+    >
+  </p>
+  <p class="caption" data-chapter="django">
+    <span i18n="@@captions.django"
+      >This is Django, my dog. Follow him on
+      <a [href]="config.djangoAddress" target="_blank" rel="noopener"
+        >Instagram<span class="visually-hidden"> (opens in a new tab)</span></a
+      >.</span
+    >
+  </p>
+  <p class="caption" data-chapter="sudo">
+    <span i18n="@@captions.sudo"
+      >Sudo is me, animated. The making-of is on
+      <a [href]="config.sudoAddress" target="_blank" rel="noopener"
+        >Instagram<span class="visually-hidden"> (opens in a new tab)</span></a
+      >.</span
+    >
+  </p>
+  <p class="caption" data-chapter="nouslab">
+    <span i18n="@@captions.nouslab"
+      >What’s under the cloth comes from NousLab, my lab for apps, games and stories.
+      <a [href]="config.nouslabAddress" target="_blank" rel="noopener"
+        >See NousLab<span class="visually-hidden"> (opens in a new tab)</span></a
+      ></span
+    >
+  </p>
+</div>

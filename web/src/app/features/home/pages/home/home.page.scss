@@ -1,4 +1,13 @@
 // The scene and what is touched over it, as they were approved. Its values with a name are in src/styles/_tokens.scss.
+
+// The elements that Angular adds around each piece have no box: the layout counts on who is a direct child of whom.
+app-chapters,
+app-links,
+app-pause-button,
+app-scene {
+  display: contents;
+}
+
 .scene,
 .chapters,
 .cv {
