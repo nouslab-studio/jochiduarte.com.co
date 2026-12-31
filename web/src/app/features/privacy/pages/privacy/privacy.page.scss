@@ -1,5 +1,14 @@
 // Privacy: the same shutter, closed, and under it a light sheet to read. /scene/blind.webp is a piece of the shutter that
 // repeats without a seam.
+// The hosts add no box: the header and the sheet hang from the body, and the button is one more piece of the row.
+app-privacy-page,
+.row app-language-link {
+  display: contents;
+}
+// As in the approved design, the button goes to the far end of the row.
+.language {
+  margin-left: auto;
+}
 html,
 body {
   background: var(--paper);
