@@ -1,0 +1,128 @@
+import { describe, expect, it } from 'vitest';
+import { joinSite, listBroken, listHeavy, listLeaks, listWrongCvs, weigh } from './publish-folder.mjs';
+
+const CV = 'assets/cv/jose-luis-duarte-cv.pdf';
+const files = (entries) => new Map(Object.entries(entries).map(([path, text]) => [path, Buffer.from(text)]));
+
+const HOME =
+  '<link href="styles.css"><script src="main.js"></script><a href="privacy/"></a><a href="/assets/cv/jose-luis-duarte-cv.pdf"></a>';
+const PRIVACY = '<a href="mailto:me@example.com"></a><a href="tel:+570000000"></a>';
+
+const built = (changes = {}) =>
+  files({
+    'index.html': HOME,
+    'main.js': 'home',
+    'styles.css': '',
+    'privacy/index.html': PRIVACY,
+    'es/index.html': HOME,
+    'es/main.js': 'casa',
+    'es/styles.css': '',
+    'es/privacy/index.html': PRIVACY,
+    'index.csr.html': '',
+    'es/index.csr.html': '',
+    [CV]: 'cv',
+    [`es/${CV}`]: 'cv',
+    ...changes,
+  });
+
+const join = (changes = {}) =>
+  joinSite({
+    built: built(changes.built),
+    copied: new Set([CV]),
+    moved: new Map(),
+    before: new Map(),
+    ...changes.parts,
+  });
+
+describe('joinSite', () => {
+  it('leaves once what both languages share, and out what only a server uses', () => {
+    const paths = [...join().keys()];
+    expect(paths).toContain(CV);
+    expect(paths).not.toContain(`es/${CV}`);
+    expect(paths.filter((path) => path.endsWith('.csr.html'))).toEqual([]);
+    expect(paths).toContain('es/main.js');
+  });
+
+  it('gives the CV in its two addresses', () => {
+    const site = join();
+    expect(listWrongCvs(site, Buffer.from('cv'))).toEqual([]);
+    expect(listWrongCvs(site, Buffer.from('another'))).toHaveLength(2);
+  });
+
+  it('adds the pages of the old addresses, and never over a page of the site', () => {
+    const site = join({ parts: { moved: new Map([['en/index.html', 'moved']]) } });
+    expect(site.get('en/index.html').toString()).toBe('moved');
+    expect(() => join({ parts: { moved: new Map([['es/index.html', 'moved']]) } })).toThrow('es/index.html');
+  });
+
+  it('keeps the files of the site of before, and never over those of this one', () => {
+    const before = files({ 'js/main.js': 'before', 'cv/jose-luis-duarte-cv.pdf': 'old cv' });
+    const site = join({ parts: { before } });
+    expect(site.get('assets/js/main.js').toString()).toBe('before');
+    expect(site.get(CV).toString()).toBe('cv');
+  });
+});
+
+describe('listBroken', () => {
+  it('finds nothing in a whole site', () => {
+    expect(listBroken(join())).toEqual([]);
+  });
+
+  it.each([
+    ['a script', { 'es/index.html': '<script src="gone.js"></script>' }, 'es/gone.js'],
+    ['one size of a picture', { 'index.html': '<img srcset="/scene/a.webp 1w, /scene/b.webp 2w">' }, 'scene/b.webp'],
+    [
+      'the picture of a shared link',
+      { 'index.html': '<meta content="https://jochiduarte.com.co/share/en.jpg">' },
+      'share/en.jpg',
+    ],
+    [
+      'what the styles name',
+      { 'index.html': '<style>a{background:url(/scene/blind.webp)}</style>' },
+      'scene/blind.webp',
+    ],
+  ])('finds %s that is not there', (_, changes, path) => {
+    expect(listBroken(join({ built: changes })).join()).toContain(path);
+  });
+
+  it('finds a page that is not there', () => {
+    const site = join();
+    site.delete('es/privacy/index.html');
+    expect(listBroken(site)).toContain('there is no es/privacy/index.html');
+  });
+});
+
+describe('listLeaks', () => {
+  it('lets the e-mail and the phone be in the privacy page', () => {
+    expect(listLeaks(join())).toEqual([]);
+  });
+
+  it.each([
+    ['the page', { 'index.html': `${HOME}+570000000` }, 'index.html'],
+    ['its code', { 'es/main.js': 'me@example.com' }, 'es/main.js'],
+    ['the CV', { [CV]: '+570000000' }, CV],
+  ])('finds them in %s of the main screen', (_, changes, path) => {
+    expect(listLeaks(join({ built: changes }))).toEqual([`${path} has the e-mail or the phone`]);
+  });
+
+  it('lets the CV have the e-mail', () => {
+    expect(listLeaks(join({ built: { [CV]: 'mailto:me@example.com' } }))).toEqual([]);
+  });
+
+  it('says so when it does not know what to look for', () => {
+    expect(listLeaks(join({ built: { 'privacy/index.html': '' } }))).toHaveLength(1);
+  });
+});
+
+describe('weigh and listHeavy', () => {
+  it('adds up what one visitor downloads', () => {
+    const scene = { 'scene/backdrop-tall.webp': '12345', 'scene/jochi.webp': '123', 'scene/shutter-wide.webp': '1' };
+    const gestures = { 'gestures/a.mov': '1234', 'gestures/a.webm': '12', 'gestures/b.webm': '1' };
+    const weights = weigh(join({ built: { ...scene, ...gestures } }));
+    expect(weights).toEqual({ phoneLayers: 8, computerLayers: 4, gestures: 4, codeAndLetters: 4 });
+  });
+
+  it('says what is over its limit', () => {
+    expect(listHeavy({ a: 10, b: 11 }, { a: 10, b: 10 })).toEqual(['b weighs 11 bytes, and its limit is 10']);
+  });
+});
