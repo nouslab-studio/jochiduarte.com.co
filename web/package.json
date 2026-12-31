@@ -9,6 +9,7 @@
     "start": "ng serve",
     "build": "node --import ./scripts/letter-case.mjs node_modules/@angular/cli/bin/ng.js build",
     "publish:folder": "node scripts/publish.mjs",
+    "site": "npm run build && npm run publish:folder",
     "test": "ng test --watch=false",
     "test:scripts": "vitest run scripts",
     "e2e": "playwright test",

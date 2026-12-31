@@ -17,9 +17,8 @@ and in Spanish at `/es/`. It needs the Node version of `web/.nvmrc`. Inside `web
 
 - `npm ci --ignore-scripts` installs what it needs, and `npm start` opens it while it is edited.
 - `npm test` and `npm run test:scripts` run the tests, and `npm run lint` checks the style.
-- `npm run build` and then `npm run publish:folder` leave in `web/dist/publish` everything that is published: the site, a
-  page for each old address, and the files that the site of before still asks for. It stops when something is missing or
-  too heavy.
+- `npm run site` builds it and leaves in `web/dist/publish` everything that is published: the site, a page for each old
+  address, and the files that the site of before still asks for. It stops when something is missing or too heavy.
 - `npm run e2e` tests that folder in real browsers. It runs in GitHub with each pull request.
 - The texts are in `web/src/locale/`, one file for each language.
 
