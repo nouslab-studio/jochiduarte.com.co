@@ -1,0 +1,4 @@
+// The button stands in the row of each page as if its host were not there. How it looks is in `src/styles/_button.scss`.
+:host {
+  display: contents;
+}
