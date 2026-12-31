@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <!-- Images are allowed only for the icon, which browsers ask for on their own. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src 'self'; script-src '{{scriptHash}}'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Jochi Duarte</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <!-- Served for any address that does not exist, however deep, so where it leads starts at the root. -->
+    <script>
+      location.replace(/^\/es(\/|$)/.test(location.pathname) ? '{{spanishHome}}' : '{{englishHome}}');
+    </script>
+    <noscript><meta http-equiv="refresh" content="0; url={{englishHome}}" /></noscript>
+    <style>
+      html {
+        background: #0b1a21;
+        color-scheme: dark;
+        font:
+          1.0625rem/1.35 system-ui,
+          sans-serif;
+      }
+
+      a {
+        display: inline-block;
+        padding: 0.75rem;
+        color: #ffc25e;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Both languages, because without scripts nobody knows which one was wanted. -->
+    <p><a href="{{englishHome}}" lang="en" hreflang="en">{{englishText}}</a></p>
+    <p><a href="{{spanishHome}}" lang="es" hreflang="es">{{spanishText}}</a></p>
+  </body>
+</html>
