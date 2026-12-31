@@ -52,6 +52,8 @@ body {
   padding-block: 2.5rem max(2rem, var(--inset-bottom));
   font-size: var(--size-base);
   line-height: 1.6;
+  // With the letters at twice their size, a long word does not push the page sideways.
+  overflow-wrap: break-word;
 }
 .sheet h1 {
   font-weight: 800;

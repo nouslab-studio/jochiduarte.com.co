@@ -25,6 +25,8 @@ describe('LinksComponent', () => {
     expect(cv?.hasAttribute('target')).toBe(false);
     expect(cv?.querySelector('strong')?.textContent).toBe('Download my CV');
     expect(cv?.querySelector('span')?.textContent).toBe('PDF');
+    // A screen reader says two words, not one.
+    expect(cv?.textContent?.trim()).toBe('Download my CV PDF');
   });
 
   it('leads to LinkedIn and Instagram in another tab, and to the privacy page in the same one', async () => {
