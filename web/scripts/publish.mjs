@@ -4,7 +4,15 @@ import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildMovedPages } from './moved.mjs';
-import { joinSite, listBroken, listHeavy, listLeaks, listWrongCvs, weigh } from './publish-folder.mjs';
+import {
+  joinSite,
+  listBlockedScripts,
+  listBroken,
+  listHeavy,
+  listLeaks,
+  listWrongCvs,
+  weigh,
+} from './publish-folder.mjs';
 
 const inside = (path) => fileURLToPath(new URL(path, import.meta.url));
 const BUILT = inside('../dist/web/browser');
@@ -50,6 +58,7 @@ const weights = weigh(site);
 const wrong = [
   ...listBroken(site),
   ...listLeaks(site),
+  ...listBlockedScripts(site),
   ...listWrongCvs(site, await readFile(APPROVED_CV)),
   ...listHeavy(weights),
 ];

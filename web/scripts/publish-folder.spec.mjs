@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { joinSite, listBroken, listHeavy, listLeaks, listWrongCvs, weigh } from './publish-folder.mjs';
+import {
+  joinSite,
+  listBlockedScripts,
+  listBroken,
+  listHeavy,
+  listLeaks,
+  listWrongCvs,
+  weigh,
+} from './publish-folder.mjs';
 
 const CV = 'assets/cv/jose-luis-duarte-cv.pdf';
 const files = (entries) => new Map(Object.entries(entries).map(([path, text]) => [path, Buffer.from(text)]));
@@ -111,6 +119,19 @@ describe('listLeaks', () => {
 
   it('says so when it does not know what to look for', () => {
     expect(listLeaks(join({ built: { 'privacy/index.html': '' } }))).toHaveLength(1);
+  });
+});
+
+describe('listBlockedScripts', () => {
+  it('lets the files of the site and the data of Angular be', () => {
+    const data = '<script id="ng-state" type="application/json">{}</script>';
+    expect(listBlockedScripts(join({ built: { 'index.html': `${HOME}${data}` } }))).toEqual([]);
+  });
+
+  it('finds the scripts that the policy of the page blocks', () => {
+    const scripts = '<script type="text/javascript" id="a">start()</script><script>start()</script>';
+    const found = listBlockedScripts(join({ built: { 'es/index.html': `${HOME}${scripts}` } }));
+    expect(found).toEqual(['es/index.html has a script inside, and its policy blocks it']);
   });
 });
 

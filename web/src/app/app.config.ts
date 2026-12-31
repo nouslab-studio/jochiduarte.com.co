@@ -1,6 +1,6 @@
 import { LocationStrategy, TrailingSlashPathLocationStrategy } from '@angular/common';
 import { type ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
-import { provideClientHydration, withI18nSupport } from '@angular/platform-browser';
+import { provideClientHydration, withI18nSupport, withNoIncrementalHydration } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
 import { routes } from './app.routes';
 
@@ -9,7 +9,9 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
-    provideClientHydration(withI18nSupport()),
+    // Angular would write scripts inside the page to wake it up by parts, and the policy of the page blocks them. Here
+    // nothing needs it: choosing works without Angular, and the pause button waits for it.
+    provideClientHydration(withI18nSupport(), withNoIncrementalHydration()),
     // GitHub Pages serves /privacy/ from its folder: the address keeps its slash.
     { provide: LocationStrategy, useClass: TrailingSlashPathLocationStrategy },
   ],

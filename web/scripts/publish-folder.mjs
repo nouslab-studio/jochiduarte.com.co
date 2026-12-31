@@ -84,6 +84,14 @@ export function listLeaks(site) {
     .map((path) => `${path} has the e-mail or the phone`);
 }
 
+/** The pages with a script written inside: their own policy only lets the files of the site run, so it would do nothing. */
+export function listBlockedScripts(site) {
+  const isBlocked = ([, attributes]) => !/\ssrc=|type="application\/json"/.test(attributes);
+  return [...HOMES, ...PRIVACY_PAGES]
+    .filter((page) => [...read(site, page).matchAll(/<script\b([^>]*)>/g)].some(isBlocked))
+    .map((page) => `${page} has a script inside, and its policy blocks it`);
+}
+
 /** Whether the approved CV is what both of its addresses give. */
 export function listWrongCvs(site, approved) {
   return [CV, OLD_CV]
