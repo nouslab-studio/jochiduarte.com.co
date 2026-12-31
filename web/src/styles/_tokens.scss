@@ -1,0 +1,71 @@
+// The approved design’s values, by role. No other file names a colour or a size of its own that is here.
+:root {
+  // Colours by role: at night, over the scene.
+  --night: #070d12;
+  --paint: #f7e8c9;
+  --caption: #ffe6ad;
+  --text: #ece4d6;
+  --text-soft: #c3bbad;
+  --bulb: #ffc25e;
+  --bulb-light: #ffcf80;
+  --ember: rgb(255 194 94 / 0.7);
+  --on-bulb: #1b1206;
+  --shade: rgb(7 13 18 / 0.8);
+  --underline: rgb(236 228 214 / 0.45);
+  --glass: rgb(7 16 22 / 0.66);
+  --glass-light: rgb(18 38 48 / 0.85);
+  --glass-edge: rgb(255 238 208 / 0.2);
+
+  // Colours of what is read over a light page: privacy.
+  --paper: #fafaf8;
+  --ink: #1b2226;
+  --ink-soft: #4f5a60;
+  --metal: #1d5566;
+  --rule: rgb(27 34 38 / 0.16);
+  --shutter: #1c3a45;
+  --gap-light: rgb(255 178 74 / 0.45);
+
+  // The icon (public/favicon.svg) uses --bulb and these two. The second is also the colour of the browser’s bar.
+  --icon-shutter: #2b6071;
+  --icon-night: #0b1a21;
+
+  // Letter.
+  --letter: 'Bricolage Grotesque', system-ui, sans-serif;
+  --size-small: 0.9375rem;
+  --size-base: 1.0625rem;
+  --size-caption: 1.0625rem;
+  --size-name: 1.875rem;
+  --size-title: 3rem;
+  --size-lead: 1.375rem;
+  --size-part: 1.25rem;
+  --size-note: 1rem;
+
+  // Space, corner and touch.
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --corner: 0.75rem;
+  --touch: 2.75rem;
+
+  // What a phone covers with its edge or its camera.
+  --inset-top: env(safe-area-inset-top, 0px);
+  --inset-right: env(safe-area-inset-right, 0px);
+  --inset-bottom: env(safe-area-inset-bottom, 0px);
+  --inset-left: env(safe-area-inset-left, 0px);
+
+  // Times and curves.
+  --fast: 160ms;
+  --light-time: 420ms;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-move: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+@media (orientation: landscape) {
+  :root {
+    --size-small: 1rem;
+    --size-base: 1.125rem;
+    --size-caption: 1.125rem;
+  }
+}

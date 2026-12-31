@@ -63,7 +63,8 @@ test('the root has the site and what builds it, and nothing else', async () => {
   const built = new Set([...site.keys()].map((path) => path.split('/')[0]));
   const names = await readdir(new URL('..', import.meta.url));
   const others = names.filter((name) => !name.startsWith('.') && !built.has(name));
-  const work = ['CNAME', 'README.md', 'eslint.config.mjs', 'package.json', 'scripts', 'src', 'test'];
+  // `web` is the new site, which GitHub builds apart: this one never touches it.
+  const work = ['CNAME', 'README.md', 'eslint.config.mjs', 'package.json', 'scripts', 'src', 'test', 'web'];
   assert.deepEqual(others.sort(), work);
 });
 

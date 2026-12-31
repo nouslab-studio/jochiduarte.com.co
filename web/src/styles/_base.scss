@@ -1,0 +1,55 @@
+// What every page has: the reset, the letter, the links and what the keyboard shows.
+* {
+  box-sizing: border-box;
+  margin: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+// Two quick touches neither zoom the page nor select its text.
+a,
+button,
+label {
+  touch-action: manipulation;
+}
+
+html {
+  background: var(--night);
+  color: var(--text);
+  font: 400 100%/1.35 var(--letter);
+  -webkit-text-size-adjust: 100%;
+}
+
+// The pages ask the width of the body, in rem: that way larger text also changes the layout.
+body {
+  container-type: inline-size;
+}
+
+a {
+  color: inherit;
+}
+
+svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+:focus-visible {
+  outline: 3px solid var(--bulb);
+  outline-offset: 2px;
+  border-radius: 0.4rem;
+}
