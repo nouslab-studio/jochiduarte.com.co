@@ -51,6 +51,8 @@ jobs:
         run: npm ci --ignore-scripts
       - name: Lint and format
         run: npm run lint
+      - name: The list of the texts says what the pages say
+        run: npm run texts && git diff --exit-code src/locale
       - name: Tests of the code
         run: npm test
       - name: Tests of the scripts

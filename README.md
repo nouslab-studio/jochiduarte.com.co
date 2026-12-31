@@ -20,7 +20,8 @@ and in Spanish at `/es/`. It needs the Node version of `web/.nvmrc`. Inside `web
 - `npm run site` builds it and leaves in `web/dist/publish` everything that is published: the site, a page for each old
   address, and the files that the site of before still asks for. It stops when something is missing or too heavy.
 - `npm run e2e` tests that folder in real browsers. It runs in GitHub with each pull request.
-- The texts are in `web/src/locale/`, one file for each language.
+- The English texts are in the pages, and `npm run texts` takes them out to `web/src/locale/messages.json`. The Spanish ones
+  are written in `messages.es.json`, beside it.
 
 `.github/workflows/publish.yml` publishes it, once Settings → Pages → Source says «GitHub Actions». Until then, GitHub
 Pages goes on serving the site of before from the root.

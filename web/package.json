@@ -12,6 +12,7 @@
     "site": "npm run build && npm run publish:folder",
     "test": "ng test --watch=false",
     "test:scripts": "vitest run scripts",
+    "texts": "ng extract-i18n --format json --output-path src/locale && prettier --write src/locale/messages.json",
     "e2e": "playwright test",
     "lint": "eslint . && prettier --check ."
   },

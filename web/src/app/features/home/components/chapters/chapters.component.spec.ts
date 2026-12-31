@@ -67,7 +67,7 @@ describe('ChaptersComponent', () => {
         'At CleverTap I lead the most complex implementations in Latin America. Before that, I coded apps like Nequi.',
       ],
       ['django', `This is Django, my dog. Follow him on Instagram${NEW_TAB}.`],
-      ['sudo', `Sudo is me, animated. The making-of is on Instagram${NEW_TAB}.`],
+      ['sudo', `Sudo is me, animated. The\u00a0making-of is on Instagram${NEW_TAB}.`],
       [
         'nouslab',
         `What’s under the cloth comes from NousLab, my lab for apps, games and stories. See NousLab${NEW_TAB}`,
