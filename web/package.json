@@ -10,7 +10,7 @@
     "build": "node --import ./scripts/letter-case.mjs node_modules/@angular/cli/bin/ng.js build",
     "publish:folder": "node scripts/publish.mjs",
     "test": "ng test --watch=false",
-    "test:scripts": "node --test --test-timeout=60000 \"scripts/**/*.spec.mjs\"",
+    "test:scripts": "vitest run scripts",
     "e2e": "playwright test",
     "lint": "eslint . && prettier --check ."
   },
