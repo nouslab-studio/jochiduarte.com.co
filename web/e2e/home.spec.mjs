@@ -82,6 +82,7 @@ test('the pause leaves everything still, and play lets it go on', async ({ page 
 test('is used whole with the keyboard', async ({ page, browserName, isMobile }) => {
   // Safari only goes through the links with Option and Tab, which this browser does not have.
   test.skip(browserName === 'webkit' || isMobile, 'no Tab through links');
+  await expect(page.getByRole('button', { name: 'Pause the scene' })).toBeVisible();
   const names = [];
   for (let step = 0; step < 8; step += 1) {
     await page.keyboard.press('Tab');

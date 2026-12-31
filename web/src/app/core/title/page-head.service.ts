@@ -7,8 +7,8 @@ import type { PageHead } from './page-head';
 /** The language and region that a shared link declares for each language of the site. */
 const SHARE_LOCALES: Readonly<Record<Language, string>> = { en: 'en_US', es: 'es_CO' };
 
-/** The type and size in pixels of the picture of a shared link. There is one per language, in `public/share/`. */
-const SHARE_PICTURE = { type: 'image/jpeg', width: '1200', height: '630' } as const;
+/** The type and size in pixels of the image of a shared link. There is one per language, in `public/share/`. */
+const SHARE_IMAGE = { type: 'image/jpeg', width: '1200', height: '630' } as const;
 
 /**
  * Every tag of the head that this service writes, so that the next page starts without them.
@@ -58,18 +58,18 @@ export class PageHeadService {
       { property: 'og:title', content: title },
       { property: 'og:description', content: description },
       { property: 'og:locale', content: SHARE_LOCALES[this.language] },
-      ...this.pictureTags(),
+      ...this.imageTags(),
       { name: 'twitter:card', content: 'summary_large_image' },
     ]);
   }
 
-  private pictureTags(): MetaDefinition[] {
+  private imageTags(): MetaDefinition[] {
     const alt = $localize`:@@scene.alt:At night, a workshop with its shutter half open and warm light inside. I’m sitting at the entrance with my bass, and next to me is Django, a gray French bulldog wearing headphones.`;
     return [
       { property: 'og:image', content: `${this.config.siteAddress}/share/${this.language}.jpg` },
-      { property: 'og:image:type', content: SHARE_PICTURE.type },
-      { property: 'og:image:width', content: SHARE_PICTURE.width },
-      { property: 'og:image:height', content: SHARE_PICTURE.height },
+      { property: 'og:image:type', content: SHARE_IMAGE.type },
+      { property: 'og:image:width', content: SHARE_IMAGE.width },
+      { property: 'og:image:height', content: SHARE_IMAGE.height },
       { property: 'og:image:alt', content: alt },
     ];
   }

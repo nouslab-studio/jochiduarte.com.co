@@ -14,16 +14,19 @@ const files = (entries) => new Map(Object.entries(entries).map(([path, text]) =>
 
 const HOME =
   '<link href="styles.css"><script src="main.js"></script><a href="privacy/"></a><a href="/assets/cv/jose-luis-duarte-cv.pdf"></a>';
-const PRIVACY = '<a href="mailto:me@example.com"></a><a href="tel:+570000000"></a>';
+const PRIVACY =
+  '<script src="privacy.js"></script><a href="mailto:me@example.com"></a><a href="tel:+573000000001">+57 300 000 0001</a>';
 
 const built = (changes = {}) =>
   files({
     'index.html': HOME,
     'main.js': 'home',
+    'privacy.js': 'me@example.com +573000000001',
     'styles.css': '',
     'privacy/index.html': PRIVACY,
     'es/index.html': HOME,
     'es/main.js': 'casa',
+    'es/privacy.js': 'me@example.com +573000000001',
     'es/styles.css': '',
     'es/privacy/index.html': PRIVACY,
     'index.csr.html': '',
@@ -106,14 +109,25 @@ describe('listLeaks', () => {
   });
 
   it.each([
-    ['the page', { 'index.html': `${HOME}+570000000` }, 'index.html'],
-    ['its code', { 'es/main.js': 'me@example.com' }, 'es/main.js'],
-    ['the CV', { [CV]: '+570000000' }, CV],
-  ])('finds them in %s of the main screen', (_, changes, path) => {
+    ['the main screen', { 'index.html': `${HOME}+573000000001` }, 'index.html'],
+    ['the main screen, as it is read', { 'index.html': `${HOME}+57 300 000 0001` }, 'index.html'],
+    ['the main screen, without its country', { 'es/index.html': `${HOME}(300)&nbsp;000-0001` }, 'es/index.html'],
+    ['the code of the main screen', { 'es/main.js': 'me@example.com' }, 'es/main.js'],
+    ['code that no page names', { 'chunk.js': '+573000000001' }, 'chunk.js'],
+  ])('finds them in %s', (_, changes, path) => {
     expect(listLeaks(join({ built: changes }))).toEqual([`${path} has the e-mail or the phone`]);
   });
 
-  it('lets the CV have the e-mail', () => {
+  it('finds them in the page of an old address and in a file of the site of before', () => {
+    const moved = new Map([['en/index.html', 'me@example.com']]);
+    const site = join({ parts: { moved, before: files({ 'js/main.js': '300 000 0001' }) } });
+    expect(listLeaks(site)).toEqual([
+      'en/index.html has the e-mail or the phone',
+      'assets/js/main.js has the e-mail or the phone',
+    ]);
+  });
+
+  it('leaves the CV, which has the e-mail, to be compared with the approved one', () => {
     expect(listLeaks(join({ built: { [CV]: 'mailto:me@example.com' } }))).toEqual([]);
   });
 

@@ -9,9 +9,13 @@ const UNUSED = /(^|\/)index\.csr\.html$/;
 const HOMES = ['index.html', 'es/index.html'];
 const PRIVACY_PAGES = ['privacy/index.html', 'es/privacy/index.html'];
 const REFERENCES = /(?:href|src|srcset|content|imagesrcset)="([^"]*)"/g;
+const TEXT_FILES = /\.(html|m?js|css|json|txt|xml|svg)$/;
 const STYLE_FILES = /url\(["']?([^"')]+)["']?\)/g;
 
-/** What a visitor downloads at most, in bytes. The code's is what it weighed on the day it was made, and a fifth more. */
+/**
+ * What a visitor downloads at most, in bytes: the limits that the architecture sets. The code alone has a tighter one in
+ * `angular.json`: what its first build weighed (239.4 kB) and a fifth more.
+ */
 export const LIMITS = {
   phoneLayers: 1_000_000,
   computerLayers: 1_500_000,
@@ -22,6 +26,7 @@ export const LIMITS = {
 /**
  * Everything that is published, by its path: what Angular built, the small pages of the old addresses, the files that the
  * site of before asks for and the CV in its two addresses.
+ * @throws {Error} When an old address has the path of a page of the site.
  */
 export function joinSite({ built, copied, moved, before }) {
   // Angular repeats in the folder of the other language what is the same for both.
@@ -70,17 +75,30 @@ export function listBroken(site) {
   return [...missing, ...inPages, ...inStyles];
 }
 
-/** Where the e-mail and the phone travel besides the privacy page: nowhere, or whoever gathers them finds them. */
+/** A text without what separates the digits of a phone, so that it is found however it is written. */
+const joinDigits = (text) => text.replace(/&nbsp;|&#160;|[\s().-]/g, '');
+
+/** The privacy pages and what only they use. */
+function listPrivacyFiles(site) {
+  const inHomes = new Set(HOMES.flatMap((home) => listReferences(site, home)));
+  const named = PRIVACY_PAGES.flatMap((page) => listReferences(site, page)).filter((path) => !inHomes.has(path));
+  return new Set([...PRIVACY_PAGES, ...named]);
+}
+
+/**
+ * Every file of text with the e-mail or the phone, besides those of the privacy page: whoever gathers them would find them.
+ * A PDF is not read, because its text is compressed: `listWrongCvs` compares the CV with the approved one instead.
+ */
 export function listLeaks(site) {
   const contacts = [...read(site, PRIVACY_PAGES[0]).matchAll(/href="(mailto|tel):([^"]+)"/g)];
-  const phone = contacts.find(([, kind]) => kind === 'tel')?.[2];
+  // Without the code of the country, which is not always written.
+  const phone = contacts.find(([, kind]) => kind === 'tel')?.[2].replace(/^\+57/, '');
   const email = contacts.find(([, kind]) => kind === 'mailto')?.[2];
   if (!phone || !email) return ['the privacy page does not have one e-mail and one phone'];
-  // The approved CV has the e-mail, for whoever wants to write to him.
-  const isLeaking = (path) => read(site, path).includes(phone) || (path !== CV && read(site, path).includes(email));
-  const withHome = HOMES.flatMap((home) => [home, ...listReferences(site, home)]);
-  return [...new Set(withHome)]
-    .filter((path) => !path.endsWith('privacy/') && isLeaking(path))
+  const allowed = listPrivacyFiles(site);
+  const isLeaking = (text) => text.includes(email) || joinDigits(text).includes(phone);
+  return [...site.keys()]
+    .filter((path) => TEXT_FILES.test(path) && !allowed.has(path) && isLeaking(read(site, path)))
     .map((path) => `${path} has the e-mail or the phone`);
 }
 

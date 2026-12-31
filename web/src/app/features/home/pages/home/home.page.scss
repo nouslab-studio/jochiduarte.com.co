@@ -383,9 +383,15 @@ body:has(.chapter-radio:checked) .panel::before {
   width: 100%;
   max-width: 30rem;
   margin-inline: auto;
+  // It lies over the scene, and its empty part lets the touch through.
+  pointer-events: none;
+}
+.panel > * {
+  pointer-events: auto;
 }
 
 .captions {
+  pointer-events: none;
   order: -1;
   display: grid;
   min-height: 5.6rem;
@@ -414,6 +420,7 @@ body:has(.chapter-radio:checked) .panel::before {
   position: relative;
   isolation: isolate;
   grid-area: 1 / 1;
+  pointer-events: auto;
   opacity: 0;
   visibility: hidden;
   transition:
@@ -631,6 +638,11 @@ h1 a:active {
   }
   .grooves {
     display: none;
+  }
+  // In pixels: what a finger needs between two buttons does not grow with the text.
+  .top {
+    flex-wrap: wrap;
+    gap: 8px;
   }
   .chapters,
   .cv,

@@ -33,7 +33,6 @@
     "@angular/compiler-cli": "22.3.4",
     "@angular/localize": "22.3.4",
     "@axe-core/playwright": "4.14.1",
-    "@fontsource-variable/bricolage-grotesque": "6.0.3",
     "@playwright/test": "1.66.1",
     "angular-eslint": "22.9.0",
     "eslint": "10.17.0",

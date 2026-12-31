@@ -12,7 +12,7 @@ test.describe('with a device in Spanish', () => {
   test('opens in Spanish, and stays in English once it is chosen', async ({ page, context }) => {
     await page.goto('/');
     await expect(page).toHaveURL(/\/es\/$/);
-    await expect(page.getByRole('link', { name: /Descarga mi CV|Descargar mi CV/ })).toBeVisible();
+    await expect(page.getByRole('link', { name: /Descargar mi CV/ })).toBeVisible();
     await page.locator('#other-language').click();
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     const again = await context.newPage();

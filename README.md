@@ -25,3 +25,6 @@ and in Spanish at `/es/`. It needs the Node version of `web/.nvmrc`. Inside `web
 
 `.github/workflows/publish.yml` publishes it, once Settings → Pages → Source says «GitHub Actions». Until then, GitHub
 Pages goes on serving the site of before from the root.
+
+What the site is for and how it is built (its PRD and its architecture) are kept outside this public repository, in the
+board and the folder of the project.

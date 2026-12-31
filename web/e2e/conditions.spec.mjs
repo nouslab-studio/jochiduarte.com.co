@@ -17,8 +17,12 @@ test.describe('with less motion', () => {
   test('nothing moves by itself, from the start', async ({ page }) => {
     await page.goto('/');
     await waitForScene(page);
+    // What fades once when the scene arrives is a transition, and it stays: it is what moves by itself that may not be there.
     const running = await page.evaluate(
-      () => document.getAnimations().filter((animation) => animation.playState === 'running').length,
+      () =>
+        document
+          .getAnimations()
+          .filter((animation) => animation instanceof window.CSSAnimation && animation.playState === 'running').length,
     );
     expect(running).toBe(0);
   });
