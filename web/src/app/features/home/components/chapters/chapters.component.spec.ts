@@ -62,10 +62,7 @@ describe('ChaptersComponent', () => {
     expect(host.querySelector('.captions')?.getAttribute('aria-live')).toBe('polite');
     const captions = [...host.querySelectorAll('.captions > .caption')];
     expect(captions.map((caption) => [caption.getAttribute('data-chapter'), caption.textContent])).toEqual([
-      [
-        'work',
-        'At CleverTap I lead the most complex implementations in Latin America. Before that, I coded apps like Nequi.',
-      ],
+      ['work', 'I work at CleverTap, with teams across Latin America. Before that, I was part of the Nequi app team.'],
       ['django', `This is Django, my dog. Follow him on Instagram${NEW_TAB}.`],
       ['sudo', `Sudo is me, animated. The\u00a0making-of is on Instagram${NEW_TAB}.`],
       [
