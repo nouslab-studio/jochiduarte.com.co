@@ -10,7 +10,7 @@
     "chapters.nouslab": "NousLab",
     "captions.work": "At CleverTap I lead the most complex implementations in Latin America. Before that, I coded apps like Nequi.",
     "captions.django": "This is Django, my dog. Follow him on {$START_LINK}Instagram{$START_TAG_SPAN} (opens in a new tab){$CLOSE_TAG_SPAN}{$CLOSE_LINK}.",
-    "captions.sudo": "Sudo is me, animated. The making-of is on {$START_LINK}Instagram{$START_TAG_SPAN} (opens in a new tab){$CLOSE_TAG_SPAN}{$CLOSE_LINK}.",
+    "captions.sudo": "Sudo is me, animated. Follow me on {$START_LINK}Instagram{$START_TAG_SPAN} (opens in a new tab){$CLOSE_TAG_SPAN}{$CLOSE_LINK}.",
     "captions.nouslab": "What’s under the cloth comes from NousLab, my lab for apps, games and stories. {$START_LINK}See NousLab{$START_TAG_SPAN} (opens in a new tab){$CLOSE_TAG_SPAN}{$CLOSE_LINK}",
     "cv.download": "Download my CV",
     "cv.format": "PDF",

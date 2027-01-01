@@ -14,7 +14,7 @@
     "chapters.nouslab": "NousLab",
     "captions.work": "En CleverTap dirijo las implementaciones más complejas de Latinoamérica. Antes programé apps como Nequi.",
     "captions.django": "Él es Django, mi perro. Síguelo en {$START_LINK}Instagram{$START_TAG_SPAN} (se abre en otra pestaña){$CLOSE_TAG_SPAN}{$CLOSE_LINK}.",
-    "captions.sudo": "Sudo soy yo, en versión animada. El detrás de cámaras va en {$START_LINK}Instagram{$START_TAG_SPAN} (se abre en otra pestaña){$CLOSE_TAG_SPAN}{$CLOSE_LINK}.",
+    "captions.sudo": "Sudo soy yo, en versión animada. Sígueme en {$START_LINK}Instagram{$START_TAG_SPAN} (se abre en otra pestaña){$CLOSE_TAG_SPAN}{$CLOSE_LINK}.",
     "captions.nouslab": "Lo que hay bajo la tela sale de NousLab, mi laboratorio de apps, juegos e historias. {$START_LINK}Ver NousLab{$START_TAG_SPAN} (se abre en otra pestaña){$CLOSE_TAG_SPAN}{$CLOSE_LINK}",
     "cv.download": "Descargar mi CV",
     "cv.format": "PDF, en inglés",
