@@ -1,0 +1,12 @@
+<a class="cv" [href]="cvAddress" download>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" /></svg>
+  <strong i18n="@@cv.download">Download my CV</strong>&ngsp;<span i18n="@@cv.format">PDF</span>
+</a>
+<nav class="links">
+  @for (network of networks; track network.address) {
+    <a [href]="network.address" target="_blank" rel="noopener"
+      >{{ network.name }}<span class="visually-hidden" i18n="@@links.newTab"> (opens in a new tab)</span></a
+    >
+  }
+  <a href="privacy/" i18n="@@links.privacy">Privacy</a>
+</nav>

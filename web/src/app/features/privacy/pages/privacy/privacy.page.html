@@ -1,0 +1,68 @@
+<header class="blind">
+  <div class="row">
+    <a class="name" href="./">{{ ownerName }}</a>
+    <app-language-link path="privacy/" />
+  </div>
+</header>
+<main class="sheet">
+  <h1 i18n="@@privacy.title">Privacy</h1>
+  <p class="lead" i18n="@@privacy.lead">This site doesn’t store your data, use cookies or count visits.</p>
+  <h2 i18n="@@privacy.visit.title">When you visit</h2>
+  <p i18n="@@privacy.visit.host">
+    GitHub hosts the site and records the IP address of whoever visits it, for security.
+  </p>
+  <p i18n="@@privacy.visit.language">
+    If you switch the language, your choice is saved on your device and never leaves it.
+  </p>
+  <h2 i18n="@@privacy.form.title">If you wrote to me through the old form</h2>
+  <p i18n="@@privacy.form.copies">
+    Your name, your email and your message are still in my email, hosted by Google, and in Web3Forms, the service that
+    delivered it to me. It’s a company from India with servers in the United States and other countries.
+  </p>
+  <p i18n="@@privacy.form.web3forms">
+    Web3Forms keeps its copy for up to three years, with your IP address, your browser, the time and the page you wrote
+    from. To stop spam, it passed your IP address and your email to two filters, CleanTalk and Akismet.
+  </p>
+  <p i18n="@@privacy.form.use">
+    I only use your data to write back to you. I keep it in my email for as long as I need it for that and to keep the
+    conversation going. I don’t give it to anyone else or use it for advertising.
+  </p>
+  <p i18n="@@privacy.form.delete">
+    To have it deleted sooner, write to me: I’ll delete it from my email and ask Web3Forms to delete its copy.
+  </p>
+  <h2 i18n="@@privacy.rights.title">Your rights</h2>
+  <p i18n="@@privacy.rights.list">
+    You can see your data free of charge, correct it, ask me to delete it, withdraw your permission to use it, know how
+    I have used it, or ask me for proof that you gave me that permission.
+  </p>
+  <p i18n="@@privacy.rights.answer">
+    Write to me with your name and what you need. I answer a question within 10 business days, and a claim, such as
+    correcting or deleting, within 15. If I need longer I’ll tell you why: at most 5 more business days for a question
+    and 8 for a claim.
+  </p>
+  <p i18n="@@privacy.rights.complain">
+    If you’re still not satisfied after that, you can complain to Colombia’s data protection authority, the
+    Superintendencia de Industria y Comercio.
+  </p>
+  <h2 i18n="@@privacy.contact.title">Who answers</h2>
+  <p i18n="@@privacy.contact.who">
+    Jose Luis Duarte Mesa, in Bogotá, Colombia. I handle anything about your data myself.
+  </p>
+  <ul class="contact">
+    <li>
+      <a [href]="'mailto:' + email">{{ email }}</a>
+    </li>
+    <li>
+      <a [href]="'tel:' + phone.dialled">{{ phone.shown }}</a>
+    </li>
+  </ul>
+  <p class="note" i18n="@@privacy.note">
+    In effect since December 31, 2026. It follows Colombia’s Law 1581 of 2012 and Decree 1377 of 2013. If something
+    changes, the new version goes here with its date. If I ever want to use your data for something else, I’ll ask you
+    again.
+  </p>
+  <a class="back" href="./">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6" /></svg>
+    <ng-container i18n="@@privacy.back">Back to the workshop</ng-container>
+  </a>
+</main>

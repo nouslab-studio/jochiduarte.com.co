@@ -1,0 +1,92 @@
+name: Publish
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One publication at a time, and the one under way is never cut in half.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  # The same steps as the job `web` of checks.yml: what changes here changes there.
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      build_type: ${{ steps.pages.outputs.build_type }}
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      # While GitHub Pages still publishes from the branch, deploying would fail: that run tests and builds only.
+      - name: Ask how GitHub Pages publishes this site
+        id: pages
+        # The code is not checked out yet, so web/ does not exist.
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          build_type=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type)
+          echo "build_type=$build_type" >> "$GITHUB_OUTPUT"
+          if [ "$build_type" != workflow ]; then
+            echo "::notice::Not published: GitHub Pages still publishes from a branch. Change it in Settings, Pages," \
+              "Source, to GitHub Actions, and run this workflow by hand."
+          fi
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: web/.nvmrc
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Install what package-lock.json says
+        run: npm ci --ignore-scripts
+      - name: Lint and format
+        run: npm run lint
+      - name: The list of the texts says what the pages say
+        run: npm run texts && git diff --exit-code src/locale
+      - name: Tests of the code
+        run: npm test
+      - name: Tests of the scripts
+        run: npm run test:scripts
+      - name: Build
+        run: npm run build
+      - name: The folder to publish, whole and within its weight
+        run: npm run publish:folder
+      - name: Install the browsers
+        run: npx playwright install --with-deps chromium webkit firefox
+      - name: Tests in the browsers
+        id: e2e
+        run: npm run e2e
+      - name: Keep the report of the browser tests
+        if: failure() && steps.e2e.outcome == 'failure'
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report
+          path: web/playwright-report
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: web/dist/publish
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.build_type == 'workflow'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v5
+        id: deployment

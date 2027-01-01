@@ -1,0 +1,86 @@
+<div class="scene">
+  <!-- Two scenes, by the shape of the window: each device downloads only its own. -->
+  <picture>
+    <source
+      media="(orientation: landscape)"
+      srcset="/scene/backdrop-wide-small.webp 1600w, /scene/backdrop-wide.webp 2752w"
+      sizes="max(100vw, 180vh)"
+      width="2752"
+      height="1536"
+    />
+    <img
+      class="layer backdrop"
+      src="/scene/backdrop-tall.webp"
+      srcset="/scene/backdrop-tall-small.webp 1024w, /scene/backdrop-tall.webp 1536w"
+      sizes="max(100vw, 128vh - 39rem)"
+      width="1536"
+      height="2752"
+      i18n-alt="@@scene.alt"
+      alt="At night, a workshop with its shutter half open and warm light inside. I’m sitting at the entrance with my bass, and next to me is Django, a gray French bulldog wearing headphones."
+      fetchpriority="high"
+    />
+  </picture>
+  <div class="layer light" aria-hidden="true"></div>
+  <div class="layer dust" aria-hidden="true"></div>
+  <img
+    class="jochi"
+    src="/scene/jochi.webp"
+    srcset="/scene/jochi-small.webp 560w, /scene/jochi.webp 841w"
+    sizes="(orientation: landscape) calc(max(100vw, 180vh) * 0.2064), calc(max(100vw, 128vh - 39rem) * 0.5475)"
+    width="841"
+    height="1039"
+    alt=""
+  />
+  <img
+    class="django"
+    src="/scene/django.webp"
+    srcset="/scene/django-small.webp 179w, /scene/django.webp 268w"
+    sizes="(orientation: landscape) calc(max(100vw, 180vh) * 0.0658), calc(max(100vw, 128vh - 39rem) * 0.1751)"
+    width="268"
+    height="442"
+    alt=""
+  />
+  <div class="glow" aria-hidden="true"></div>
+  <div class="layer night" aria-hidden="true"></div>
+  <picture>
+    <source
+      media="(orientation: landscape)"
+      srcset="/scene/shutter-wide-small.webp 1248w, /scene/shutter-wide.webp 2147w"
+      sizes="calc(max(100vw, 180vh) * 0.7802)"
+      width="2147"
+      height="553"
+    />
+    <img
+      class="shutter"
+      src="/scene/shutter-tall.webp"
+      srcset="/scene/shutter-tall-small.webp 888w, /scene/shutter-tall.webp 1332w"
+      sizes="calc(max(100vw, 128vh - 39rem) * 0.8672)"
+      width="1332"
+      height="884"
+      alt=""
+    />
+  </picture>
+  <div class="layer shade" aria-hidden="true"><div class="spotlight"></div></div>
+  <div class="layer veil" aria-hidden="true"></div>
+  <div class="sign">
+    <div class="grooves" aria-hidden="true"></div>
+    <div class="paint">
+      <h1>
+        <a href="./"
+          >{{ name.first }} <span>{{ name.last }}</span></a
+        >
+      </h1>
+      <p>
+        <span i18n="@@home.lineOne">Software engineer in Bogotá.</span>&ngsp;<span i18n="@@home.lineTwo"
+          >The rest is in the workshop.</span
+        >
+      </p>
+    </div>
+  </div>
+  <div class="spots" aria-hidden="true">
+    <label class="spot spot-work" for="chapter-work" aria-hidden="true"></label>
+    <label class="spot spot-django" for="chapter-django" aria-hidden="true"></label>
+    <label class="spot spot-sudo" for="chapter-sudo" aria-hidden="true"></label>
+    <label class="spot spot-nouslab" for="chapter-nouslab" aria-hidden="true"></label>
+  </div>
+</div>

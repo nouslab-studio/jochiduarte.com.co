@@ -1,0 +1,45 @@
+// The dark glass button of the top: the pause and the language.
+.button {
+  min-width: var(--touch);
+  min-height: var(--touch);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0 0.65rem;
+  font: 500 var(--size-small)/1 var(--letter);
+  color: var(--text);
+  text-decoration: none;
+  background: var(--glass);
+  border: 1px solid var(--glass-edge);
+  border-radius: var(--corner);
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  transition:
+    transform var(--fast) var(--ease-out),
+    background-color var(--fast);
+}
+
+.button[hidden] {
+  display: none;
+}
+
+.button:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button:hover {
+    background: var(--glass-light);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: background-color var(--fast);
+  }
+  .button:active {
+    transform: none;
+  }
+}

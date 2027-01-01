@@ -1,0 +1,11 @@
+<main class="home">
+  <header class="top">
+    <app-pause-button [isStill]="motion.isStill()" (pressed)="motion.toggle()" />
+    <app-language-link />
+  </header>
+  <app-scene />
+  <section class="panel">
+    <app-chapters />
+    <app-links />
+  </section>
+</main>

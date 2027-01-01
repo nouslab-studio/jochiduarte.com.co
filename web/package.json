@@ -1,0 +1,45 @@
+{
+  "name": "jochiduarte.com.co",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^22.22.3"
+  },
+  "scripts": {
+    "start": "ng serve",
+    "build": "node --import ./scripts/letter-case.mjs node_modules/@angular/cli/bin/ng.js build",
+    "publish:folder": "node scripts/publish.mjs",
+    "site": "npm run build && npm run publish:folder",
+    "test": "ng test --watch=false",
+    "test:scripts": "vitest run scripts",
+    "texts": "ng extract-i18n --format json --output-path src/locale && prettier --write src/locale/messages.json",
+    "e2e": "playwright test",
+    "lint": "eslint . && prettier --check ."
+  },
+  "dependencies": {
+    "@angular/common": "22.3.4",
+    "@angular/compiler": "22.3.4",
+    "@angular/core": "22.3.4",
+    "@angular/platform-browser": "22.3.4",
+    "@angular/platform-server": "22.3.4",
+    "@angular/router": "22.3.4",
+    "@angular/ssr": "22.3.2",
+    "rxjs": "7.8.2",
+    "tslib": "2.9.1"
+  },
+  "devDependencies": {
+    "@angular/build": "22.3.2",
+    "@angular/cli": "22.3.2",
+    "@angular/compiler-cli": "22.3.4",
+    "@angular/localize": "22.3.4",
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
+    "angular-eslint": "22.9.0",
+    "eslint": "10.17.0",
+    "jsdom": "31.3.0",
+    "prettier": "3.10.3",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.79.0",
+    "vitest": "5.1.2"
+  }
+}
