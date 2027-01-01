@@ -19,7 +19,6 @@ const STYLE_FILES = /url\(["']?([^"')]+)["']?\)/g;
 export const LIMITS = {
   phoneLayers: 1_000_000,
   computerLayers: 1_500_000,
-  gestures: 1_000_000,
   codeAndLetters: 500_000,
 };
 
@@ -87,7 +86,7 @@ function listPrivacyFiles(site) {
 
 /**
  * Every file of text with the e-mail or the phone, besides those of the privacy page: whoever gathers them would find them.
- * A PDF is not read, because its text is compressed: `listWrongCvs` compares the CV with the approved one instead.
+ * A PDF is not read, because its text is compressed: `listWrongCvs` only sees that both addresses give the CV of `public/`.
  */
 export function listLeaks(site) {
   const contacts = [...read(site, PRIVACY_PAGES[0]).matchAll(/href="(mailto|tel):([^"]+)"/g)];
@@ -110,11 +109,9 @@ export function listBlockedScripts(site) {
     .map((page) => `${page} has a script inside, and its policy blocks it`);
 }
 
-/** Whether the approved CV is what both of its addresses give. */
-export function listWrongCvs(site, approved) {
-  return [CV, OLD_CV]
-    .filter((path) => !site.get(path)?.equals(approved))
-    .map((path) => `${path} is not the approved CV`);
+/** Whether both addresses give the CV of `public/`, which is copied from the approved one by hand. */
+export function listWrongCvs(site, cv) {
+  return [CV, OLD_CV].filter((path) => !site.get(path)?.equals(cv)).map((path) => `${path} is not the CV of public/`);
 }
 
 const sum = (site, paths) => paths.reduce((total, path) => total + (site.get(path)?.length ?? 0), 0);
@@ -125,13 +122,10 @@ export function weigh(site) {
     ['backdrop', 'shutter']
       .map((name) => `scene/${name}-${shape}.webp`)
       .concat('scene/jochi.webp', 'scene/django.webp');
-  const gestures = (kind) => [...site.keys()].filter((path) => path.startsWith('gestures/') && path.endsWith(kind));
   const code = listReferences(site, HOMES[0]).filter((path) => /\.(js|css|woff2)$/.test(path));
   return {
     phoneLayers: sum(site, layers('tall')),
     computerLayers: sum(site, layers('wide')),
-    // Each browser downloads only one of the two kinds.
-    gestures: Math.max(sum(site, gestures('.mov')), sum(site, gestures('.webm'))),
     codeAndLetters: sum(site, code),
   };
 }

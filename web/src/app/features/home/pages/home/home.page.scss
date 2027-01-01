@@ -65,33 +65,6 @@ body:has(.chapter-radio:checked) .scene {
   max-width: none;
   height: auto;
 }
-
-// Jochi and Django are boxes: each holds its still layer and, over it, the clip of a gesture. The clip is larger than
-// the layer by --spill on each side, so that a head or a hand can go out of it.
-.jochi,
-.django {
-  position: absolute;
-}
-.jochi img,
-.django img {
-  position: static;
-  width: 100%;
-}
-.gesture {
-  --spill: 12%;
-  position: absolute;
-  inset: calc(var(--spill) * -1);
-  width: calc(100% + var(--spill) * 2);
-  height: calc(100% + var(--spill) * 2);
-  pointer-events: none;
-  visibility: hidden;
-}
-.is-playing .gesture {
-  visibility: visible;
-}
-.is-playing img {
-  visibility: hidden;
-}
 .layer {
   position: absolute;
   inset: 0;

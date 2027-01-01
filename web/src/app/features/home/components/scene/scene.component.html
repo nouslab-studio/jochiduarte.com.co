@@ -22,47 +22,24 @@
   </picture>
   <div class="layer light" aria-hidden="true"></div>
   <div class="layer dust" aria-hidden="true"></div>
-  <!-- The videos have no file until the turn of a gesture. -->
-  <div class="jochi">
-    <img
-      src="/scene/jochi.webp"
-      srcset="/scene/jochi-small.webp 560w, /scene/jochi.webp 841w"
-      sizes="(orientation: landscape) calc(max(100vw, 180vh) * 0.2064), calc(max(100vw, 128vh - 39rem) * 0.5475)"
-      width="841"
-      height="1039"
-      alt=""
-    />
-    <video
-      #jochiVideo
-      class="gesture"
-      muted
-      playsinline
-      disableremoteplayback
-      aria-hidden="true"
-      tabindex="-1"
-      preload="none"
-    ></video>
-  </div>
-  <div class="django">
-    <img
-      src="/scene/django.webp"
-      srcset="/scene/django-small.webp 179w, /scene/django.webp 268w"
-      sizes="(orientation: landscape) calc(max(100vw, 180vh) * 0.0658), calc(max(100vw, 128vh - 39rem) * 0.1751)"
-      width="268"
-      height="442"
-      alt=""
-    />
-    <video
-      #djangoVideo
-      class="gesture"
-      muted
-      playsinline
-      disableremoteplayback
-      aria-hidden="true"
-      tabindex="-1"
-      preload="none"
-    ></video>
-  </div>
+  <img
+    class="jochi"
+    src="/scene/jochi.webp"
+    srcset="/scene/jochi-small.webp 560w, /scene/jochi.webp 841w"
+    sizes="(orientation: landscape) calc(max(100vw, 180vh) * 0.2064), calc(max(100vw, 128vh - 39rem) * 0.5475)"
+    width="841"
+    height="1039"
+    alt=""
+  />
+  <img
+    class="django"
+    src="/scene/django.webp"
+    srcset="/scene/django-small.webp 179w, /scene/django.webp 268w"
+    sizes="(orientation: landscape) calc(max(100vw, 180vh) * 0.0658), calc(max(100vw, 128vh - 39rem) * 0.1751)"
+    width="268"
+    height="442"
+    alt=""
+  />
   <div class="glow" aria-hidden="true"></div>
   <div class="layer night" aria-hidden="true"></div>
   <picture>

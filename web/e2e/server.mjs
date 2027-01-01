@@ -10,10 +10,8 @@ const TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.jpg': 'image/jpeg',
   '.js': 'text/javascript; charset=utf-8',
-  '.mov': 'video/quicktime',
   '.pdf': 'application/pdf',
   '.svg': 'image/svg+xml',
-  '.webm': 'video/webm',
   '.webp': 'image/webp',
   '.woff2': 'font/woff2',
 };

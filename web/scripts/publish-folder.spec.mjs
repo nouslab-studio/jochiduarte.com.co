@@ -127,7 +127,7 @@ describe('listLeaks', () => {
     ]);
   });
 
-  it('leaves the CV, which has the e-mail, to be compared with the approved one', () => {
+  it('leaves out the CV, which has the e-mail on purpose', () => {
     expect(listLeaks(join({ built: { [CV]: 'mailto:me@example.com' } }))).toEqual([]);
   });
 
@@ -152,9 +152,8 @@ describe('listBlockedScripts', () => {
 describe('weigh and listHeavy', () => {
   it('adds up what one visitor downloads', () => {
     const scene = { 'scene/backdrop-tall.webp': '12345', 'scene/jochi.webp': '123', 'scene/shutter-wide.webp': '1' };
-    const gestures = { 'gestures/a.mov': '1234', 'gestures/a.webm': '12', 'gestures/b.webm': '1' };
-    const weights = weigh(join({ built: { ...scene, ...gestures } }));
-    expect(weights).toEqual({ phoneLayers: 8, computerLayers: 4, gestures: 4, codeAndLetters: 4 });
+    const weights = weigh(join({ built: scene }));
+    expect(weights).toEqual({ phoneLayers: 8, computerLayers: 4, codeAndLetters: 4 });
   });
 
   it('says what is over its limit', () => {

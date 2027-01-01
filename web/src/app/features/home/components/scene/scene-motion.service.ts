@@ -1,6 +1,6 @@
 import { DOCUMENT, inject, Injectable, signal } from '@angular/core';
 
-/** Whether the visitor left the scene still. It lives here once: the styles, the button and the gestures obey it. */
+/** Whether the visitor left the scene still. It lives here once: the styles and the button obey it. */
 @Injectable({ providedIn: 'root' })
 export class SceneMotionService {
   private readonly root = inject(DOCUMENT).documentElement;

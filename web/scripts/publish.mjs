@@ -20,7 +20,7 @@ const COPIED = inside('../public');
 const PUBLISHED = inside('../dist/publish');
 /** The files of the site of before, which leave the repository in a story of their own. */
 const BEFORE = inside('../../assets');
-const APPROVED_CV = inside('../public/assets/cv/jose-luis-duarte-cv.pdf');
+const PUBLIC_CV = inside('../public/assets/cv/jose-luis-duarte-cv.pdf');
 
 async function readFolder(folder) {
   const entries = await readdir(folder, { recursive: true, withFileTypes: true });
@@ -59,7 +59,7 @@ const wrong = [
   ...listBroken(site),
   ...listLeaks(site),
   ...listBlockedScripts(site),
-  ...listWrongCvs(site, await readFile(APPROVED_CV)),
+  ...listWrongCvs(site, await readFile(PUBLIC_CV)),
   ...listHeavy(weights),
 ];
 if (wrong.length > 0) {
