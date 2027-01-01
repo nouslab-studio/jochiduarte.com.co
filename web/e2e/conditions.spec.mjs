@@ -1,5 +1,5 @@
 import { expect, test as plain } from '@playwright/test';
-import { test, waitForScene } from './visit.mjs';
+import { test, waitForAngular, waitForScene } from './visit.mjs';
 
 const PAGES = ['/', '/es/', '/privacy/', '/es/privacy/'];
 const SIZES = [
@@ -55,6 +55,7 @@ for (const [width, height] of SIZES) {
     await page.setViewportSize({ width, height });
     for (const address of PAGES) {
       await page.goto(address);
+      await waitForAngular(page);
       const wider = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
       expect(wider, address).toBeLessThanOrEqual(0);
     }

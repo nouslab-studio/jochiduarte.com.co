@@ -1,4 +1,4 @@
-import { expect, test } from './visit.mjs';
+import { expect, test, waitForAngular } from './visit.mjs';
 
 test('a device in English opens in English, and the privacy page of before is found', async ({ page }) => {
   await page.goto('/#privacy');
@@ -13,6 +13,7 @@ test.describe('with a device in Spanish', () => {
     await page.goto('/');
     await expect(page).toHaveURL(/\/es\/$/);
     await expect(page.getByRole('link', { name: /Descargar mi CV/ })).toBeVisible();
+    await waitForAngular(page);
     await page.locator('#other-language').click();
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     const again = await context.newPage();
@@ -22,6 +23,7 @@ test.describe('with a device in Spanish', () => {
 
   test('the button leads to the same page', async ({ page }) => {
     await page.goto('/es/privacy/');
+    await waitForAngular(page);
     await page.locator('#other-language').click();
     await expect(page).toHaveURL(/[^s]\/privacy\/$/);
     await expect(page.getByRole('heading', { level: 1, name: 'Privacy' })).toBeVisible();

@@ -1,6 +1,6 @@
 import { expect, test as plain } from '@playwright/test';
 import { listMovedAddresses } from '../scripts/moved.mjs';
-import { test } from './visit.mjs';
+import { test, waitForAngular } from './visit.mjs';
 
 const isAt = (path) => (address) => address.pathname === path;
 
@@ -9,6 +9,7 @@ test('every old address leads to its page, in its language', async ({ page }) =>
   for (const { from, to } of await listMovedAddresses()) {
     await page.goto(from);
     await page.waitForURL(isAt(to));
+    await waitForAngular(page);
   }
 });
 

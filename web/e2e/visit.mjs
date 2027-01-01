@@ -23,3 +23,9 @@ export { expect };
 
 /** Waits until the scene is there: every drawing has arrived and the veil is gone. */
 export const waitForScene = (page) => expect(page.locator('html')).not.toHaveClass(/loading/);
+
+/**
+ * Waits until Angular has taken the page, when the marks it leaves for itself (`ngh`) are gone. Whoever leaves before cuts
+ * its code half way, and Safari writes that down as an error.
+ */
+export const waitForAngular = (page) => expect(page.locator('[ngh]')).toHaveCount(0);
